@@ -1,4 +1,4 @@
-package com.mygdx.game;
+package com.team70.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector2;
 public class GameScreen extends ScreenAdapter{
-    MyGdxGame game;
+    GameScreen game;
     float circleX = 300;
     float circleY = 150;
     float circleRadius = 50;
@@ -15,7 +15,7 @@ public class GameScreen extends ScreenAdapter{
     float xSpeed = 4;
     float ySpeed = 3;
 
-    public GameScreen(MyGdxGame game) {
+    public GameScreen(GameScreen game) {
         this.game = game;
     }
 

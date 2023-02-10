@@ -1,4 +1,4 @@
-package com.mygdx.game;
+package com.team70.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -7,8 +7,8 @@ import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
 
 public class TitleScreen extends ScreenAdapter { //ScreenAdapter implements Screen w/o defining every function while providing constructors that stores the instance of MyGdxGame passed into its constructors
-    MyGdxGame game;
-     public TitleScreen(MyGdxGame game) {
+    GameScreen game;
+     public TitleScreen(GameScreen game) {
         this.game = game;
     }
 

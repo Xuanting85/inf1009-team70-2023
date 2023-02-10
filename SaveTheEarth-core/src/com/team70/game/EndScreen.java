@@ -1,4 +1,4 @@
-package com.mygdx.game;
+package com.team70.game;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
@@ -6,8 +6,8 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
 public class EndScreen extends ScreenAdapter {
-    MyGdxGame game;
-    public EndScreen(MyGdxGame game) {
+    MainGame game;
+    public EndScreen(MainGame game) {
         this.game = game;
     }
 
