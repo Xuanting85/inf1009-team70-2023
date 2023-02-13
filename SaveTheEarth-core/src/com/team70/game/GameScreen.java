@@ -58,7 +58,7 @@ public class GameScreen extends ScreenAdapter {
 		character.update(Gdx.graphics.getDeltaTime(), obstacle2);
 		character.update(Gdx.graphics.getDeltaTime(), obstacle3);
 
-//		if (character.isCollidingWithRectangle(obstacle1) || character.isCollidingWithRectangle(obstacle2) || character.isCollidingWithRectangle(obstacle3)) {
+//		if (character.collidesWith(obstacle1) || character.collidesWith(obstacle2) || character.collidesWith(obstacle3)) {
 //			System.out.println("collided");
 //		}
 	}

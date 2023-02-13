@@ -44,8 +44,4 @@ public abstract class Collidable {
 		this.height = height;
 	}
 
-	public boolean collidesWith(Collidable other) {
-		return false;
-	}
-
 }

@@ -2,7 +2,7 @@ package com.team70.game;
 
 public class CollisionDetector {
 
-	public static boolean isCircleRectCollision(float circleX, float circleY, float circleRadius, float rectX,
+	public static boolean collisionCheck(float circleX, float circleY, float circleRadius, float rectX,
 			float rectY, float rectWidth, float rectHeight) {
 		float closestX = clamp(circleX, rectX, rectX + rectWidth);
 		float closestY = clamp(circleY, rectY, rectY + rectHeight);

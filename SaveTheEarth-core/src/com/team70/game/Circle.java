@@ -71,7 +71,7 @@ public class Circle extends Collidable {
 			this.setY(Gdx.graphics.getHeight() - radius);
 		}
 
-		if (isCollidingWithRectangle(obstacle)) {
+		if (collidesWith(obstacle)) {
 			float circleBottom = getY() - radius;
 			float rectTop = obstacle.getY() + obstacle.getHeight();
 			float rectLeft = obstacle.getX();
@@ -111,9 +111,9 @@ public class Circle extends Collidable {
 		shapeRenderer.end();
 	}
 
-	public boolean isCollidingWithRectangle(Rectangle rectangle) {
-		return CollisionDetector.isCircleRectCollision(getX(), getY(), radius, rectangle.getX(), rectangle.getY(),
-				rectangle.getWidth(), rectangle.getHeight());
+	public boolean collidesWith(Rectangle obstacle) {
+		return CollisionDetector.collisionCheck(getX(), getY(), radius, obstacle.getX(), obstacle.getY(),
+				obstacle.getWidth(), obstacle.getHeight());
 	}
 
 }
