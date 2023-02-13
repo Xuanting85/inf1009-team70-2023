@@ -12,34 +12,22 @@ public class GameScreen extends ScreenAdapter {
 	MainGame game;
 
 	Circle character;
-	Rectangle obstacle1, obstacle2, obstacle3, obstacle4;
-	
-	Rectangle charHitBox;
-	Rectangle obsHitBox1, obsHitBox2, obsHitBox3, obsHitBox4;
+	Rectangle obstacle1, obstacle2, obstacle3;
 
 	public GameScreen(MainGame game) {
 		this.game = game;
 	}
 
-	public void create() {
-		charHitBox = new Rectangle(character.getX(), character.getY(), character.getWidth(), character.getHeight());
-		obsHitBox1 = new Rectangle(obstacle1.getX(), obstacle1.getY(), obstacle1.getWidth(), obstacle1.getHeight());
-		obsHitBox2 = new Rectangle(obstacle2.getX(), obstacle2.getY(), obstacle2.getWidth(), obstacle2.getHeight());
-		obsHitBox3 = new Rectangle(obstacle3.getX(), obstacle3.getY(), obstacle3.getWidth(), obstacle3.getHeight());
-		obsHitBox4 = new Rectangle(obstacle4.getX(), obstacle4.getY(), obstacle4.getWidth(), obstacle4.getHeight());
-	}
-	
 	@Override
 	public void dispose() {
 	}
 
 	@Override
 	public void show() {
-		character = new Circle(50, 50, 20, 20, 20, 5);
+		character = new Circle(50, 50, 20, 20, 20, 1);
 		obstacle1 = new Rectangle(100, 100, 200, 50);
 		obstacle2 = new Rectangle(350, 100, 200, 50);
-		obstacle3 = new Rectangle(200, 200, 50, 50);
-		obstacle4 = new Rectangle(350, 250, 100, 50);
+		obstacle3 = new Rectangle(250, 200, 200, 50);
 
 		Gdx.input.setInputProcessor(new InputAdapter() {
 
@@ -59,15 +47,20 @@ public class GameScreen extends ScreenAdapter {
 	public void render(float delta) { // game codes goes here
 		Gdx.gl.glClearColor(0, 1, 1, 0);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-		
+
 		game.shape.begin(ShapeRenderer.ShapeType.Filled);
 		character.render();
 		obstacle1.render();
 		obstacle2.render();
 		obstacle3.render();
-		obstacle4.render();
 		game.shape.end();
-		character.update(Gdx.graphics.getDeltaTime());
+		character.update(Gdx.graphics.getDeltaTime(), obstacle1);
+		character.update(Gdx.graphics.getDeltaTime(), obstacle2);
+		character.update(Gdx.graphics.getDeltaTime(), obstacle3);
+
+//		if (character.isCollidingWithRectangle(obstacle1) || character.isCollidingWithRectangle(obstacle2) || character.isCollidingWithRectangle(obstacle3)) {
+//			System.out.println("collided");
+//		}
 	}
 
 	@Override

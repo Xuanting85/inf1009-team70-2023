@@ -34,7 +34,7 @@ public class Circle extends Collidable {
 		this.speed = speed;
 	}
 
-	public void update(float delta) {
+	public void update(float delta, Rectangle obstacle) {
 		if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
 			this.setX(this.getX() - speed);
 		}
@@ -70,6 +70,38 @@ public class Circle extends Collidable {
 		} else if (this.getY() + radius > Gdx.graphics.getHeight()) {
 			this.setY(Gdx.graphics.getHeight() - radius);
 		}
+
+		if (isCollidingWithRectangle(obstacle)) {
+			float circleBottom = getY() - radius;
+			float rectTop = obstacle.getY() + obstacle.getHeight();
+			float rectLeft = obstacle.getX();
+			float rectRight = obstacle.getX() + obstacle.getWidth();
+			float rectBottom = obstacle.getY();
+			float circleLeft = getX() - radius;
+			float circleRight = getX() + radius;
+			float circleTop = getY() + radius;
+
+			// Check for collision with top side
+			if (circleBottom < rectTop && circleTop > rectTop && circleRight > rectLeft && circleLeft < rectRight) {
+				setY(rectTop + radius);
+			}
+			// Check for collision with bottom side
+			else if (circleTop > rectBottom && circleBottom < rectBottom && circleRight > rectLeft
+					&& circleLeft < rectRight) {
+				setY(rectBottom - radius);
+			}
+			// Check for collision with left side
+			else if (circleRight > rectLeft && circleLeft < rectLeft && circleTop > rectBottom
+					&& circleBottom < rectTop) {
+				setX(rectLeft - radius);
+			}
+			// Check for collision with right side
+			else if (circleLeft < rectRight && circleRight > rectRight && circleTop > rectBottom
+					&& circleBottom < rectTop) {
+				setX(rectRight + radius);
+			}
+		}
+
 	}
 
 	public void render() {
@@ -79,19 +111,9 @@ public class Circle extends Collidable {
 		shapeRenderer.end();
 	}
 
-	public boolean detectCollision(Collidable other) {
-		// calculate the distance between the center of the circle and the closest point
-		// on the rectangle
-		float closestX = Math.max(other.getX(), Math.min(this.getX(), other.getX() + other.getWidth()));
-		float closestY = Math.max(other.getY(), Math.min(this.getY(), other.getY() + other.getHeight()));
-
-		float distanceX = this.getX() - closestX;
-		float distanceY = this.getY() - closestY;
-
-		float distance = (float) Math.sqrt((distanceX * distanceX) + (distanceY * distanceY));
-
-		// return true if the distance is less than the radius of the circle
-		return distance < this.radius;
+	public boolean isCollidingWithRectangle(Rectangle rectangle) {
+		return CollisionDetector.isCircleRectCollision(getX(), getY(), radius, rectangle.getX(), rectangle.getY(),
+				rectangle.getWidth(), rectangle.getHeight());
 	}
 
 }
