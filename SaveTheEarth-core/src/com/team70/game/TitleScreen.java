@@ -1,57 +1,83 @@
 package com.team70.game;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
-import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.scenes.scene2d.Actor;
+import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
 //ScreenAdapter implements Screen w/o defining every function while providing constructors 
 // that stores the instance of MyGdxGame passed into its constructors
 public class TitleScreen extends ScreenAdapter {
 
 	MainGame game;
+	Stage stage;
+
+	private TextButton createButton(String text, final ScreenAdapter screen) {
+		TextButton button = new TextButton(text, game.skin);
+		button.addListener(new ChangeListener() {
+			@Override
+			public void changed(ChangeEvent event, Actor actor) {
+				game.setScreen(screen);
+			}
+		});
+		return button;
+	}
 
 	public TitleScreen(MainGame game) {
 		this.game = game;
+		stage = new Stage();
 	}
 
 	// automatically called when Screen becomes the current screen
 	@Override
 	public void show() {
 
-		// InputProcessor checks whether user typed S to start the game
-		Gdx.input.setInputProcessor(new InputAdapter() {
+		// Create table to organize UI elements
+		Table table = new Table();
+		table.setFillParent(true);
+		stage.addActor(table);
 
-			@Override
-			public boolean keyDown(int keyCode) {
-				if (keyCode == Input.Keys.S) {
+		// Add a title label to top of the screen
+		Label titleLabel = new Label("Save The Earth", game.skin);
+		table.add(titleLabel).padTop(100).colspan(2);
+		// Create new row after titleLabel
+		table.row();
 
-					// if S is pressed, the current screen will be set to an instance of the
-					// GameScreen class
-					game.setScreen(new GameScreen(game));
-				}
-				return true;
-			}
-		});
+		// Create first row of buttons
+		table.add(createButton("Play", new GameScreen(game))).width(300).height(60).pad(20);
+		table.add(createButton("Instructions", new InstructionScreen(game))).width(300).height(60).pad(20);
+
+		// Create second row of buttons
+		table.row();
+		table.add(createButton("Credits", new CreditScreen(game))).width(300).height(60).pad(20);
+		table.add(createButton("High Score", new Scoreboard(game))).width(300).height(60).pad(20);
+
+		// Set the input processor to the stage
+		Gdx.input.setInputProcessor(stage);
 	}
 
 	@Override
 	public void render(float delta) {
 		Gdx.gl.glClearColor(1, 0, 1, 0);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-		game.batch.begin();
-		game.font.draw(game.batch, "Title Screen!", Gdx.graphics.getWidth() * .25f, Gdx.graphics.getHeight() * .75f);
-		game.font.draw(game.batch, "Click the circle to win.", Gdx.graphics.getWidth() * .25f,
-				Gdx.graphics.getHeight() * .5f);
-		game.font.draw(game.batch, "Press S to start.", Gdx.graphics.getWidth() * .25f,
-				Gdx.graphics.getHeight() * .25f);
-		game.batch.end();
+
+		stage.act(delta);
+		stage.draw();
 	}
 
 	// this screen doesn't appear anymore after it is hidden
 	@Override
 	public void hide() {
 		Gdx.input.setInputProcessor(null);
+	}
+
+	@Override
+	public void dispose() {
+		stage.dispose();
 	}
 }
