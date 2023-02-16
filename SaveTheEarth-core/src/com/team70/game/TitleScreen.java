@@ -18,14 +18,19 @@ public class TitleScreen extends ScreenAdapter {
 	Stage stage;
 
 	private TextButton createButton(String text, final ScreenAdapter screen) {
-		TextButton button = new TextButton(text, game.skin);
-		button.addListener(new ChangeListener() {
-			@Override
-			public void changed(ChangeEvent event, Actor actor) {
-				game.setScreen(screen);
-			}
-		});
-		return button;
+		try {
+			TextButton button = new TextButton(text, game.skin);
+			button.addListener(new ChangeListener() {
+				@Override
+				public void changed(ChangeEvent event, Actor actor) {
+					game.setScreen(screen);
+				}
+			});
+			return button;
+		} catch (Exception e) {
+			Gdx.app.error("TitleScreen", "Error creating button: " + e.getMessage());
+			return null;
+		}
 	}
 
 	public TitleScreen(MainGame game) {
@@ -42,20 +47,25 @@ public class TitleScreen extends ScreenAdapter {
 		table.setFillParent(true);
 		stage.addActor(table);
 
+		// Change font size
+		TextButton.TextButtonStyle style = game.skin.get(TextButton.TextButtonStyle.class);
+		style.font.getData().setScale(0.3f); // set font size to 6
+		game.skin.add("default", style);
+
 		// Add a title label to top of the screen
 		Label titleLabel = new Label("Save The Earth", game.skin);
-		table.add(titleLabel).padTop(100).colspan(2);
+		table.add(titleLabel).padTop(100).padBottom(100).colspan(2);
 		// Create new row after titleLabel
 		table.row();
 
 		// Create first row of buttons
-		table.add(createButton("Play", new GameScreen(game))).width(300).height(60).pad(20);
-		table.add(createButton("Instructions", new InstructionScreen(game))).width(300).height(60).pad(20);
+		table.add(createButton("Play", new GameScreen(game))).width(200).height(100).pad(10);
+		table.add(createButton("Instructions", new InstructionScreen(game))).width(200).height(100).pad(10);
 
 		// Create second row of buttons
 		table.row();
-		table.add(createButton("Credits", new CreditScreen(game))).width(300).height(60).pad(20);
-		table.add(createButton("High Score", new Scoreboard(game))).width(300).height(60).pad(20);
+		table.add(createButton("Credits", new CreditScreen(game))).width(200).height(100).pad(10);
+		table.add(createButton("High Score", new Scoreboard(game))).width(200).height(100).pad(10);
 
 		// Set the input processor to the stage
 		Gdx.input.setInputProcessor(stage);

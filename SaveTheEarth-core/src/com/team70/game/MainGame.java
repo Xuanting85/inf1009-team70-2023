@@ -17,7 +17,7 @@ public class MainGame extends Game {
 	@Override
 	public void create() {
 		batch = new SpriteBatch();
-		shape = new ShapeRenderer();
+		shape = new ShapeRenderer();		
 		font = new BitmapFont();
 		skin = new Skin(Gdx.files.internal("skin/glassy-ui.json"));
 		setScreen(new TitleScreen(this)); // setScreen() is inherited from Game class & it allows us to switch b/w different screens.

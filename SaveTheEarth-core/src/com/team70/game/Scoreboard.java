@@ -29,6 +29,11 @@ public class Scoreboard extends ScreenAdapter {
 		table.setFillParent(true);
 		stage.addActor(table);
 
+		// Change font size
+		TextButton.TextButtonStyle style = game.skin.get(TextButton.TextButtonStyle.class);
+		style.font.getData().setScale(0.3f); // set font size to 6
+		game.skin.add("default", style);
+
 		// Create a label to display the high scores
 		Label highScoreLabel = new Label("High Scores", game.skin);
 		highScoreLabel.setAlignment(Align.center);
@@ -56,13 +61,14 @@ public class Scoreboard extends ScreenAdapter {
 				game.setScreen(new TitleScreen(game));
 			}
 		});
-		table.add(backButton).width(200).height(60).pad(20);
+		table.add(backButton).width(200).height(100).pad(50);
 
 		// Add table to the stage
 		stage.addActor(table);
 
 		// Set input processor to the stage
 		Gdx.input.setInputProcessor(stage);
+
 	}
 
 	@Override

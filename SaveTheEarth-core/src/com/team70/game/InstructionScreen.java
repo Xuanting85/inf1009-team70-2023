@@ -3,9 +3,12 @@ package com.team70.game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 
 public class InstructionScreen extends ScreenAdapter {
 
@@ -16,7 +19,7 @@ public class InstructionScreen extends ScreenAdapter {
 		this.game = game;
 		stage = new Stage();
 	}
-	
+
 	@Override
 	public void show() {
 
@@ -25,13 +28,33 @@ public class InstructionScreen extends ScreenAdapter {
 		table.setFillParent(true);
 		stage.addActor(table);
 
+		// Change font size
+		TextButton.TextButtonStyle style = game.skin.get(TextButton.TextButtonStyle.class);
+		style.font.getData().setScale(0.3f); // set font size to 6
+		game.skin.add("default", style);
+
 		// Add a label with instructions to the top of the screen
-		Label instructionsLabel = new Label("Instructions:\n\n- Use arrow keys to move.\n\n- Press space to jump.", game.skin);
-		table.add(instructionsLabel).padTop(0).colspan(2);
+		Label instructionsLabel = new Label("Instructions:\n\n- Use left and right arrow keys to move.\n\n- Press space to jump.",
+				game.skin);
+		table.add(instructionsLabel).padTop(0).padBottom(100).colspan(2);
 		// Create new row after label
 		table.row();
 
-		// Set the input processor to the stage
+		// Add a back button to return to Title Screen
+		TextButton backButton = new TextButton("Back", game.skin);
+		backButton.addListener(new ChangeListener() {
+
+			@Override
+			public void changed(ChangeEvent event, Actor actor) {
+				game.setScreen(new TitleScreen(game));
+			}
+		});
+		table.add(backButton).width(200).height(100).pad(20);
+
+		// Add table to the stage
+		stage.addActor(table);
+
+		// Set input processor to the stage
 		Gdx.input.setInputProcessor(stage);
 	}
 
