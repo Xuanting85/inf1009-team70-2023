@@ -2,9 +2,13 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/core/core.iml" filepath="$PROJECT_DIR$/core/core.iml" />
-      <module fileurl="file://$PROJECT_DIR$/desktop/desktop.iml" filepath="$PROJECT_DIR$/desktop/desktop.iml" />
-      <module fileurl="file://$PROJECT_DIR$/inf1009-team70-2023.iml" filepath="$PROJECT_DIR$/inf1009-team70-2023.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/inf1009-team70-2023.iml" filepath="$PROJECT_DIR$/.idea/modules/inf1009-team70-2023.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/core/inf1009-team70-2023.core.iml" filepath="$PROJECT_DIR$/.idea/modules/core/inf1009-team70-2023.core.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/core/inf1009-team70-2023.core.main.iml" filepath="$PROJECT_DIR$/.idea/modules/core/inf1009-team70-2023.core.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/core/inf1009-team70-2023.core.test.iml" filepath="$PROJECT_DIR$/.idea/modules/core/inf1009-team70-2023.core.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/desktop/inf1009-team70-2023.desktop.iml" filepath="$PROJECT_DIR$/.idea/modules/desktop/inf1009-team70-2023.desktop.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/desktop/inf1009-team70-2023.desktop.main.iml" filepath="$PROJECT_DIR$/.idea/modules/desktop/inf1009-team70-2023.desktop.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/desktop/inf1009-team70-2023.desktop.test.iml" filepath="$PROJECT_DIR$/.idea/modules/desktop/inf1009-team70-2023.desktop.test.iml" />
     </modules>
   </component>
 </project>

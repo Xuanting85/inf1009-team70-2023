@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="1.7" />
+    <bytecodeTargetLevel target="1.7">
+      <module name="inf1009-team70-2023.desktop" target="1.8" />
+      <module name="inf1009-team70-2023.desktop.main" target="1.8" />
+      <module name="inf1009-team70-2023.desktop.test" target="1.8" />
+    </bytecodeTargetLevel>
   </component>
 </project>
