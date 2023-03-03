@@ -56,7 +56,7 @@ public class Scoreboard extends ScreenAdapter {
 				game.setScreen(new TitleScreen(game));
 			}
 		});
-		table.add(backButton).width(200).height(60).pad(20);
+		table.add(backButton).width(200).height(100).pad(50);
 
 		// Add table to the stage
 		stage.addActor(table);

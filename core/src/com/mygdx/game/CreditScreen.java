@@ -36,27 +36,27 @@ public class CreditScreen extends ScreenAdapter {
 
 		// Add team members or other credits
 		Label creditLabel1 = new Label("Karen Goh Sian Mei", game.skin);
-		table.add(creditLabel1).pad(10);
+		table.add(creditLabel1).pad(0);
 		table.row();
 
 		Label creditLabel2 = new Label("Liew Yong Jun, Javier", game.skin);
-		table.add(creditLabel2).pad(10);
+		table.add(creditLabel2).pad(0);
 		table.row();
 
 		Label creditLabel3 = new Label("Marcus Ong", game.skin);
-		table.add(creditLabel3).pad(10);
+		table.add(creditLabel3).pad(0);
 		table.row();
 
 		Label creditLabel4 = new Label("Michelle Magdalene Trisoeranto", game.skin);
-		table.add(creditLabel4).pad(10);
+		table.add(creditLabel4).pad(0);
 		table.row();
 
 		Label creditLabel5 = new Label("Teo Xuanting", game.skin);
-		table.add(creditLabel5).pad(10);
+		table.add(creditLabel5).pad(0);
 		table.row();
 
 		Label creditLabel6 = new Label("Yuchen Jiang", game.skin);
-		table.add(creditLabel6).pad(10);
+		table.add(creditLabel6).pad(0);
 		table.row();
 
 		// Add a back button to return to Title Screen
@@ -68,7 +68,7 @@ public class CreditScreen extends ScreenAdapter {
 				game.setScreen(new TitleScreen(game));
 			}
 		});
-		table.add(backButton).width(200).height(60).pad(20);
+		table.add(backButton).width(200).height(100).pad(50);
 
 		// Add table to the stage
 		stage.addActor(table);
