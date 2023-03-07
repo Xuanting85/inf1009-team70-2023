@@ -1,0 +1,47 @@
+playerSprites.png
+size: 114, 32
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boyleft1
+  rotate: false
+  xy: 0, 0
+  size: 19, 32
+  orig: 19, 32
+  offset: 0, 0
+  index: -1
+boyleft2
+  rotate: false
+  xy: 19, 0
+  size: 19, 32
+  orig: 19, 32
+  offset: 0, 0
+  index: -1
+boyleft3
+  rotate: false
+  xy: 38, 0
+  size: 19, 32
+  orig: 19, 32
+  offset: 0, 0
+  index: -1
+boyright1
+  rotate: false
+  xy: 57, 0
+  size: 19, 32
+  orig: 19, 32
+  offset: 0, 0
+  index: -1
+boyright2
+  rotate: false
+  xy: 76, 0
+  size: 19, 32
+  orig: 19, 32
+  offset: 0, 0
+  index: -1
+boyright3
+  rotate: false
+  xy: 95, 0
+  size: 19, 32
+  orig: 19, 32
+  offset: 0, 0
+  index: -1
