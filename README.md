@@ -7,7 +7,8 @@ Menu Click Sound [ui_wav (click_1.wav)]: https://opengameart.org/content/ui-soun
 Game Sound (thud3.wav): https://opengameart.org/content/metal-impact-sounds <br>
 
 ### Materials
-https://www.codeandweb.com/physicseditor/tutorials/libgdx-physics
+https://www.codeandweb.com/physicseditor/tutorials/libgdx-physics <br>
+TexturePackerGUI - https://www.codeandweb.com/texturepacker/download/7.0.2/win-64
 
 ## Members
 Karen Goh Sian Mei<br>
