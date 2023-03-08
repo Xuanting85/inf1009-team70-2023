@@ -1,0 +1,26 @@
+ewaste.png
+size: 248, 245
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+keyboard
+  rotate: false
+  xy: 0, 0
+  size: 167, 94
+  orig: 167, 94
+  offset: 0, 0
+  index: -1
+lightBulb
+  rotate: false
+  xy: 0, 94
+  size: 104, 151
+  orig: 104, 151
+  offset: 0, 0
+  index: -1
+mobile
+  rotate: false
+  xy: 104, 94
+  size: 144, 108
+  orig: 144, 108
+  offset: 0, 0
+  index: -1

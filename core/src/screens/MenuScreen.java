@@ -3,9 +3,8 @@ package screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -21,8 +20,7 @@ public class MenuScreen extends ScreenAdapter {
 	BaseClass game;
 	Stage stage;
 	SpriteBatch batch;
-	TextureAtlas textureAtlas;
-	Sprite backgroundSprite;
+	Texture backgroundTexture;
 
 	public MenuScreen(BaseClass game) {
 		this.game = game;
@@ -50,8 +48,7 @@ public class MenuScreen extends ScreenAdapter {
 	@Override
 	public void show() {
 		batch = new SpriteBatch();
-		textureAtlas = new TextureAtlas(Gdx.files.internal("images/images.txt"));
-		backgroundSprite = textureAtlas.createSprite("background");
+		backgroundTexture = new Texture(Gdx.files.internal("images/background.png"));
 
 		// Create table to organize UI elements
 		Table table = new Table();
@@ -82,8 +79,7 @@ public class MenuScreen extends ScreenAdapter {
 	@Override
 	public void render(float delta) {		
 		batch.begin();
-		backgroundSprite.setSize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-		backgroundSprite.draw(batch);
+		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 		batch.end();
 		
 		stage.act(delta);
@@ -99,6 +95,6 @@ public class MenuScreen extends ScreenAdapter {
 	@Override
 	public void dispose() {
 		stage.dispose();
-		textureAtlas.dispose();
+		backgroundTexture.dispose();
 	}
 }

@@ -1,0 +1,75 @@
+recycle.png
+size: 256, 623
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+cardbox
+  rotate: false
+  xy: 0, 332
+  size: 137, 114
+  orig: 137, 114
+  offset: 0, 0
+  index: -1
+cd
+  rotate: false
+  xy: 0, 75
+  size: 125, 125
+  orig: 125, 125
+  offset: 0, 0
+  index: -1
+drinkCarton
+  rotate: false
+  xy: 0, 0
+  size: 55, 75
+  orig: 55, 75
+  offset: 0, 0
+  index: -1
+glassBottle
+  rotate: false
+  xy: 137, 332
+  size: 109, 143
+  orig: 109, 143
+  offset: 0, 0
+  index: -1
+metalTin
+  rotate: false
+  xy: 125, 75
+  size: 131, 119
+  orig: 131, 119
+  offset: 0, 0
+  index: -1
+newspaper
+  rotate: false
+  xy: 55, 0
+  size: 104, 72
+  orig: 104, 72
+  offset: 0, 0
+  index: -1
+paintCan
+  rotate: false
+  xy: 0, 200
+  size: 125, 125
+  orig: 125, 125
+  offset: 0, 0
+  index: -1
+paper
+  rotate: false
+  xy: 0, 475
+  size: 110, 142
+  orig: 110, 142
+  offset: 0, 0
+  index: -1
+plasticBottle
+  rotate: false
+  xy: 110, 475
+  size: 106, 148
+  orig: 106, 148
+  offset: 0, 0
+  index: -1
+ziplockBag
+  rotate: false
+  xy: 125, 200
+  size: 118, 132
+  orig: 118, 132
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,26 @@
+donations.png
+size: 240, 200
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+clothes
+  rotate: false
+  xy: 0, 0
+  size: 87, 125
+  orig: 87, 125
+  offset: 0, 0
+  index: -1
+stationery
+  rotate: false
+  xy: 0, 125
+  size: 209, 75
+  orig: 209, 75
+  offset: 0, 0
+  index: -1
+toys
+  rotate: false
+  xy: 87, 0
+  size: 153, 102
+  orig: 153, 102
+  offset: 0, 0
+  index: -1
