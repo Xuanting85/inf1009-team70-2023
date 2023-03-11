@@ -38,7 +38,7 @@ public class SettingScreen extends ScreenAdapter {
 		// Add a settings label to the top of the screen
 		Label settingsLabel = new Label("Settings", game.getSkin());
 		settingsLabel.setAlignment(Align.center);
-		table.add(settingsLabel).padTop(100).colspan(2);
+		table.add(settingsLabel).pad(50).colspan(2);
 		// Create new row after label
 		table.row();
 

@@ -4,7 +4,7 @@ import entities.GameObject;
 
 public class NonCollidable extends GameObject {
 
-	public NonCollidable(int x, int y, int width, int height) {
+	public NonCollidable(float x, float y, float width, float height) {
 		super(x, y, width, height);
 		// TODO Auto-generated constructor stub
 	}

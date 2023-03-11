@@ -58,7 +58,7 @@ public class MenuScreen extends ScreenAdapter {
 		// Add a title label to top of the screen
 		Label titleLabel = new Label("Save The Earth", game.getSkin());
 		titleLabel.setFontScale(3f);
-		titleLabel.setColor(Color.GREEN);
+		titleLabel.setColor(Color.FIREBRICK);
 		table.add(titleLabel).padBottom(150).colspan(2).center().expandX();
 		// Create new row after titleLabel
 		table.row();

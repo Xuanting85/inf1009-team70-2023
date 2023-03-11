@@ -4,33 +4,47 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 
 public abstract class GameObject {
 
-	private int x, y;
-	private int width, height;
-	private ShapeRenderer shapeRenderer;
+	private float x, y;
+	private float width, height;
 
-	public GameObject(int x, int y, int width, int height) {
+	public GameObject(float x, float y, float width, float height) {
 		this.x = x;
 		this.y = y;
 		this.width = width;
 		this.height = height;
-		this.shapeRenderer = new ShapeRenderer();
 	}
 
-	public int getX() {
+	public float getX() {
 		return x;
 	}
 
-	public int getY() {
+	public void setX(float x) {
+		this.x = x;
+	}
+
+	public float getY() {
 		return y;
 	}
 
-	public int getWidth() {
+	public void setY(float y) {
+		this.y = y;
+	}
+
+	public float getWidth() {
 		return width;
 	}
 
-	public int getHeight() {
+	public void setWidth(float width) {
+		this.width = width;
+	}
+
+	public float getHeight() {
 		return height;
 	}
-	
+
+	public void setHeight(float height) {
+		this.height = height;
+	}
+
 	public abstract void render();
 }

@@ -3,11 +3,12 @@ package screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.team70.game.BaseClass;
+
+import entities.Player;
 
 public class GameScreen extends ScreenAdapter {
 
@@ -15,9 +16,11 @@ public class GameScreen extends ScreenAdapter {
 	SpriteBatch batch;
 	OrthographicCamera gameCamera;
 	Texture gameBg;
+	Player player;
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
+		player = new Player(50, 50, 64, 64, 1);
 	}
 
 	@Override
@@ -31,7 +34,7 @@ public class GameScreen extends ScreenAdapter {
 		Gdx.input.setInputProcessor(new InputAdapter() {
 			@Override
 			public boolean touchDown(int x, int y, int pointer, int button) {
-				game.setScreen(new GameOverScreen(game));
+				game.setScreen(new SortingScreen(game));
 				return true;
 			}
 		});
@@ -39,12 +42,13 @@ public class GameScreen extends ScreenAdapter {
 
 	@Override
 	public void render(float delta) {
-		Gdx.gl.glClearColor(0, 1, 1, 0);
-		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		batch.setProjectionMatrix(gameCamera.combined);
 		batch.begin();
 		batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 		batch.end();
+
+		player.update();
+		player.render();
 	}
 
 	@Override

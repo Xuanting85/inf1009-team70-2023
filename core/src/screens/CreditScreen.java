@@ -46,7 +46,7 @@ public class CreditScreen extends ScreenAdapter {
 				"Team: 70\n\nMembers:\nKaren Goh Sian Mei\nLiew Yong Jun, Javier\nMarcus Ong\n"
 						+ "Michelle Magdalene Trisoeranto\nTeo Xuanting\nYuchen Jiang",
 				game.getSkin());
-		teamMemberLabel.setFontScale(0.8f);
+		teamMemberLabel.setFontScale(0.6f);
 		table.add(teamMemberLabel).pad(20).align(Align.left);
 		table.row();
 

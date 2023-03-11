@@ -4,7 +4,7 @@ import entities.GameObject;
 
 public abstract class Collidable extends GameObject {
 
-	public Collidable(int x, int y, int width, int height) {
+	public Collidable(float x, float y, float width, float height) {
 		super(x, y, width, height);
 	}
 

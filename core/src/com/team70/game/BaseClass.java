@@ -11,6 +11,9 @@ import screens.MenuScreen;
 
 public class BaseClass extends Game {
 
+	public static final float WIDTH = 1000;
+	public static final float HEIGHT = 650;
+	
 	public SpriteBatch batch;
 	public BitmapFont font;
 	public Skin skin;
