@@ -1,5 +1,7 @@
 package screens;
 
+import java.util.ArrayList;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
@@ -8,6 +10,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.team70.game.BaseClass;
 
+import entities.Ground;
 import entities.Player;
 
 public class GameScreen extends ScreenAdapter {
@@ -15,7 +18,7 @@ public class GameScreen extends ScreenAdapter {
 	BaseClass game;
 	SpriteBatch batch;
 	OrthographicCamera gameCamera;
-	Texture gameBg;
+	Texture gameBg, groundTexture;
 	Player player;
 
 	public GameScreen(BaseClass game) {
@@ -38,6 +41,7 @@ public class GameScreen extends ScreenAdapter {
 				return true;
 			}
 		});
+		Ground.initPlatform();
 	}
 
 	@Override
@@ -45,6 +49,7 @@ public class GameScreen extends ScreenAdapter {
 		batch.setProjectionMatrix(gameCamera.combined);
 		batch.begin();
 		batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		Ground.drawPlatform(batch);
 		batch.end();
 
 		player.update();
