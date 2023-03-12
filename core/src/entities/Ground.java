@@ -11,11 +11,11 @@ import collision.Collidable;
 
 public class Ground extends Collidable {
 
-	private static Texture platformTexture = new Texture("images/platform.png");
+	private static Texture platformTexture = new Texture("images/ground/platform.png");
 	private static int platformCount = (int) Math.ceil(Gdx.graphics.getWidth() / platformTexture.getWidth()) + 1;
-
-	public static Texture groundTexture = new Texture("images/ground.png");
 	private static ArrayList<Ground> platformList = new ArrayList<Ground>();
+
+	public static Texture groundTexture = new Texture("images/ground/ground.png");
 
 	public Ground(float x, float y, float width, float height) {
 		super(x, y, width, height);
@@ -35,10 +35,28 @@ public class Ground extends Collidable {
 		}
 	}
 
-	public void render(SpriteBatch batch) {
-		batch.begin();
+	public void draw(SpriteBatch batch) {
 		batch.draw(groundTexture, getX(), getY(), getWidth(), getHeight());
-		batch.end();
+	}
+
+	public static ArrayList<Ground> createGroundList() {
+		ArrayList<Ground> groundList = new ArrayList<Ground>();
+		Ground ground1 = new Ground(200, 125, 200, 50);
+		Ground ground2 = new Ground(400, 225, 200, 50);
+		Ground ground3 = new Ground(550, 270, 50, 50);
+		Ground ground4 = new Ground(700, 125, 300, 50);
+		groundList.add(ground1);
+		groundList.add(ground2);
+		groundList.add(ground3);
+		groundList.add(ground4);
+
+		return groundList;
+	}
+
+	public static void drawGroundList(SpriteBatch batch, ArrayList<Ground> goundList) {
+		for (Ground ground : createGroundList()) {
+			ground.draw(batch);
+		}
 	}
 
 }

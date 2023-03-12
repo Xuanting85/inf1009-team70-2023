@@ -5,33 +5,40 @@ import java.util.ArrayList;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.MathUtils;
 import com.team70.game.BaseClass;
 
 import entities.Ground;
+import entities.Obstacles;
 import entities.Player;
 
 public class GameScreen extends ScreenAdapter {
 
-	BaseClass game;
-	SpriteBatch batch;
-	OrthographicCamera gameCamera;
-	Texture gameBg, groundTexture;
-	Player player;
+	private BaseClass game;
+	private SpriteBatch batch;
+	private Texture gameBg;
+	private ArrayList<Ground> groundList;
+	private Player player;
+	private Obstacles[] obstacles;
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
+		groundList = Ground.createGroundList();
 		player = new Player(50, 50, 64, 64, 1);
+
+		obstacles = new Obstacles[3];
+		for (int i = 0; i < obstacles.length; i++) {
+			float x = MathUtils.random(0, Gdx.graphics.getWidth() - 32);
+			float y = MathUtils.random(0, Gdx.graphics.getHeight() - 32);
+			obstacles[i] = new Obstacles(x, y, 32, 32);
+		}
 	}
 
 	@Override
 	public void show() {
 		batch = new SpriteBatch();
-		gameCamera = new OrthographicCamera(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-		gameCamera.position.set(gameCamera.viewportWidth / 2, gameCamera.viewportHeight / 2, 0);
-		gameCamera.update();
 		gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
 
 		Gdx.input.setInputProcessor(new InputAdapter() {
@@ -46,21 +53,18 @@ public class GameScreen extends ScreenAdapter {
 
 	@Override
 	public void render(float delta) {
-		batch.setProjectionMatrix(gameCamera.combined);
 		batch.begin();
 		batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 		Ground.drawPlatform(batch);
+		Ground.drawGroundList(batch, groundList);
 		batch.end();
 
 		player.update();
 		player.render();
-	}
-
-	@Override
-	public void resize(int width, int height) {
-		gameCamera.viewportWidth = width;
-		gameCamera.viewportHeight = height;
-		gameCamera.update();
+		
+		for (Obstacles obstacle : obstacles) {
+			obstacle.render();
+		}
 	}
 
 	@Override
