@@ -1,12 +1,121 @@
 package entities;
 
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
+
+import collision.Collidable;
 import collision.NonCollidable;
 
 public class Items extends NonCollidable {
 
+	private TextureRegion[] textures;
+	private float[] xPositions, yPositions, speeds;
+	private float screenHeight, timer;
+	private int currentItemIndex;
+	private SpriteBatch batch;
+
 	public Items(float x, float y, float width, float height) {
 		super(x, y, width, height);
-		// TODO Auto-generated constructor stub
+		setTextures(new TextureRegion[24]);
+		// Donations
+		getTextures()[0] = new TextureRegion(new Texture("collectables/donations/clothes.png"));
+		getTextures()[1] = new TextureRegion(new Texture("collectables/donations/stationery.png"));
+		getTextures()[2] = new TextureRegion(new Texture("collectables/donations/toys.png"));
+
+		// e-Waste
+		getTextures()[3] = new TextureRegion(new Texture("collectables/eWaste/keyboard.png"));
+		getTextures()[4] = new TextureRegion(new Texture("collectables/eWaste/lightBulb.png"));
+		getTextures()[5] = new TextureRegion(new Texture("collectables/eWaste/mobile.png"));
+
+		// Non-Recyclables
+		getTextures()[6] = new TextureRegion(new Texture("collectables/nonRecyclables/bananaSkin.png"));
+		getTextures()[7] = new TextureRegion(new Texture("collectables/nonRecyclables/cassette.png"));
+		getTextures()[8] = new TextureRegion(new Texture("collectables/nonRecyclables/orangeSkin.png"));
+		getTextures()[9] = new TextureRegion(new Texture("collectables/nonRecyclables/paperDisposables.png"));
+		getTextures()[10] = new TextureRegion(new Texture("collectables/nonRecyclables/plasticCrockery.png"));
+		getTextures()[11] = new TextureRegion(new Texture("collectables/nonRecyclables/stainedFoodContainer.png"));
+		getTextures()[12] = new TextureRegion(new Texture("collectables/nonRecyclables/styrofoam.png"));
+		getTextures()[13] = new TextureRegion(new Texture("collectables/nonRecyclables/woodenChopsticks.png"));
+
+		// Recyclables
+		getTextures()[14] = new TextureRegion(new Texture("collectables/recyclables/cardbox.png"));
+		getTextures()[15] = new TextureRegion(new Texture("collectables/recyclables/cd.png"));
+		getTextures()[16] = new TextureRegion(new Texture("collectables/recyclables/drinkCarton.png"));
+		getTextures()[17] = new TextureRegion(new Texture("collectables/recyclables/glassBottle.png"));
+		getTextures()[18] = new TextureRegion(new Texture("collectables/recyclables/metalTin.png"));
+		getTextures()[19] = new TextureRegion(new Texture("collectables/recyclables/newspaper.png"));
+		getTextures()[20] = new TextureRegion(new Texture("collectables/recyclables/paintCan.png"));
+		getTextures()[21] = new TextureRegion(new Texture("collectables/recyclables/paper.png"));
+		getTextures()[22] = new TextureRegion(new Texture("collectables/recyclables/plasticBottle.png"));
+		getTextures()[23] = new TextureRegion(new Texture("collectables/recyclables/ziplockBag.png"));
+
+		setxPositions(new float[getTextures().length]);
+		setyPositions(new float[getTextures().length]);
+		speeds = new float[getTextures().length];
+		screenHeight = Gdx.graphics.getHeight();
+		timer = 0;
+		currentItemIndex = MathUtils.random(getTextures().length - 1);
+		batch = new SpriteBatch();
+
+		// Initialize the x, y positions and speeds of each texture
+		for (int i = 0; i < getTextures().length; i++) {
+			getxPositions()[i] = MathUtils.random(0, Gdx.graphics.getWidth() - getTextures()[i].getRegionWidth());
+			getyPositions()[i] = MathUtils.random(-screenHeight, -getTextures()[i].getRegionHeight());
+			speeds[i] = MathUtils.random(50, 200);
+		}
+	}
+
+	public TextureRegion[] getTextures() {
+		return textures;
+	}
+
+	public void setTextures(TextureRegion[] textures) {
+		this.textures = textures;
+	}
+
+	public float[] getxPositions() {
+		return xPositions;
+	}
+
+	public void setxPositions(float[] xPositions) {
+		this.xPositions = xPositions;
+	}
+
+	public float[] getyPositions() {
+		return yPositions;
+	}
+
+	public void setyPositions(float[] yPositions) {
+		this.yPositions = yPositions;
 	}
 	
+	public void render(float delta, Player player) {
+		batch.begin();
+		timer += delta;
+
+		// Update the current item
+		getyPositions()[currentItemIndex] -= speeds[currentItemIndex] * delta;
+		batch.draw(getTextures()[currentItemIndex], getxPositions()[currentItemIndex],
+				getyPositions()[currentItemIndex]);
+
+		// Check for collision with player
+		Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
+				getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
+		if (currentItem.collideWith(player)) {
+			System.out.println("Collision");
+		}
+
+		// If the current item goes off the top of the screen, drop a new item
+		if (getyPositions()[currentItemIndex] < -getTextures()[currentItemIndex].getRegionHeight()) {
+			currentItemIndex = MathUtils.random(getTextures().length - 1);
+			getyPositions()[currentItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
+			speeds[currentItemIndex] = MathUtils.random(50, 200);
+		}
+
+		batch.end();
+	}
+
 }

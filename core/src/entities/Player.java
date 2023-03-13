@@ -16,9 +16,6 @@ public class Player extends Collidable {
 	private int currentSpriteIndex;
 	private float stateTime; // for player animation
 	private boolean isMoving;
-	private boolean isJumping;
-	private float jumpHeight;
-	private float jumpDuration;
 
 	private SpriteBatch batch;
 
@@ -30,43 +27,36 @@ public class Player extends Collidable {
 		this.batch = new SpriteBatch();
 		this.stateTime = 0f;
 		this.isMoving = false;
-		this.isJumping = false;
-		this.jumpHeight = 200f;
-		this.jumpDuration = 0.5f;
 	}
 
-	public void update() {
+	public void update(Items items) {
 		if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
 			currentSpriteIndex = (currentSpriteIndex + 1) % 3;
-			setX(this.getX() - speed);
+			if (getX() > 0) { // Check if player is within left screen boundary
+				setX(this.getX() - speed);
+			}
 			isMoving = true;
 		} else if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
 			currentSpriteIndex = (currentSpriteIndex + 1) % 3 + 3;
-			setX(getX() + speed);
+			if (getX() < Gdx.graphics.getWidth() - getWidth()) { // Check if player is within right screen boundary
+				setX(getX() + speed);
+			}
 			isMoving = true;
 		} else {
 			currentSpriteIndex = 0;
 			isMoving = false;
 		}
-		if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) && !isJumping) {
-			isJumping = true;
-			jumpHeight = 200f;
-			jumpDuration = 0.5f;
-		}
-		if (isJumping) {
-			float jumpSpeed = jumpHeight / jumpDuration;
-			if (jumpDuration > 0.25f) { // player is going up
-				setY((getY() + jumpSpeed * Gdx.graphics.getDeltaTime()));
-			} else { // player is coming down
-				setY((getY() - jumpSpeed * Gdx.graphics.getDeltaTime()));
-			}
-			jumpHeight -= jumpSpeed * Gdx.graphics.getDeltaTime();
-			jumpDuration -= Gdx.graphics.getDeltaTime();
-			if (jumpDuration <= 0) {
-				isJumping = false;
-				setY(0); // set player back to ground level
+
+		Collidable playerObject = new Collidable(getX(), getY(), getWidth(), getHeight());
+		for (int i = 0; i < items.getTextures().length; i++) {
+			Collidable itemObject = new Collidable(items.getxPositions()[i], items.getyPositions()[i],
+					items.getTextures()[i].getRegionWidth(), items.getTextures()[i].getRegionHeight());
+
+			if (playerObject.collideWith(itemObject)) {
+				System.out.println("Collided");
 			}
 		}
+
 		stateTime += Gdx.graphics.getDeltaTime();
 	}
 

@@ -53,7 +53,7 @@ public class Ground extends Collidable {
 		return groundList;
 	}
 
-	public static void drawGroundList(SpriteBatch batch, ArrayList<Ground> goundList) {
+	public static void drawGroundList(SpriteBatch batch, ArrayList<Ground> groundList) {
 		for (Ground ground : createGroundList()) {
 			ground.draw(batch);
 		}
