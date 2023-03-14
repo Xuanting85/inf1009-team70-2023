@@ -9,6 +9,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.assets.AssetManager;
 
 //ScreenAdapter implements Screen w/o defining every function while providing constructors 
 // that stores the instance of MyGdxGame passed into its constructors
@@ -59,7 +60,7 @@ public class TitleScreen extends ScreenAdapter {
 		table.row();
 
 		// Create first row of buttons
-		table.add(createButton("Play", new GameScreen(game))).width(200).height(100).pad(10);
+		table.add(createButton("Play", new LoadingScreen(game))).width(200).height(100).pad(10);
 		table.add(createButton("Instructions", new InstructionScreen(game))).width(200).height(100).pad(10);
 
 		// Create second row of buttons

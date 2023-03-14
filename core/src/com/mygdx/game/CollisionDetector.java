@@ -2,16 +2,16 @@ package com.mygdx.game;
 
 public class CollisionDetector {
 
-	public static boolean collisionCheck(float circleX, float circleY, float circleRadius, float rectX,
+	public static boolean collisionCheck(float playerX, float playerY, float playerHeight, float playerWidth, float rectX,
 			float rectY, float rectWidth, float rectHeight) {
-		float closestX = clamp(circleX, rectX, rectX + rectWidth);
-		float closestY = clamp(circleY, rectY, rectY + rectHeight);
+		float closestX = clamp(playerX, rectX, rectX + rectWidth);
+		float closestY = clamp(playerY, rectY, rectY + rectHeight);
 
-		float distanceX = circleX - closestX;
-		float distanceY = circleY - closestY;
+		float distanceX = playerX - closestX;
+		float distanceY = playerY - closestY;
 
 		float distanceSquared = distanceX * distanceX + distanceY * distanceY;
-		return distanceSquared < circleRadius * circleRadius;
+		return distanceSquared < playerHeight * playerWidth;
 	}
 
 	private static float clamp(float value, float min, float max) {
