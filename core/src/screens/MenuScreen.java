@@ -11,6 +11,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.team70.game.BaseClass;
+import com.badlogic.gdx.assets.AssetManager;
 
 //ScreenAdapter implements Screen w/o defining every function while providing constructors 
 //that stores the instance of MyGdxGame passed into its constructors
@@ -21,6 +22,7 @@ public class MenuScreen extends ScreenAdapter {
 	Stage stage;
 	SpriteBatch batch;
 	Texture backgroundTexture;
+	public AssetManager assests;
 
 	public MenuScreen(BaseClass game) {
 		this.game = game;
@@ -47,6 +49,7 @@ public class MenuScreen extends ScreenAdapter {
 	// automatically called when Screen becomes the current screen
 	@Override
 	public void show() {
+		assests = new AssetManager();
 		batch = new SpriteBatch();
 		backgroundTexture = new Texture(Gdx.files.internal("images/background.png"));
 
@@ -63,7 +66,7 @@ public class MenuScreen extends ScreenAdapter {
 		// Create new row after titleLabel
 		table.row();
 
-		table.add(createLabel("PLAY", new GameScreen(game))).pad(5);
+		table.add(createLabel("PLAY", new LoadingScreen(game))).pad(5);
 		table.add(createLabel("INSTRUCTIONS", new InstructionScreen(game))).pad(5);
 		table.row();
 		table.add(createLabel("CREDITS", new CreditScreen(game))).pad(10);
@@ -95,6 +98,7 @@ public class MenuScreen extends ScreenAdapter {
 	@Override
 	public void dispose() {
 		stage.dispose();
+		assests.dispose();
 		backgroundTexture.dispose();
 	}
 }
