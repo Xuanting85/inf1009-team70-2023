@@ -96,24 +96,20 @@ public class Items extends NonCollidable {
 		batch.begin();
 		timer += delta;
 
-		// Update the current item
-		getyPositions()[currentItemIndex] -= speeds[currentItemIndex] * delta;
-		batch.draw(getTextures()[currentItemIndex], getxPositions()[currentItemIndex],
-				getyPositions()[currentItemIndex]);
-
 		// Check for collision with player
 		Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
 				getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
 		if (currentItem.collideWith(player)) {
-			System.out.println("Boom");
-			// Hide the item
-			getyPositions()[currentItemIndex] = screenHeight + getTextures()[currentItemIndex].getRegionHeight();
-
 			// Drop a new item
 			currentItemIndex = MathUtils.random(getTextures().length - 1);
 			getyPositions()[currentItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
 			speeds[currentItemIndex] = MathUtils.random(100, 200);
 		}
+
+		// Update the current item
+		getyPositions()[currentItemIndex] -= speeds[currentItemIndex] * delta;
+		batch.draw(getTextures()[currentItemIndex], getxPositions()[currentItemIndex],
+				getyPositions()[currentItemIndex]);
 
 		// If the current item goes off the bottom of the screen, drop a new item
 		if (getyPositions()[currentItemIndex] < -getTextures()[currentItemIndex].getRegionHeight()) {
