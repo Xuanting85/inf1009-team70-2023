@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.MathUtils;
 
 import collision.Collidable;
 
@@ -47,15 +48,16 @@ public class Player extends Collidable {
 			isMoving = false;
 		}
 
-		Collidable playerObject = new Collidable(getX(), getY(), getWidth(), getHeight());
-		for (int i = 0; i < items.getTextures().length; i++) {
-			Collidable itemObject = new Collidable(items.getxPositions()[i], items.getyPositions()[i],
-					items.getTextures()[i].getRegionWidth(), items.getTextures()[i].getRegionHeight());
-
-			if (playerObject.collideWith(itemObject)) {
-				System.out.println("Collided");
-			}
-		}
+		// Check for collision with all items
+//		Collidable playerObject = new Collidable(getX(), getY(), getWidth(), getHeight());
+//		for (int i = 0; i < items.getTextures().length; i++) {
+//			Collidable itemObject = new Collidable(items.getxPositions()[i], items.getyPositions()[i],
+//					items.getTextures()[i].getRegionWidth(), items.getTextures()[i].getRegionHeight());
+//
+//			if (playerObject.collideWith(itemObject)) {
+//				System.out.println("Collided");
+//			}
+//		}
 
 		stateTime += Gdx.graphics.getDeltaTime();
 	}
@@ -89,4 +91,5 @@ public class Player extends Collidable {
 
 		return playerSprites;
 	}
+
 }

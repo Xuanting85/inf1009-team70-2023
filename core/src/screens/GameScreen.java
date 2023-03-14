@@ -22,7 +22,7 @@ public class GameScreen extends ScreenAdapter {
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
-		player = new Player(450, 0, 64, 64, 2);
+		player = new Player(450, 0, 64, 64, 10);
 		items = new Items(0, Gdx.graphics.getHeight() - 64, 64, 64);
 	}
 

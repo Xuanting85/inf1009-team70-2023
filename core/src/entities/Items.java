@@ -64,7 +64,7 @@ public class Items extends NonCollidable {
 		for (int i = 0; i < getTextures().length; i++) {
 			getxPositions()[i] = MathUtils.random(0, Gdx.graphics.getWidth() - getTextures()[i].getRegionWidth());
 			getyPositions()[i] = MathUtils.random(-screenHeight, -getTextures()[i].getRegionHeight());
-			speeds[i] = MathUtils.random(50, 200);
+			speeds[i] = MathUtils.random(100, 200);
 		}
 	}
 
@@ -91,7 +91,7 @@ public class Items extends NonCollidable {
 	public void setyPositions(float[] yPositions) {
 		this.yPositions = yPositions;
 	}
-	
+
 	public void render(float delta, Player player) {
 		batch.begin();
 		timer += delta;
@@ -105,14 +105,21 @@ public class Items extends NonCollidable {
 		Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
 				getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
 		if (currentItem.collideWith(player)) {
-			System.out.println("Collision");
+			System.out.println("Boom");
+			// Hide the item
+			getyPositions()[currentItemIndex] = screenHeight + getTextures()[currentItemIndex].getRegionHeight();
+
+			// Drop a new item
+			currentItemIndex = MathUtils.random(getTextures().length - 1);
+			getyPositions()[currentItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
+			speeds[currentItemIndex] = MathUtils.random(100, 200);
 		}
 
-		// If the current item goes off the top of the screen, drop a new item
+		// If the current item goes off the bottom of the screen, drop a new item
 		if (getyPositions()[currentItemIndex] < -getTextures()[currentItemIndex].getRegionHeight()) {
 			currentItemIndex = MathUtils.random(getTextures().length - 1);
 			getyPositions()[currentItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
-			speeds[currentItemIndex] = MathUtils.random(50, 200);
+			speeds[currentItemIndex] = MathUtils.random(100, 200);
 		}
 
 		batch.end();
