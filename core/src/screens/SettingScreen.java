@@ -17,10 +17,10 @@ import com.team70.game.BaseClass;
 
 public class SettingScreen extends ScreenAdapter {
 
-	BaseClass game;
-	Stage stage;
-	Slider musicVolumeSlider;
-	Slider soundVolumeSlider;
+	private BaseClass game;
+	private Stage stage;
+	private Slider musicVolumeSlider;
+	private Slider soundVolumeSlider;
 
 	public SettingScreen(BaseClass game) {
 		this.game = game;

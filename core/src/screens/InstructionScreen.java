@@ -17,11 +17,11 @@ import com.team70.game.BaseClass;
 
 public class InstructionScreen extends ScreenAdapter {
 
-	BaseClass game;
-	Stage stage;
-	SpriteBatch batch;
-	TextureAtlas textureAtlas;
-	Sprite leftKey, rightKey, spaceKey;
+	private BaseClass game;
+	private Stage stage;
+	private SpriteBatch batch;
+	private TextureAtlas textureAtlas;
+	private Sprite leftKey, rightKey;
 
 	public InstructionScreen(BaseClass game) {
 		this.game = game;
@@ -34,7 +34,6 @@ public class InstructionScreen extends ScreenAdapter {
 		textureAtlas = new TextureAtlas(Gdx.files.internal("controls/keys.txt"));
 		leftKey = textureAtlas.createSprite("leftKey64");
 		rightKey = textureAtlas.createSprite("rightKey64");
-		spaceKey = textureAtlas.createSprite("spaceKey");
 
 		// Create a table to organize the UI elements
 		Table table = new Table();
@@ -51,10 +50,6 @@ public class InstructionScreen extends ScreenAdapter {
 		Label instructionLabel1 = new Label("- Use left and right arrow keys to move.", game.getSkin());
 		instructionLabel1.setFontScale(0.8f);
 		table.add(instructionLabel1).pad(30).padBottom(150).align(Align.left);
-		table.row();
-		Label instructionLabel2 = new Label("- Press space to jump.", game.getSkin());
-		instructionLabel2.setFontScale(0.8f);
-		table.add(instructionLabel2).pad(30).padBottom(150).align(Align.left);
 		table.row();
 
 		// Add a back label to return to Menu Screen
@@ -84,8 +79,6 @@ public class InstructionScreen extends ScreenAdapter {
 		leftKey.draw(batch);
 		rightKey.setPosition(120, 350);
 		rightKey.draw(batch);
-		spaceKey.setPosition(50, 110);
-		spaceKey.draw(batch);
 		batch.end();
 
 		stage.act(delta);

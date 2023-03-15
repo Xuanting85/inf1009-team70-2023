@@ -14,8 +14,8 @@ import com.team70.game.BaseClass;
 
 public class CreditScreen extends ScreenAdapter {
 
-	BaseClass game;
-	Stage stage;
+	private BaseClass game;
+	private Stage stage;
 
 	public CreditScreen(BaseClass game) {
 		this.game = game;

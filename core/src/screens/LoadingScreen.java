@@ -11,7 +11,6 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.utils.Align;
-import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
@@ -34,6 +33,7 @@ public class LoadingScreen extends ScreenAdapter {
 
 		queueAssets();
 	}
+
 	private void queueAssets() {
 		game.assets.load("images/gameBackground.png", Texture.class);
 		game.assets.load("player/boyLeft1.png", Texture.class);
@@ -65,7 +65,6 @@ public class LoadingScreen extends ScreenAdapter {
 		// Create new row after label
 		table.row();
 
-
 		// Add table to the stage
 		stage.addActor(table);
 
@@ -73,20 +72,20 @@ public class LoadingScreen extends ScreenAdapter {
 		Gdx.input.setInputProcessor(stage);
 	}
 
-	private void update(float delta) { //to keep checking if the assets are done loading
+	private void update(float delta) { // to keep checking if the assets are done loading
 		progress = MathUtils.lerp(progress, game.assets.getProgress(), .1f);
-		if(game.assets.update() && progress >= game.assets.getProgress() - .001f) {
+		if (game.assets.update() && progress >= game.assets.getProgress() - .001f) {
 			game.setScreen(new GameScreen(game));
 		}
 	}
 
 	@Override
 	public void render(float delta) {
-		//ScreenUtils.clear(Color.OLIVE);
-		//stage.act(delta);
-		//stage.draw();
+		// ScreenUtils.clear(Color.OLIVE);
+		// stage.act(delta);
+		// stage.draw();
 
-		//Gdx.gl.glClearColor(1f, 1f, 1f, 1f);
+		// Gdx.gl.glClearColor(1f, 1f, 1f, 1f);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		batch.begin();
 		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -94,18 +93,18 @@ public class LoadingScreen extends ScreenAdapter {
 
 		update(delta);
 
-		//ScreenUtils.clear(Color.OLIVE);
+		// ScreenUtils.clear(Color.OLIVE);
 		stage.act(delta);
 		stage.draw();
 
 		shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
 		shapeRenderer.setColor(Color.BLACK);
-		shapeRenderer.rect(32,game.camera.viewportHeight / 2 - 8, game.camera.viewportWidth - 64, 16);
+		shapeRenderer.rect(32, game.camera.viewportHeight / 2 - 8, game.camera.viewportWidth - 64, 16);
 
-		//for progress bar status
+		// for progress bar status
 		shapeRenderer.setColor(Color.BLUE);
-		shapeRenderer.rect(32,game.camera.viewportHeight / 2 - 8, progress * (game.camera.viewportWidth - 64), 16);
-		//cant create this for some reason...
+		shapeRenderer.rect(32, game.camera.viewportHeight / 2 - 8, progress * (game.camera.viewportWidth - 64), 16);
+		// cant create this for some reason...
 		shapeRenderer.end();
 
 //		game.batch.begin();

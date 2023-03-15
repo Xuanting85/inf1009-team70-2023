@@ -14,8 +14,8 @@ import com.team70.game.BaseClass;
 
 public class GameOverScreen extends ScreenAdapter {
 
-	BaseClass game;
-	Stage stage;
+	private BaseClass game;
+	private Stage stage;
 
 	public GameOverScreen(BaseClass game) {
 		this.game = game;

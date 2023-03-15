@@ -10,8 +10,8 @@ import com.team70.game.BaseClass;
 
 public class SortingScreen extends ScreenAdapter {
 
-	BaseClass game;
-	Stage stage;
+	private BaseClass game;
+	private Stage stage;
 
 	public SortingScreen(BaseClass game) {
 		this.game = game;

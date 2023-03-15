@@ -18,10 +18,10 @@ import com.badlogic.gdx.assets.AssetManager;
 
 public class MenuScreen extends ScreenAdapter {
 
-	BaseClass game;
-	Stage stage;
-	SpriteBatch batch;
-	Texture backgroundTexture;
+	private BaseClass game;
+	private Stage stage;
+	private SpriteBatch batch;
+	private Texture backgroundTexture;
 	public AssetManager assests;
 
 	public MenuScreen(BaseClass game) {
@@ -57,7 +57,7 @@ public class MenuScreen extends ScreenAdapter {
 		Table table = new Table();
 		table.setFillParent(true);
 		stage.addActor(table);
-		
+
 		// Add a title label to top of the screen
 		Label titleLabel = new Label("Save The Earth", game.getSkin());
 		titleLabel.setFontScale(3f);
@@ -74,17 +74,16 @@ public class MenuScreen extends ScreenAdapter {
 		table.row();
 		table.add(createLabel("SETTINGS", new SettingScreen(game))).colspan(2).center().expandX();
 
-
 		// Set the input processor to the stage
 		Gdx.input.setInputProcessor(stage);
 	}
-	
+
 	@Override
-	public void render(float delta) {		
+	public void render(float delta) {
 		batch.begin();
 		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 		batch.end();
-		
+
 		stage.act(delta);
 		stage.draw();
 	}

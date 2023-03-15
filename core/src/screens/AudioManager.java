@@ -12,11 +12,20 @@ public class AudioManager {
 	private long soundId;
 	private float musicVolume = 1.0f;
 	private float soundVolume = 1.0f;
+	private float effectVolume = 1.0f;
+    private static AudioManager instance;
 
 	public AudioManager() {
 		bgMusic = Gdx.audio.newMusic(Gdx.files.internal("sounds/bgMusic.ogg"));
 		menuClick = Gdx.audio.newSound(Gdx.files.internal("sounds/menuClick.wav"));
 		soundEffect = Gdx.audio.newSound(Gdx.files.internal("sounds/collide.wav"));
+	}
+
+	public static AudioManager getInstance() {
+		if (instance == null) {
+			instance = new AudioManager();
+		}
+		return instance;
 	}
 
 	public void playMusic() {
@@ -39,6 +48,16 @@ public class AudioManager {
 		menuClick.stop();
 	}
 
+	public void playEffect() {
+		soundId = soundEffect.play();
+		soundEffect.setVolume(soundId, effectVolume);
+		soundEffect.setLooping(soundId, false);
+	}
+
+	public void stopEffect() {
+		soundEffect.stop();
+	}
+
 	public float getMusicVolume() {
 		return musicVolume;
 	}
@@ -54,6 +73,14 @@ public class AudioManager {
 
 	public void setSoundVolume(float volume) {
 		this.soundVolume = MathUtils.clamp(volume, 0.0f, 1.0f);
+	}
+
+	public float getEffectVolume() {
+		return effectVolume;
+	}
+
+	public void setEffectVolume(float volume) {
+		this.effectVolume = MathUtils.clamp(volume, 0.0f, 1.0f);
 	}
 
 	public void dispose() {
