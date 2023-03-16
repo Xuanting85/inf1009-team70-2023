@@ -7,6 +7,9 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
@@ -22,6 +25,7 @@ public class SortingScreen extends ScreenAdapter {
 	private Texture gameBg;
 	private Items items;
 	private BitmapFont font;
+	private Items newItem;
 
 
 	public SortingScreen(BaseClass game, Items items) {
@@ -29,6 +33,10 @@ public class SortingScreen extends ScreenAdapter {
 	    this.items = items;
 		stage = new Stage();
 //		items = new Items(0, Gdx.graphics.getHeight() - 64, 64, 64);
+	    float itemX = Gdx.graphics.getWidth() / 2 - 32; // Assuming item size is 64x64
+	    float itemY = Gdx.graphics.getHeight() / 2 - 32;
+	    newItem = new Items(items.getTextures()[0], itemX, itemY);
+		
 		}
 	
 
@@ -41,8 +49,13 @@ public class SortingScreen extends ScreenAdapter {
 		Gdx.input.setInputProcessor(new InputAdapter() {
 			@Override
 			public boolean touchDown(int x, int y, int pointer, int button) {
-				game.setScreen(new GameOverScreen(game));
+//				game.setScreen(new GameOverScreen(game));
+			    float touchX = x;
+			    float touchY = Gdx.graphics.getHeight() - y;
+				System.out.println("Click");
+			    newItem.handleInput(touchX, touchY);
 				return true;
+				
 			}
 		});
 	}
@@ -63,6 +76,8 @@ public class SortingScreen extends ScreenAdapter {
 	        int itemScore = items.getItemScores()[i];
 	        font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
 	    }
+	    
+	    batch.draw(newItem.getTextures()[0], newItem.getX(), newItem.getY());
 
 	    batch.end();
 	}

@@ -23,4 +23,9 @@ public class Collidable extends GameObject {
 
 	}
 
+	public boolean contains(float x, float y) {
+	    return x >= this.getX() && x <= this.getX() + this.getWidth()
+	        && y >= this.getY() && y <= this.getY() + this.getHeight();
+	}
+
 }
