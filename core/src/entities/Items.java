@@ -17,6 +17,8 @@ public class Items extends Collidable {
 	private float[] xPositions, yPositions, speeds;
 	private float screenHeight, timer;
 	private int currentItemIndex;
+	private int secondItemIndex;
+	private int thirdItemIndex;
 	private SpriteBatch batch;
 	private int collisionCount;
 	private static int[] itemScores = new int[24];
@@ -65,6 +67,8 @@ public class Items extends Collidable {
 		screenHeight = Gdx.graphics.getHeight();
 		timer = 0;
 		currentItemIndex = MathUtils.random(getTextures().length - 1);
+		secondItemIndex = MathUtils.random(getTextures().length - 1);
+		thirdItemIndex = MathUtils.random(getTextures().length - 1);
 		batch = new SpriteBatch();
 
 		// Initialize the x, y positions and speeds of each texture
@@ -157,10 +161,22 @@ public class Items extends Collidable {
 		batch.draw(getTextures()[currentItemIndex].getTexture(), getxPositions()[currentItemIndex],
 	            getyPositions()[currentItemIndex]);
 
+		getyPositions()[secondItemIndex] -= speeds[secondItemIndex] * delta;
+		batch.draw(getTextures()[secondItemIndex].getTexture(), getxPositions()[secondItemIndex],
+				getyPositions()[secondItemIndex]);
+
+		getyPositions()[thirdItemIndex] -= speeds[thirdItemIndex] * delta;
+		batch.draw(getTextures()[thirdItemIndex].getTexture(), getxPositions()[thirdItemIndex],
+				getyPositions()[thirdItemIndex]);
+
 		// Check for collision with player
 		Collidable playerObject = new Collidable(player.getX(), player.getY(), player.getWidth(), player.getHeight());
 		Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
 		            getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
+		Collidable secondItem = new Collidable(getxPositions()[secondItemIndex], getyPositions()[secondItemIndex],
+				getTextures()[secondItemIndex].getRegionWidth(), getTextures()[secondItemIndex].getRegionHeight());
+		Collidable thirdItem = new Collidable(getxPositions()[thirdItemIndex], getyPositions()[thirdItemIndex],
+				getTextures()[thirdItemIndex].getRegionWidth(), getTextures()[thirdItemIndex].getRegionHeight());
 		if (playerObject.collideWith(currentItem)) {
 			System.out.println("Boom");
 			audioManager.playEffect();
@@ -174,6 +190,32 @@ public class Items extends Collidable {
 			currentItemIndex = MathUtils.random(getTextures().length - 1);
 			getyPositions()[currentItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
 			speeds[currentItemIndex] = MathUtils.random(100, 200);
+		} else if (playerObject.collideWith(secondItem)) {
+			System.out.println("Boom");
+			audioManager.playEffect();
+			// Increment the collision count
+			itemScores[secondItemIndex]++;
+
+			// Hide the item
+			getyPositions()[secondItemIndex] = screenHeight + getTextures()[secondItemIndex].getRegionHeight();
+
+			// Drop a new item
+			secondItemIndex = MathUtils.random(getTextures().length - 1);
+			getyPositions()[secondItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
+			speeds[secondItemIndex] = MathUtils.random(100, 150);
+		} else if (playerObject.collideWith(thirdItem)) {
+			System.out.println("Boom");
+			audioManager.playEffect();
+			// Increment the collision count
+			itemScores[thirdItemIndex]++;
+
+			// Hide the item
+			getyPositions()[thirdItemIndex] = screenHeight + getTextures()[thirdItemIndex].getRegionHeight();
+
+			// Drop a new item
+			thirdItemIndex = MathUtils.random(getTextures().length - 1);
+			getyPositions()[thirdItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
+			speeds[thirdItemIndex] = MathUtils.random(50, 150);
 		}
 
 		// If the current item goes off the bottom of the screen, drop a new item
@@ -181,6 +223,14 @@ public class Items extends Collidable {
 			currentItemIndex = MathUtils.random(getTextures().length - 1);
 			getyPositions()[currentItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
 			speeds[currentItemIndex] = MathUtils.random(100, 200);
+		} else if (getyPositions()[secondItemIndex] < -getTextures()[secondItemIndex].getRegionHeight()) {
+			secondItemIndex = MathUtils.random(getTextures().length - 1);
+			getyPositions()[secondItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
+			speeds[secondItemIndex] = MathUtils.random(100, 150);
+		} else if (getyPositions()[thirdItemIndex] < -getTextures()[thirdItemIndex].getRegionHeight()) {
+			thirdItemIndex = MathUtils.random(getTextures().length - 1);
+			getyPositions()[thirdItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
+			speeds[thirdItemIndex] = MathUtils.random(50, 150);
 		}
 
 		batch.end();

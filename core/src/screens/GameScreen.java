@@ -68,6 +68,7 @@ public class GameScreen extends ScreenAdapter {
   Gdx.input.setInputProcessor(stage);
  }
 
+
  @Override
  public void render(float delta) {
      ScreenUtils.clear(Color.OLIVE);
@@ -75,11 +76,23 @@ public class GameScreen extends ScreenAdapter {
      batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
      
      // Render the item scores
+//     font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+//     for (int i = 0; i < items.getTextures().length; i++) {
+//         String itemName = items.getTextures()[i].toString();
+//         int itemScore = items.getItemScores()[i];
+//         font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
+//     }
      font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
-     for (int i = 0; i < items.getTextures().length; i++) {
+     int totalScore = 0;
+     int[] previousScores = new int[items.getTextures().length];
+     for (int i = 0; i < items.getTextures().length; i++){
          String itemName = items.getTextures()[i].toString();
          int itemScore = items.getItemScores()[i];
-         font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
+         if (itemScore > previousScores[i]){
+            totalScore += itemScore;
+         }
+         previousScores[i] = totalScore;
+         font.draw(batch, "" + totalScore, 100,Gdx.graphics.getHeight() - 30 - 20*i);
      }
 
      // Render the player and items
