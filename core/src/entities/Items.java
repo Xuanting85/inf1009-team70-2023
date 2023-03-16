@@ -8,14 +8,20 @@ import com.badlogic.gdx.math.MathUtils;
 
 import collision.Collidable;
 import collision.NonCollidable;
+import screens.AudioManager;
 
-public class Items extends NonCollidable {
+public class Items extends Collidable {
 
 	private TextureRegion[] textures;
 	private float[] xPositions, yPositions, speeds;
 	private float screenHeight, timer;
 	private int currentItemIndex;
 	private SpriteBatch batch;
+	private int collisionCount;
+	private int[] itemScores = new int[24];
+	private AudioManager audioManager = AudioManager.getInstance();
+	
+
 
 	public Items(float x, float y, float width, float height) {
 		super(x, y, width, height);
@@ -91,25 +97,39 @@ public class Items extends NonCollidable {
 	public void setyPositions(float[] yPositions) {
 		this.yPositions = yPositions;
 	}
-
+	
+	public int[] getItemScores() {
+	    return itemScores;
+	}
+	
+	
 	public void render(float delta, Player player) {
 		batch.begin();
 		timer += delta;
 
+		// Update the current item
+		getyPositions()[currentItemIndex] -= speeds[currentItemIndex] * delta;
+		batch.draw(getTextures()[currentItemIndex], getxPositions()[currentItemIndex],
+	            getyPositions()[currentItemIndex]);
+
 		// Check for collision with player
+		Collidable playerObject = new Collidable(player.getX(), player.getY(), player.getWidth(), player.getHeight());
 		Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
-				getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
-		if (currentItem.collideWith(player)) {
+		            getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
+		if (playerObject.collideWith(currentItem)) {
+			System.out.println("Boom");
+			audioManager.playEffect();
+		    // Increment the collision count
+		    itemScores[currentItemIndex]++;
+			
+			// Hide the item
+			getyPositions()[currentItemIndex] = screenHeight + getTextures()[currentItemIndex].getRegionHeight();
+
 			// Drop a new item
 			currentItemIndex = MathUtils.random(getTextures().length - 1);
 			getyPositions()[currentItemIndex] = MathUtils.random(screenHeight, 2 * screenHeight);
 			speeds[currentItemIndex] = MathUtils.random(100, 200);
 		}
-
-		// Update the current item
-		getyPositions()[currentItemIndex] -= speeds[currentItemIndex] * delta;
-		batch.draw(getTextures()[currentItemIndex], getxPositions()[currentItemIndex],
-				getyPositions()[currentItemIndex]);
 
 		// If the current item goes off the bottom of the screen, drop a new item
 		if (getyPositions()[currentItemIndex] < -getTextures()[currentItemIndex].getRegionHeight()) {
@@ -120,5 +140,4 @@ public class Items extends NonCollidable {
 
 		batch.end();
 	}
-
 }

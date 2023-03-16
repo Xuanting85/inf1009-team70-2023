@@ -52,19 +52,23 @@ public class Player extends Collidable {
 		}
 
 		// Check for collision with all items
-		Collidable playerObject = new Collidable(getX(), getY(), getWidth(), getHeight());
-		for (int i = 0; i < items.getTextures().length; i++) {
-			Collidable itemObject = new Collidable(items.getxPositions()[i], items.getyPositions()[i],
-					items.getTextures()[i].getRegionWidth(), items.getTextures()[i].getRegionHeight());
-
-			if (playerObject.collideWith(itemObject)) {
-			    // Set item position outside the screen to hide it
-				audioManager.playEffect();
-			    items.getxPositions()[i] = -items.getTextures()[i].getRegionWidth();
-			    items.getyPositions()[i] = -items.getTextures()[i].getRegionHeight();
-			}
-
-		}
+//		Collidable playerObject = new Collidable(getX(), getY(), getWidth(), getHeight());
+//		for (int i = 0; i < items.getTextures().length; i++) {
+//			Collidable itemObject = new Collidable(items.getxPositions()[i], items.getyPositions()[i],
+//					items.getTextures()[i].getRegionWidth(), items.getTextures()[i].getRegionHeight());
+//
+//			if (playerObject.collideWith(itemObject)) {
+//			    // Set item position outside the screen to hide it
+//				audioManager.playEffect();
+//			    items.getxPositions()[i] = -items.getTextures()[i].getRegionWidth();
+//			    items.getyPositions()[i] = -items.getTextures()[i].getRegionHeight();
+//			    
+//
+//
+//
+//			}
+//
+//		}
 
 		stateTime += Gdx.graphics.getDeltaTime();
 	}
@@ -98,5 +102,7 @@ public class Player extends Collidable {
 
 		return playerSprites;
 	}
+	
+	
 
 }

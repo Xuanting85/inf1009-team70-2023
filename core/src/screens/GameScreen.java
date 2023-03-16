@@ -5,6 +5,7 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
@@ -19,6 +20,7 @@ public class GameScreen extends ScreenAdapter {
 	private Texture gameBg;
 	private Player player;
 	private Items items;
+	private BitmapFont font;
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
@@ -30,6 +32,7 @@ public class GameScreen extends ScreenAdapter {
 	public void show() {
 		batch = new SpriteBatch();
 		gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
+		font = new BitmapFont();
 
 		Gdx.input.setInputProcessor(new InputAdapter() {
 			@Override
@@ -43,15 +46,26 @@ public class GameScreen extends ScreenAdapter {
 
 	@Override
 	public void render(float delta) {
-		ScreenUtils.clear(Color.OLIVE);
-		batch.begin();
-		batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-		batch.end();
+	    ScreenUtils.clear(Color.OLIVE);
+	    batch.begin();
+	    batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+	    
+	    // Render the item scores
+	    font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+	    for (int i = 0; i < items.getTextures().length; i++) {
+	        String itemName = items.getTextures()[i].toString();
+	        int itemScore = items.getItemScores()[i];
+	        font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
+	    }
 
-		player.update(items);
-		player.render();
-		items.render(delta, player);
+	    // Render the player and items
+	    
+	    player.update(items);
+	    player.render();
+	    items.render(delta, player);
 
+
+	    batch.end();
 	}
 
 	@Override
@@ -63,6 +77,7 @@ public class GameScreen extends ScreenAdapter {
 	public void dispose() {
 		gameBg.dispose();
 		batch.dispose();
+		font.dispose();
 	}
 
 }
