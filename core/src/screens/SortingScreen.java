@@ -10,35 +10,30 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
-import entities.ImageObject;
+
 import entities.Items;
 import entities.Player;
 
-import java.awt.*;
-
 public class SortingScreen extends ScreenAdapter {
 
+	Stage stage;
 	private BaseClass game;
 	private SpriteBatch batch;
 	private Texture gameBg;
 	private Items items;
 	private BitmapFont font;
-	private ImageObject donationBox;
-	private ImageObject ewasteBox;
-	private ImageObject nonRecBox;
-	private ImageObject recBox;
 
-	public SortingScreen(BaseClass game) {
+
+	public SortingScreen(BaseClass game, Items items) {
 		this.game = game;
-//		donationBox = new ImageObject("images/ground/basket.png", 50, 25);
-//		ewasteBox = new ImageObject("images/ground/basket.png", 100, 25);
-//		nonRecBox = new ImageObject("images/ground/basket.png", 150, 25);
-//		recBox = new ImageObject("images/ground/basket.png", 200, 25);
-	}
+	    this.items = items;
+		stage = new Stage();
+//		items = new Items(0, Gdx.graphics.getHeight() - 64, 64, 64);
+		}
+	
 
 	@Override
 	public void show() {
-
 		batch = new SpriteBatch();
 		gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
 		font = new BitmapFont();
@@ -54,13 +49,24 @@ public class SortingScreen extends ScreenAdapter {
 
 	@Override
 	public void render(float delta) {
-		ScreenUtils.clear(Color.OLIVE);
-		batch.begin();
-		batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+	    ScreenUtils.clear(Color.OLIVE);
+	    batch.begin();
+	    stage.act(delta);
+	    stage.draw();
 
+	    batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-		batch.end();
+	    // Render the item scores
+	    font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+	    for (int i = 0; i < items.getTextures().length; i++) {
+	        String itemName = items.getTextures()[i].toString();
+	        int itemScore = items.getItemScores()[i];
+	        font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
+	    }
+
+	    batch.end();
 	}
+
 
 	@Override
 	public void hide() {
@@ -69,9 +75,7 @@ public class SortingScreen extends ScreenAdapter {
 
 	@Override
 	public void dispose() {
-		gameBg.dispose();
-		batch.dispose();
-		font.dispose();
+		stage.dispose();
 	}
 
 }

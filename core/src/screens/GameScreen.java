@@ -37,7 +37,8 @@ public class GameScreen extends ScreenAdapter {
 		Gdx.input.setInputProcessor(new InputAdapter() {
 			@Override
 			public boolean touchDown(int x, int y, int pointer, int button) {
-				game.setScreen(new SortingScreen(game));
+				SortingScreen sortingScreen = new SortingScreen(game, items);
+				game.setScreen(sortingScreen);
 				return true;
 			}
 		});
