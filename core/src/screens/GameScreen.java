@@ -28,7 +28,7 @@ public class GameScreen extends ScreenAdapter {
  private Items items;
  private BitmapFont font;
  private Stage stage;
-    private TextButton backButton;
+ private TextButton backButton;
  public GameScreen(BaseClass game) {
   this.game = game;
   player = new Player(450, 0, 64, 64, 10);
@@ -87,8 +87,8 @@ public class GameScreen extends ScreenAdapter {
      player.update(items);
      player.render();
      items.render(delta, player);
-  stage.act(delta);
-  stage.draw();
+     stage.act(delta);
+     stage.draw();
 
      batch.end();
  }
