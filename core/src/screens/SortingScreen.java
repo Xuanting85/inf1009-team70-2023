@@ -74,7 +74,7 @@ public class SortingScreen extends ScreenAdapter {
 		Gdx.input.setInputProcessor(new InputAdapter() {
 			@Override
 			public boolean touchDown(int x, int y, int pointer, int button) {
-//				game.setScreen(new GameOverScreen(game));
+				game.setScreen(new GameOverScreen(game));
 			    float touchX = x;
 			    float touchY = Gdx.graphics.getHeight() - y;
 				System.out.println("Click");
