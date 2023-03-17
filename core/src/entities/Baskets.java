@@ -13,19 +13,30 @@ import screens.AudioManager;
 
 import java.awt.*;
 
-public class Baskets extends Collidable {
+public class Baskets extends Items {
 
     private TextureRegion[] textures;
     private float[] xPositions, yPositions, speeds;
     private float screenHeight, timer;
     private SpriteBatch batch;
-    private int collisionCount;
     private int[] itemScores = new int[24];
     private AudioManager audioManager = AudioManager.getInstance();
     private int currentItemIndex;
 
-    public Baskets(float x, float y, float width, float height){
-        super(x, y, width, height);
+    
+
+    
+    public Baskets(TextureRegion texture, float x, float y){
+        super(x, y, texture.getRegionWidth(), texture.getRegionHeight());
+	    setTextures(new TextureRegion[] {texture});
+	    setxPositions(new float[] {x});
+	    setyPositions(new float[] {y});
+	    speeds = new float[] {0};
+	    screenHeight = Gdx.graphics.getHeight();
+	    timer = 0;
+	    currentItemIndex = 0;
+	    batch = new SpriteBatch();
+
         setTextures(new TextureRegion[5]);
         getTextures()[0] = new TextureRegion(new Texture("images/ground/basket.png"));
         getTextures()[1] = new TextureRegion(new Texture("images/ground/basket.png"));
@@ -71,6 +82,10 @@ public class Baskets extends Collidable {
 
     public void render(Baskets basket) {
         batch.begin();
+        batch.draw(getTextures()[currentItemIndex].getTexture(), getxPositions()[currentItemIndex],
+        getyPositions()[currentItemIndex]);
+		batch.end();
+	
 
         // Check for collision with item
 //        Collidable imageObject = new Collidable(basket.getX(), basket.getY(), basket.getWidth(), basket.getHeight());
@@ -87,7 +102,7 @@ public class Baskets extends Collidable {
 //
 //        }
 
-        batch.end();
     }
 }
+
 
