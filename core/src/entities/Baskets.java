@@ -38,10 +38,10 @@ public class Baskets extends Collidable {
         currentItemIndex = MathUtils.random(getTextures().length - 1);
         batch = new SpriteBatch();
 
-        for (int i = 0; i < getTextures().length; i++) {
-            getxPositions()[i] = MathUtils.random(0, Gdx.graphics.getWidth() - getTextures()[i].getRegionWidth());
-            getyPositions()[i] = MathUtils.random(-screenHeight, -getTextures()[i].getRegionHeight());
-        }
+//        for (int i = 0; i < getTextures().length; i++) {
+//            getxPositions()[i] = MathUtils.random(0, Gdx.graphics.getWidth() - getTextures()[i].getRegionWidth());
+//            getyPositions()[i] = MathUtils.random(-screenHeight, -getTextures()[i].getRegionHeight());
+//        }
 
     }
 
@@ -73,19 +73,19 @@ public class Baskets extends Collidable {
         batch.begin();
 
         // Check for collision with item
-        Collidable imageObject = new Collidable(basket.getX(), basket.getY(), basket.getWidth(), basket.getHeight());
-        Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
-                getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
-        if (imageObject.collideWith(currentItem)) {
-            System.out.println("Boom");
-            audioManager.playEffect();
-            // Increment the collision count
-            itemScores[currentItemIndex]++;
-
-            // Hide the item
-            getyPositions()[currentItemIndex] = screenHeight + getTextures()[currentItemIndex].getRegionHeight();
-
-        }
+//        Collidable imageObject = new Collidable(basket.getX(), basket.getY(), basket.getWidth(), basket.getHeight());
+//        Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
+//                getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
+//        if (imageObject.collideWith(currentItem)) {
+//            System.out.println("Boom");
+//            audioManager.playEffect();
+//            // Increment the collision count
+//            itemScores[currentItemIndex]++;
+//
+//            // Hide the item
+//            getyPositions()[currentItemIndex] = screenHeight + getTextures()[currentItemIndex].getRegionHeight();
+//
+//        }
 
         batch.end();
     }

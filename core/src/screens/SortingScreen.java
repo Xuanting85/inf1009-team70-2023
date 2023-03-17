@@ -13,6 +13,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
+import entities.Baskets;
 import entities.Items;
 import entities.Player;
 import entities.Items;
@@ -26,6 +27,11 @@ public class SortingScreen extends ScreenAdapter {
 	private Items items;
 	private BitmapFont font;
 	private Items newItem;
+	private Baskets dBasket;
+	private Baskets eBasket;
+	private Baskets nonBasket;
+	private Baskets recBasket;
+
 
 
 	public SortingScreen(BaseClass game, Items items) {
@@ -36,6 +42,10 @@ public class SortingScreen extends ScreenAdapter {
 	    float itemX = Gdx.graphics.getWidth() / 2 - 32; // Assuming item size is 64x64
 	    float itemY = Gdx.graphics.getHeight() / 2 - 32;
 	    newItem = new Items(items.getTextures()[0], itemX, itemY);
+		dBasket = new Baskets(50, 50, 64, 64);
+		eBasket = new Baskets(100, 50, 64, 64);
+		nonBasket = new Baskets(150, 50, 64, 64);
+		recBasket = new Baskets(200, 50, 64, 64);
 		
 		}
 	
@@ -76,7 +86,11 @@ public class SortingScreen extends ScreenAdapter {
 	        int itemScore = items.getItemScores()[i];
 	        font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
 	    }
-	    
+
+		dBasket.render();
+		eBasket.render();
+		nonBasket.render();
+		recBasket.render();
 	    batch.draw(newItem.getTextures()[0], newItem.getX(), newItem.getY());
 
 	    batch.end();
@@ -91,6 +105,8 @@ public class SortingScreen extends ScreenAdapter {
 	@Override
 	public void dispose() {
 		stage.dispose();
+		gameBg.dispose();
+		font.dispose();
 	}
 
 }

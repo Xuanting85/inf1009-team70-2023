@@ -55,17 +55,17 @@ public class GameScreen extends ScreenAdapter {
   });
 //  Ground.initPlatform();adding a back button
   stage = new Stage();
-  backButton = new TextButton("Back", game.getSkin());
-  backButton.setPosition(800,600);
-  backButton.addListener(new ChangeListener() {
-   @Override
-   public void changed(ChangeEvent event, Actor actor) {
-    game.setScreen(new MenuScreen(game));
-   }
-  });
-
-  stage.addActor(backButton);
-  Gdx.input.setInputProcessor(stage);
+//  backButton = new TextButton("Back", game.getSkin());
+//  backButton.setPosition(800,600);
+//  backButton.addListener(new ChangeListener() {
+//   @Override
+//   public void changed(ChangeEvent event, Actor actor) {
+//    game.setScreen(new MenuScreen(game));
+//   }
+//  });
+//
+//  stage.addActor(backButton);
+//  Gdx.input.setInputProcessor(stage);
  }
 
  @Override
