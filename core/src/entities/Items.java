@@ -19,7 +19,7 @@ public class Items extends Collidable {
 	private int currentItemIndex;
 	private SpriteBatch batch;
 	private int collisionCount;
-	private static int[] itemScores = new int[24];
+	private int[] itemScores = new int[24];
 	private AudioManager audioManager = AudioManager.getInstance();
 	
 
