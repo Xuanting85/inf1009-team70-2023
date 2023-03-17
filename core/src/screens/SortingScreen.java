@@ -12,6 +12,7 @@ import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
+import entities.Baskets;
 import entities.Items;
 import entities.Player;
 
@@ -24,6 +25,10 @@ public class SortingScreen extends ScreenAdapter {
 	private Items items;
 	private BitmapFont font;
 	private Items newItem;
+	private Baskets dBasket;
+	private Baskets ewasteBasket;
+	private Baskets nonrecBasket;
+	private Baskets recBasket;
 
 
 	public SortingScreen(BaseClass game, Items items) {
@@ -34,6 +39,12 @@ public class SortingScreen extends ScreenAdapter {
 	    float itemX = Gdx.graphics.getWidth() / 2 - 32; // Assuming item size is 64x64
 	    float itemY = Gdx.graphics.getHeight() / 2 - 32;
 	    newItem = new Items(items.getTextures()[0], itemX, itemY);
+		dBasket = new Baskets(50, 25, 64, 64);
+		ewasteBasket = new Baskets(100, 25, 64, 64);
+		nonrecBasket = new Baskets(150, 25, 64, 64);
+		recBasket = new Baskets(200, 25, 64, 64);
+
+
 		
 		}
 	
@@ -62,9 +73,6 @@ public class SortingScreen extends ScreenAdapter {
 	public void render(float delta) {
 	    ScreenUtils.clear(Color.OLIVE);
 	    batch.begin();
-	    stage.act(delta);
-	    stage.draw();
-
 	    batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
 	    // Render the item scores
@@ -76,6 +84,12 @@ public class SortingScreen extends ScreenAdapter {
 	    }
 	    
 	    batch.draw(newItem.getTextures()[0], newItem.getX(), newItem.getY());
+		stage.act(delta);
+		stage.draw();
+		dBasket.render();
+		ewasteBasket.render();
+		nonrecBasket.render();
+		recBasket.render();
 
 	    batch.end();
 	}
@@ -89,6 +103,8 @@ public class SortingScreen extends ScreenAdapter {
 	@Override
 	public void dispose() {
 		stage.dispose();
+		gameBg.dispose();
+		font.dispose();
 	}
 
 }
