@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
@@ -15,6 +16,7 @@ import com.team70.game.BaseClass;
 import entities.Baskets;
 import entities.Items;
 import entities.Player;
+import entities.Items;
 
 public class SortingScreen extends ScreenAdapter {
 
@@ -26,9 +28,16 @@ public class SortingScreen extends ScreenAdapter {
 	private BitmapFont font;
 	private Items newItem;
 	private Baskets dBasket;
+<<<<<<< HEAD
 	private Baskets ewasteBasket;
 	private Baskets nonrecBasket;
 	private Baskets recBasket;
+=======
+	private Baskets eBasket;
+	private Baskets nonBasket;
+	private Baskets recBasket;
+
+>>>>>>> master
 
 
 	public SortingScreen(BaseClass game, Items items) {
@@ -39,12 +48,19 @@ public class SortingScreen extends ScreenAdapter {
 	    float itemX = Gdx.graphics.getWidth() / 2 - 32; // Assuming item size is 64x64
 	    float itemY = Gdx.graphics.getHeight() / 2 - 32;
 	    newItem = new Items(items.getTextures()[0], itemX, itemY);
+<<<<<<< HEAD
 		dBasket = new Baskets(50, 25, 64, 64);
 		ewasteBasket = new Baskets(100, 25, 64, 64);
 		nonrecBasket = new Baskets(150, 25, 64, 64);
 		recBasket = new Baskets(200, 25, 64, 64);
 
 
+=======
+		dBasket = new Baskets(50, 50, 64, 64);
+		eBasket = new Baskets(100, 50, 64, 64);
+		nonBasket = new Baskets(150, 50, 64, 64);
+		recBasket = new Baskets(200, 50, 64, 64);
+>>>>>>> master
 		
 		}
 	
@@ -82,7 +98,11 @@ public class SortingScreen extends ScreenAdapter {
 	        int itemScore = items.getItemScores()[i];
 	        font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
 	    }
-	    
+
+		dBasket.render();
+		eBasket.render();
+		nonBasket.render();
+		recBasket.render();
 	    batch.draw(newItem.getTextures()[0], newItem.getX(), newItem.getY());
 		stage.act(delta);
 		stage.draw();

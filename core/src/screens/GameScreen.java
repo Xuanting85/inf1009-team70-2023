@@ -28,7 +28,11 @@ public class GameScreen extends ScreenAdapter {
  private Items items;
  private BitmapFont font;
  private Stage stage;
+<<<<<<< HEAD
  private TextButton backButton;
+=======
+    private TextButton backButton;
+>>>>>>> master
  public GameScreen(BaseClass game) {
   this.game = game;
   player = new Player(450, 0, 64, 64, 10);
@@ -55,6 +59,7 @@ public class GameScreen extends ScreenAdapter {
   });
 //  Ground.initPlatform();adding a back button
   stage = new Stage();
+<<<<<<< HEAD
   backButton = new TextButton("Back", game.getSkin());
   backButton.setPosition(800,600);
   backButton.addListener(new ChangeListener() {
@@ -89,6 +94,42 @@ public class GameScreen extends ScreenAdapter {
      items.render(delta, player);
      stage.act(delta);
      stage.draw();
+=======
+//  backButton = new TextButton("Back", game.getSkin());
+//  backButton.setPosition(800,600);
+//  backButton.addListener(new ChangeListener() {
+//   @Override
+//   public void changed(ChangeEvent event, Actor actor) {
+//    game.setScreen(new MenuScreen(game));
+//   }
+//  });
+//
+//  stage.addActor(backButton);
+//  Gdx.input.setInputProcessor(stage);
+ }
+
+ @Override
+ public void render(float delta) {
+     ScreenUtils.clear(Color.OLIVE);
+     batch.begin();
+     batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+     
+     // Render the item scores
+     font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+     for (int i = 0; i < items.getTextures().length; i++) {
+         String itemName = items.getTextures()[i].toString();
+         int itemScore = items.getItemScores()[i];
+         font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
+     }
+
+     // Render the player and items
+     
+     player.update(items);
+     player.render();
+     items.render(delta, player);
+  stage.act(delta);
+  stage.draw();
+>>>>>>> master
 
      batch.end();
  }
