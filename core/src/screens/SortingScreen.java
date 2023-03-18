@@ -27,7 +27,10 @@ public class SortingScreen extends ScreenAdapter {
 	private Items items;
 	private BitmapFont font;
 	private Items newItem;
-	private Baskets baskets;
+	private Baskets dBasket;
+	private Baskets eBasket;
+	private Baskets nonBasket;
+	private Baskets recBasket;
 
 
 	public SortingScreen(BaseClass game, Items items) {
@@ -36,7 +39,10 @@ public class SortingScreen extends ScreenAdapter {
 		
 		// Create a new basket
 		TextureRegion basketTexture = new TextureRegion(new Texture("images/ground/basket.png"));
-		baskets = new Baskets(basketTexture, 64, 64);
+		dBasket = new Baskets(basketTexture, 30, 20);
+		eBasket = new Baskets(basketTexture, 100, 20);
+		nonBasket = new Baskets(basketTexture, 150, 20);
+		recBasket = new Baskets(basketTexture, 200, 20);
 	
 		items = new Items(0, Gdx.graphics.getHeight() - 64, 64, 64);
 		stage = new Stage();
@@ -80,7 +86,10 @@ public class SortingScreen extends ScreenAdapter {
 		
 		// Draw the basket and the item
 		// baskets.render();
-		batch.draw(baskets.getTextures()[0], newItem.getX(), newItem.getY());
+		batch.draw(eBasket.getTextures()[0], newItem.getX(), newItem.getY());
+		batch.draw(dBasket.getTextures()[1], newItem.getX(), newItem.getY());
+		batch.draw(nonBasket.getTextures()[2], newItem.getX(), newItem.getY());
+		batch.draw(recBasket.getTextures()[3], newItem.getX(), newItem.getY());
 		batch.draw(newItem.getTextures()[0], newItem.getX(), newItem.getY());
 	
 		batch.end();
