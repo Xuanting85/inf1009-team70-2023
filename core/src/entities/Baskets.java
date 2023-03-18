@@ -28,7 +28,7 @@ public class Baskets extends Items {
     
     public Baskets(TextureRegion texture, float x, float y){
         super(x, y, texture.getRegionWidth(), texture.getRegionHeight());
-	    setTextures(new TextureRegion[] {texture});
+	    setTextures(new TextureRegion[] {texture}); 
 	    setxPositions(new float[] {x});
 	    setyPositions(new float[] {y});
 	    speeds = new float[] {0};
