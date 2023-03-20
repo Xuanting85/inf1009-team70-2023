@@ -16,6 +16,7 @@ public class CreditScreen extends ScreenAdapter {
 
 	private BaseClass game;
 	private Stage stage;
+	private Label titleLabel, moduleLabel, teamMemberLabel, backLabel;
 
 	public CreditScreen(BaseClass game) {
 		this.game = game;
@@ -31,31 +32,29 @@ public class CreditScreen extends ScreenAdapter {
 		stage.addActor(table);
 
 		// Add a title label to the top of the screen
-		Label titleLabel = new Label("CREDITS", game.getSkin());
+		titleLabel = new Label("CREDITS", game.getSkin());
 		table.add(titleLabel).pad(50).colspan(2);
 		// Create new row after titleLabel
 		table.row();
 
-		// Add team members or other credits
-		Label moduleLabel = new Label("Module Code: INF1009 - Object-Oriented Programming", game.getSkin());
+		// Add team members & other credits
+		moduleLabel = new Label("Module Code: INF1009 - Object-Oriented Programming", game.getSkin());
 		moduleLabel.setFontScale(0.8f);
 		table.add(moduleLabel).pad(20).align(Align.left);
 		table.row();
 
-		Label teamMemberLabel = new Label(
-				"Team: 70\n\nMembers:\nKaren Goh Sian Mei\nLiew Yong Jun, Javier\nMarcus Ong\n"
-						+ "Michelle Magdalene Trisoeranto\nTeo Xuanting\nYuchen Jiang",
-				game.getSkin());
-		teamMemberLabel.setFontScale(0.6f);
+		teamMemberLabel = new Label("Team: 70\n\nMembers:\nKaren Goh Sian Mei\nLiew Yong Jun, Javier\nMarcus Ong\n"
+				+ "Michelle Magdalene Trisoeranto\nTeo Xuanting\nYuchen Jiang", game.getSkin());
+		teamMemberLabel.setFontScale(0.8f);
 		table.add(teamMemberLabel).pad(20).align(Align.left);
 		table.row();
 
 		// Add a back label to return to Menu Screen
-		Label backLabel = new Label("Back", game.getSkin());
+		backLabel = new Label("Back", game.getSkin());
 		backLabel.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
-				game.audioManager.playSound();
+				AudioManager.getInstance().playSound();
 				game.setScreen(new MenuScreen(game));
 			}
 		});

@@ -18,6 +18,7 @@ public class LoadingScreen extends ScreenAdapter {
 
 	private final BaseClass game;
 	private Stage stage;
+	private Label settingsLabel;
 
 	private ShapeRenderer shapeRenderer;
 	private float progress;
@@ -59,7 +60,7 @@ public class LoadingScreen extends ScreenAdapter {
 		stage.addActor(table);
 
 		// Add a settings label to the top of the screen
-		Label settingsLabel = new Label("Loading...", game.getSkin());
+		settingsLabel = new Label("Loading...", game.getSkin());
 		settingsLabel.setAlignment(Align.center);
 		table.add(settingsLabel).padTop(100).colspan(2);
 		// Create new row after label
@@ -88,7 +89,7 @@ public class LoadingScreen extends ScreenAdapter {
 		// Gdx.gl.glClearColor(1f, 1f, 1f, 1f);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		batch.begin();
-		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		batch.draw(backgroundTexture, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 		batch.end();
 
 		update(delta);

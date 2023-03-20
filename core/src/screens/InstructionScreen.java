@@ -22,6 +22,7 @@ public class InstructionScreen extends ScreenAdapter {
 	private SpriteBatch batch;
 	private TextureAtlas textureAtlas;
 	private Sprite leftKey, rightKey;
+	private Label instructionsHeaderLabel, instructionLabel1, backLabel;
 
 	public InstructionScreen(BaseClass game) {
 		this.game = game;
@@ -41,23 +42,23 @@ public class InstructionScreen extends ScreenAdapter {
 		stage.addActor(table);
 
 		// Add a instructions label at top of the screen
-		Label instructionsHeaderLabel = new Label("INSTRUCTIONS", game.getSkin());
+		instructionsHeaderLabel = new Label("INSTRUCTIONS", game.getSkin());
 		table.add(instructionsHeaderLabel).pad(50).colspan(2);
 		// Create new row after label
 		table.row();
 
 		// Add instructions
-		Label instructionLabel1 = new Label("- Use left and right arrow keys to move.", game.getSkin());
+		instructionLabel1 = new Label("- Use left and right arrow keys to move.", game.getSkin());
 		instructionLabel1.setFontScale(0.8f);
 		table.add(instructionLabel1).pad(30).padBottom(150).align(Align.left);
 		table.row();
 
 		// Add a back label to return to Menu Screen
-		Label backLabel = new Label("Back", game.getSkin());
+		backLabel = new Label("Back", game.getSkin());
 		backLabel.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
-				game.audioManager.playSound();
+				AudioManager.getInstance().playSound();
 				game.setScreen(new MenuScreen(game));
 			}
 		});

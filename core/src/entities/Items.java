@@ -20,9 +20,6 @@ public class Items extends Collidable {
 	private SpriteBatch batch;
 	private int collisionCount;
 	private static int[] itemScores = new int[24];
-	private AudioManager audioManager = AudioManager.getInstance();
-	
-
 
 	public Items(float x, float y, float width, float height) {
 		super(x, y, width, height);
@@ -74,49 +71,50 @@ public class Items extends Collidable {
 			speeds[i] = MathUtils.random(100, 200);
 		}
 	}
-	
+
 	// This item is a placeholder for the draggable items for sorting screen,
-	// since the sorting screen items shouldn't follow the same logic as the first screen
+	// since the sorting screen items shouldn't follow the same logic as the first
+	// screen
 	// where there is a player object taken as parameters
-	// and the items move in a preset pattern downwards towards the bottom of the screen
+	// and the items move in a preset pattern downwards towards the bottom of the
+	// screen
 	// for sorting, we want the item to spawn in a preset position and be dragged
 	// towards the corresponding baskets, where if the hitboxes overlap,
 	// the item is hidden and a new score is incremented
 	public Items(TextureRegion texture, float x, float y) {
-	    super(x, y, texture.getRegionWidth(), texture.getRegionHeight());
-	    setTextures(new TextureRegion[] {texture});
-	    setxPositions(new float[] {x});
-	    setyPositions(new float[] {y});
-	    speeds = new float[] {0};
-	    screenHeight = Gdx.graphics.getHeight();
-	    timer = 0;
-	    currentItemIndex = 0;
-	    batch = new SpriteBatch();
+		super(x, y, texture.getRegionWidth(), texture.getRegionHeight());
+		setTextures(new TextureRegion[] { texture });
+		setxPositions(new float[] { x });
+		setyPositions(new float[] { y });
+		speeds = new float[] { 0 };
+		screenHeight = Gdx.graphics.getHeight();
+		timer = 0;
+		currentItemIndex = 0;
+		batch = new SpriteBatch();
 	}
 
-	
-	// my attempt at making drag and drop controls, however its still really wonky, the
-	// invisible shape can be dragged around somewhat by spam clicking, but the texture doesn't
-	// move, you can check this by looking at the console and spam clicking on the item.
+	// my attempt at making drag and drop controls, however its still really wonky,
+	// the invisible shape can be dragged around somewhat by spam clicking, but the
+	// texture doesn't move, you can check this by looking at the console and spam
+	// clicking on the item.
 	public void handleInput(float touchX, float touchY) {
-	    // Only handle input for the current item
-	    Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
-	            getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
+		// Only handle input for the current item
+		Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
+				getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
 
-	    // Check if the player touched the item
-	    if (currentItem.contains(touchX, touchY)) {
+		// Check if the player touched the item
+		if (currentItem.contains(touchX, touchY)) {
 			System.out.println("Player touched item");
-	        // Set the item position to the touch position
-	        getxPositions()[currentItemIndex] = touchX - getTextures()[currentItemIndex].getRegionWidth() / 2f;
-	        getyPositions()[currentItemIndex] = touchY - getTextures()[currentItemIndex].getRegionHeight() / 2f;
-	        
-	        // Draw hitbox
-	        ShapeRenderer shapeRenderer = new ShapeRenderer();
-	        shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
-	        shapeRenderer.rect(currentItem.getX(), currentItem.getY(), currentItem.getWidth(), currentItem.getHeight());
-	        shapeRenderer.end();
-	       
-	    }
+			// Set the item position to the touch position
+			getxPositions()[currentItemIndex] = touchX - getTextures()[currentItemIndex].getRegionWidth() / 2f;
+			getyPositions()[currentItemIndex] = touchY - getTextures()[currentItemIndex].getRegionHeight() / 2f;
+
+			// Draw hitbox
+			ShapeRenderer shapeRenderer = new ShapeRenderer();
+			shapeRenderer.begin(ShapeRenderer.ShapeType.Line);
+			shapeRenderer.rect(currentItem.getX(), currentItem.getY(), currentItem.getWidth(), currentItem.getHeight());
+			shapeRenderer.end();
+		}
 	}
 
 	public TextureRegion[] getTextures() {
@@ -142,12 +140,11 @@ public class Items extends Collidable {
 	public void setyPositions(float[] yPositions) {
 		this.yPositions = yPositions;
 	}
-	
+
 	public int[] getItemScores() {
-	    return itemScores;
+		return itemScores;
 	}
-	
-	
+
 	public void render(float delta, Player player) {
 		batch.begin();
 		timer += delta;
@@ -155,18 +152,18 @@ public class Items extends Collidable {
 		// Update the current item
 		getyPositions()[currentItemIndex] -= speeds[currentItemIndex] * delta;
 		batch.draw(getTextures()[currentItemIndex].getTexture(), getxPositions()[currentItemIndex],
-	            getyPositions()[currentItemIndex]);
+				getyPositions()[currentItemIndex]);
 
 		// Check for collision with player
 		Collidable playerObject = new Collidable(player.getX(), player.getY(), player.getWidth(), player.getHeight());
 		Collidable currentItem = new Collidable(getxPositions()[currentItemIndex], getyPositions()[currentItemIndex],
-		            getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
+				getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
 		if (playerObject.collideWith(currentItem)) {
 			System.out.println("Boom");
-			audioManager.playEffect();
-		    // Increment the collision count
-		    itemScores[currentItemIndex]++;
-			
+			AudioManager.getInstance().playEffect();
+			// Increment the collision count
+			itemScores[currentItemIndex]++;
+
 			// Hide the item
 			getyPositions()[currentItemIndex] = screenHeight + getTextures()[currentItemIndex].getRegionHeight();
 

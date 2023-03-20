@@ -21,16 +21,15 @@ public class Baskets extends Collidable {
     private SpriteBatch batch;
     private int collisionCount;
     private int[] itemScores = new int[24];
-    private AudioManager audioManager = AudioManager.getInstance();
     private int currentItemIndex;
 
     public Baskets(float x, float y, float width, float height){
         super(x, y, width, height);
         setTextures(new TextureRegion[5]);
-        getTextures()[0] = new TextureRegion(new Texture("images/ground/basket.png"));
-        getTextures()[1] = new TextureRegion(new Texture("images/ground/basket.png"));
-        getTextures()[2] = new TextureRegion(new Texture("images/ground/basket.png"));
-        getTextures()[3] = new TextureRegion(new Texture("images/ground/basket.png"));
+        getTextures()[0] = new TextureRegion(new Texture("images/basket.png"));
+        getTextures()[1] = new TextureRegion(new Texture("images/basket.png"));
+        getTextures()[2] = new TextureRegion(new Texture("images/basket.png"));
+        getTextures()[3] = new TextureRegion(new Texture("images/basket.png"));
 
         setxPositions(new float[getTextures().length]);
         setyPositions(new float[getTextures().length]);
@@ -78,7 +77,7 @@ public class Baskets extends Collidable {
 //                getTextures()[currentItemIndex].getRegionWidth(), getTextures()[currentItemIndex].getRegionHeight());
 //        if (imageObject.collideWith(currentItem)) {
 //            System.out.println("Boom");
-//            audioManager.playEffect();
+//            AudioManager.getInstance().playEffect();
 //            // Increment the collision count
 //            itemScores[currentItemIndex]++;
 //

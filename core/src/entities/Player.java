@@ -20,8 +20,6 @@ public class Player extends Collidable {
 	private boolean isMoving;
 
 	private SpriteBatch batch;
-	private AudioManager audioManager = AudioManager.getInstance();
-
 
 	public Player(float x, float y, float width, float height, float speed) {
 		super(x, y, width, height);
@@ -59,7 +57,7 @@ public class Player extends Collidable {
 //
 //			if (playerObject.collideWith(itemObject)) {
 //			    // Set item position outside the screen to hide it
-//				audioManager.playEffect();
+//				AudioManager.getInstance().playEffect();
 //			    items.getxPositions()[i] = -items.getTextures()[i].getRegionWidth();
 //			    items.getyPositions()[i] = -items.getTextures()[i].getRegionHeight();
 //			    
@@ -102,7 +100,5 @@ public class Player extends Collidable {
 
 		return playerSprites;
 	}
-	
-	
 
 }

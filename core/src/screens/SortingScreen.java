@@ -7,20 +7,16 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
-import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
 import entities.Baskets;
 import entities.Items;
-import entities.Player;
-import entities.Items;
 
 public class SortingScreen extends ScreenAdapter {
 
-	Stage stage;
+	private Stage stage;
 	private BaseClass game;
 	private SpriteBatch batch;
 	private Texture gameBg;
@@ -32,23 +28,19 @@ public class SortingScreen extends ScreenAdapter {
 	private Baskets nonBasket;
 	private Baskets recBasket;
 
-
-
 	public SortingScreen(BaseClass game, Items items) {
 		this.game = game;
-	    this.items = items;
+		this.items = items;
 		stage = new Stage();
-//		items = new Items(0, Gdx.graphics.getHeight() - 64, 64, 64);
-	    float itemX = Gdx.graphics.getWidth() / 2 - 32; // Assuming item size is 64x64
-	    float itemY = Gdx.graphics.getHeight() / 2 - 32;
-	    newItem = new Items(items.getTextures()[0], itemX, itemY);
+//		items = new Items(0, BaseClass.HEIGHT - 64, 64, 64);
+		float itemX = BaseClass.WIDTH / 2 - 32; // Assuming item size is 64x64
+		float itemY = BaseClass.HEIGHT / 2 - 32;
+		newItem = new Items(items.getTextures()[0], itemX, itemY);
 		dBasket = new Baskets(50, 50, 64, 64);
 		eBasket = new Baskets(100, 50, 64, 64);
 		nonBasket = new Baskets(150, 50, 64, 64);
 		recBasket = new Baskets(200, 50, 64, 64);
-		
-		}
-	
+	}
 
 	@Override
 	public void show() {
@@ -60,42 +52,40 @@ public class SortingScreen extends ScreenAdapter {
 			@Override
 			public boolean touchDown(int x, int y, int pointer, int button) {
 //				game.setScreen(new GameOverScreen(game));
-			    float touchX = x;
-			    float touchY = Gdx.graphics.getHeight() - y;
+				float touchX = x;
+				float touchY = BaseClass.HEIGHT - y;
 				System.out.println("Click");
-			    newItem.handleInput(touchX, touchY);
+				newItem.handleInput(touchX, touchY);
 				return true;
-				
 			}
 		});
 	}
 
 	@Override
 	public void render(float delta) {
-	    ScreenUtils.clear(Color.OLIVE);
-	    batch.begin();
-	    stage.act(delta);
-	    stage.draw();
+		ScreenUtils.clear(Color.OLIVE);
+		batch.begin();
+		stage.act(delta);
+		stage.draw();
 
-	    batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		batch.draw(gameBg, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 
-	    // Render the item scores
-	    font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
-	    for (int i = 0; i < items.getTextures().length; i++) {
-	        String itemName = items.getTextures()[i].toString();
-	        int itemScore = items.getItemScores()[i];
-	        font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
-	    }
+		// Render the item scores
+		font.draw(batch, "Item Scores:", 10, BaseClass.HEIGHT - 10);
+		for (int i = 0; i < items.getTextures().length; i++) {
+			String itemName = items.getTextures()[i].toString();
+			int itemScore = items.getItemScores()[i];
+			font.draw(batch, itemName + ": " + itemScore, 10, BaseClass.HEIGHT - 30 - 20 * i);
+		}
 
 		dBasket.render();
 		eBasket.render();
 		nonBasket.render();
 		recBasket.render();
-	    batch.draw(newItem.getTextures()[0], newItem.getX(), newItem.getY());
+		batch.draw(newItem.getTextures()[0], newItem.getX(), newItem.getY());
 
-	    batch.end();
+		batch.end();
 	}
-
 
 	@Override
 	public void hide() {
@@ -108,5 +98,4 @@ public class SortingScreen extends ScreenAdapter {
 		gameBg.dispose();
 		font.dispose();
 	}
-
 }
