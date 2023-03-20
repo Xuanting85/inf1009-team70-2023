@@ -1,173 +1,173 @@
-collection.png
-size: 251, 1681
+items.png
+size: 475, 435
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
 bananaSkin
   rotate: false
-  xy: 0, 0
-  size: 185, 85
-  orig: 185, 85
+  xy: 98, 0
+  size: 93, 43
+  orig: 93, 43
   offset: 0, 0
   index: -1
 cardbox
   rotate: false
-  xy: 0, 85
-  size: 137, 114
-  orig: 137, 114
+  xy: 363, 124
+  size: 103, 86
+  orig: 103, 86
   offset: 0, 0
   index: -1
 cassette
   rotate: false
-  xy: 0, 199
-  size: 125, 125
-  orig: 125, 125
+  xy: 294, 54
+  size: 63, 63
+  orig: 63, 63
   offset: 0, 0
   index: -1
 cd
   rotate: false
-  xy: 125, 199
-  size: 125, 125
-  orig: 125, 125
+  xy: 98, 210
+  size: 94, 94
+  orig: 94, 94
   offset: 0, 0
   index: -1
 clothes
   rotate: false
-  xy: 0, 324
+  xy: 245, 310
   size: 87, 125
   orig: 87, 125
   offset: 0, 0
   index: -1
 drinkCarton
   rotate: false
-  xy: 87, 324
-  size: 55, 75
-  orig: 55, 75
+  xy: 375, 210
+  size: 100, 100
+  orig: 100, 100
   offset: 0, 0
   index: -1
 glassBottle
   rotate: false
-  xy: 142, 324
-  size: 109, 143
-  orig: 109, 143
+  xy: 0, 310
+  size: 82, 107
+  orig: 82, 107
   offset: 0, 0
   index: -1
 keyboard
   rotate: false
-  xy: 0, 467
-  size: 167, 94
-  orig: 167, 94
+  xy: 191, 0
+  size: 84, 47
+  orig: 84, 47
   offset: 0, 0
   index: -1
 lightBulb
   rotate: false
-  xy: 0, 561
-  size: 104, 151
-  orig: 104, 151
+  xy: 104, 124
+  size: 54, 73
+  orig: 54, 73
   offset: 0, 0
   index: -1
 metalTin
   rotate: false
-  xy: 104, 561
-  size: 131, 119
-  orig: 131, 119
+  xy: 0, 210
+  size: 98, 89
+  orig: 98, 89
   offset: 0, 0
   index: -1
 mobile
   rotate: false
-  xy: 0, 712
-  size: 144, 108
-  orig: 144, 108
+  xy: 275, 0
+  size: 72, 54
+  orig: 72, 54
   offset: 0, 0
   index: -1
 newspaper
   rotate: false
-  xy: 144, 712
+  xy: 0, 124
   size: 104, 72
   orig: 104, 72
   offset: 0, 0
   index: -1
 orangeSkin
   rotate: false
-  xy: 0, 820
-  size: 195, 80
-  orig: 195, 80
+  xy: 0, 0
+  size: 98, 40
+  orig: 98, 40
   offset: 0, 0
   index: -1
 paintCan
   rotate: false
-  xy: 0, 900
-  size: 125, 125
-  orig: 125, 125
+  xy: 192, 210
+  size: 94, 94
+  orig: 94, 94
   offset: 0, 0
   index: -1
 paper
   rotate: false
-  xy: 125, 900
-  size: 110, 142
-  orig: 110, 142
+  xy: 82, 310
+  size: 83, 107
+  orig: 83, 107
   offset: 0, 0
   index: -1
 paperDisposables
   rotate: false
-  xy: 0, 1042
-  size: 133, 117
-  orig: 133, 117
+  xy: 227, 54
+  size: 67, 59
+  orig: 67, 59
   offset: 0, 0
   index: -1
 plasticBottle
   rotate: false
-  xy: 133, 1042
-  size: 106, 148
-  orig: 106, 148
+  xy: 165, 310
+  size: 80, 111
+  orig: 80, 111
   offset: 0, 0
   index: -1
 plasticCrockery
   rotate: false
-  xy: 0, 1190
+  xy: 357, 54
   size: 98, 70
   orig: 98, 70
   offset: 0, 0
   index: -1
 stainedFoodContainer
   rotate: false
-  xy: 98, 1190
-  size: 69, 46
-  orig: 69, 46
+  xy: 158, 124
+  size: 90, 75
+  orig: 90, 75
   offset: 0, 0
   index: -1
 stationery
   rotate: false
-  xy: 0, 1260
-  size: 209, 75
-  orig: 209, 75
+  xy: 0, 54
+  size: 157, 56
+  orig: 157, 56
   offset: 0, 0
   index: -1
 styrofoam
   rotate: false
-  xy: 0, 1335
-  size: 139, 112
-  orig: 139, 112
+  xy: 157, 54
+  size: 70, 56
+  orig: 70, 56
   offset: 0, 0
   index: -1
 toys
   rotate: false
-  xy: 0, 1447
-  size: 153, 102
-  orig: 153, 102
+  xy: 248, 124
+  size: 115, 77
+  orig: 115, 77
   offset: 0, 0
   index: -1
 woodenChopsticks
   rotate: false
-  xy: 0, 1549
+  xy: 332, 310
   size: 125, 125
   orig: 125, 125
   offset: 0, 0
   index: -1
 ziplockBag
   rotate: false
-  xy: 125, 1549
-  size: 118, 132
-  orig: 118, 132
+  xy: 286, 210
+  size: 89, 99
+  orig: 89, 99
   offset: 0, 0
   index: -1

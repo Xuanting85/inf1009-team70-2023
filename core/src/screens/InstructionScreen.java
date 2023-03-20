@@ -32,7 +32,7 @@ public class InstructionScreen extends ScreenAdapter {
 	@Override
 	public void show() {
 		batch = new SpriteBatch();
-		textureAtlas = new TextureAtlas(Gdx.files.internal("controls/keys.txt"));
+		textureAtlas = new TextureAtlas(Gdx.files.internal("controls/arrowKeys.txt"));
 		leftKey = textureAtlas.createSprite("leftKey64");
 		rightKey = textureAtlas.createSprite("rightKey64");
 
@@ -76,9 +76,9 @@ public class InstructionScreen extends ScreenAdapter {
 	public void render(float delta) {
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
-		leftKey.setPosition(50, 350);
+		leftKey.setPosition(50, 250);
 		leftKey.draw(batch);
-		rightKey.setPosition(120, 350);
+		rightKey.setPosition(120, 250);
 		rightKey.draw(batch);
 		batch.end();
 

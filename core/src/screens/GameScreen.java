@@ -28,7 +28,7 @@ public class GameScreen extends ScreenAdapter {
 	private BitmapFont font;
 	private Stage stage;
 	private Table gameMenu;
-	private Label pauseLabel, returnGameLabel, exitLabel;
+	private Label pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
@@ -48,9 +48,9 @@ public class GameScreen extends ScreenAdapter {
 		gameMenu.setVisible(false); // Hide the menu by default
 		stage.addActor(gameMenu);
 
-		pauseLabel = new Label("PAUSE", game.getSkin(), "default");
+		pauseLabel = new Label("PAUSE", game.getSkin());
 		pauseLabel.setPosition(BaseClass.WIDTH - 150, BaseClass.HEIGHT - 50);
-		pauseLabel.getStyle().fontColor = Color.BLACK;
+		pauseLabel.setColor(Color.BLACK);
 		stage.addActor(pauseLabel);
 
 		pauseLabel.addListener(new ClickListener() {
@@ -63,6 +63,7 @@ public class GameScreen extends ScreenAdapter {
 		});
 
 		returnGameLabel = new Label("RETURN TO GAME", game.getSkin());
+		returnGameLabel.setColor(Color.BLACK);
 		returnGameLabel.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
@@ -73,15 +74,30 @@ public class GameScreen extends ScreenAdapter {
 		});
 		gameMenu.add(returnGameLabel);
 		gameMenu.row();
+		
+		returnMenuLabel = new Label("RETURN TO MENU", game.getSkin());
+		returnMenuLabel.setColor(Color.BLACK);
+		returnMenuLabel.addListener(new ClickListener() {
+			@Override
+			public void clicked(InputEvent event, float x, float y) {
+				AudioManager.getInstance().playMusic();
+				AudioManager.getInstance().playEffect();
+				game.setScreen(new MenuScreen(game));
+			}
+		});
+		gameMenu.row().padTop(50);
+		gameMenu.add(returnMenuLabel);
 
 		exitLabel = new Label("EXIT", game.getSkin());
+		exitLabel.setColor(Color.BLACK);
 		exitLabel.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
 				Gdx.app.exit(); // close the program
 			}
 		});
-		gameMenu.add(exitLabel).padTop(50);
+		gameMenu.row().padTop(50);
+		gameMenu.add(exitLabel);
 
 		Gdx.input.setInputProcessor(new InputAdapter() {
 			@Override
