@@ -60,6 +60,11 @@ public class Bin extends BaseEntity implements Item {
     }
 
     @Override
+    public void setPosition(float x, float y) {
+
+    }
+
+    @Override
     public void setItemType(ItemType itemType) {
         // Bin is not an item
     }
