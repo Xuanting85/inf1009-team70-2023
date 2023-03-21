@@ -2,11 +2,13 @@ package factories;
 
 import com.badlogic.gdx.math.MathUtils;
 
+import entities.Bin;
 import entities.DonationItem;
 import entities.Item;
 import entities.ItemType;
+import entities.ItemCategory;
 
-public class DonationItemFactory implements ItemFactory {
+public class DonationItemFactory implements ItemFactory, BinFactory {
     @Override
     public Item createItem(float x, float y, ItemType itemType) {
         ItemType[] donationItems = ItemType.getDonationItems();
@@ -14,5 +16,11 @@ public class DonationItemFactory implements ItemFactory {
         itemType = donationItems[randomIndex];
         return new DonationItem(x, y, itemType);
     }
+    @Override
+    public Bin createBin(float x, float y, ItemCategory category) {
+        float width = 100; // Set the bin width
+        float height = 100; // Set the bin height
+        return new Bin(x, y, category, width, height);
+}
 }
 

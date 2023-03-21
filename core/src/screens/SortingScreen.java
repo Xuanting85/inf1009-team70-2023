@@ -2,7 +2,10 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
+
+import entities.Bin;
 import entities.Item;
 import managers.ItemManager;
 import managers.SortingManager;
@@ -12,18 +15,24 @@ public class SortingScreen extends BaseScreen {
     private ItemManager itemManager;
     private SortingManager sortingManager;
     private Stage stage;
+    private Array<Bin> bins;
 
     public SortingScreen(Game game, ItemManager itemManager) {
         super(game);
         this.itemManager = itemManager;
         this.stage = new Stage(new ScreenViewport());
-        this.sortingManager = new SortingManager(itemManager.getItems(), stage);
+        this.bins = itemManager.getBins();
+        this.sortingManager = new SortingManager(itemManager.getItems(), bins, stage);
 
         Gdx.input.setInputProcessor(sortingManager);
 
         for (Item item : itemManager.getItems()) {
             stage.addActor(item);
         }
+        for (Bin bin : bins) {
+            stage.addActor(bin);
+        }
+    }
     }
 
     @Override
