@@ -1,5 +1,10 @@
 package entities;
 
-public class ItemCategory {
-
+public enum ItemCategory {
+    DONATION,
+    E_WASTE,
+    NON_RECYCLABLE,
+    RECYCLABLE;
 }
+
+

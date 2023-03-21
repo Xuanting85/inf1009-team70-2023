@@ -1,5 +1,9 @@
 package entities;
 
-public class Collidable {
+import com.badlogic.gdx.math.Rectangle;
 
+public interface Collidable {
+    boolean checkCollision(Collidable other);
+    Rectangle getBoundingBox();
 }
+

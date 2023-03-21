@@ -28,4 +28,9 @@ public class Collidable extends GameObject {
 	        && y >= this.getY() && y <= this.getY() + this.getHeight();
 	}
 
+	public Rectangle getBoundingBox() {
+		// TODO Auto-generated method stub
+		return bounds;
+	}
+
 }
