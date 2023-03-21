@@ -9,76 +9,73 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
-
-import entities.Items;
 import entities.Player;
+import managers.ItemManager;
 
 public class GameScreen extends ScreenAdapter {
 
-	private BaseClass game;
-	private SpriteBatch batch;
-	private Texture gameBg;
-	private Player player;
-	private Items items;
-	private BitmapFont font;
+    private BaseClass game;
+    private SpriteBatch batch;
+    private Texture gameBg;
+    private Player player;
+    private ItemManager itemManager;
+    private BitmapFont font;
 
-	public GameScreen(BaseClass game) {
-		this.game = game;
-		player = new Player(450, 0, 64, 64, 10);
-		items = new Items(0, Gdx.graphics.getHeight() - 64, 64, 64);
-	}
+    public GameScreen(BaseClass game) {
+        this.game = game;
+        player = new Player(450, 0, 64, 64, 10);
+        itemManager = new ItemManager(player);
+    }
 
-	@Override
-	public void show() {
-		batch = new SpriteBatch();
-		gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
-		font = new BitmapFont();
+    @Override
+    public void show() {
+        batch = new SpriteBatch();
+        gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
+        font = new BitmapFont();
 
-		Gdx.input.setInputProcessor(new InputAdapter() {
-			@Override
-			public boolean touchDown(int x, int y, int pointer, int button) {
-				SortingScreen sortingScreen = new SortingScreen(game, items);
-				game.setScreen(sortingScreen);
-				return true;
-			}
-		});
-//		Ground.initPlatform();
-	}
+        Gdx.input.setInputProcessor(new InputAdapter() {
+            @Override
+            public boolean touchDown(int x, int y, int pointer, int button) {
+                SortingScreen sortingScreen = new SortingScreen(game, null);
+                game.setScreen(sortingScreen);
+                return true;
+            }
+        });
+    }
 
-	@Override
-	public void render(float delta) {
-	    ScreenUtils.clear(Color.OLIVE);
-	    batch.begin();
-	    batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-	    
-	    // Render the item scores
-	    font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
-	    for (int i = 0; i < items.getTextures().length; i++) {
-	        String itemName = items.getTextures()[i].toString();
-	        int itemScore = items.getItemScores()[i];
-	        font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
-	    }
+    @Override
+    public void render(float delta) {
+        ScreenUtils.clear(Color.OLIVE);
+        batch.begin();
+        batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-	    // Render the player and items
-	    
-	    player.update(items);
-	    player.render();
-	    items.render(delta, player);
+        // Render the item scores
+        font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+        for (int i = 0; i < itemManager.getItemScores().length; i++) {
+            int itemScore = itemManager.getItemScores()[i];
+            font.draw(batch, "Item " + i + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
+        }
+
+        // Update and render the player and items
+        player.update(null);
+        player.render();
+        itemManager.update(delta);
+        itemManager.render(batch);
+
+        batch.end();
+    }
 
 
-	    batch.end();
-	}
+    @Override
+    public void hide() {
+        Gdx.input.setInputProcessor(null);
+    }
 
-	@Override
-	public void hide() {
-		Gdx.input.setInputProcessor(null);
-	}
-
-	@Override
-	public void dispose() {
-		gameBg.dispose();
-		batch.dispose();
-		font.dispose();
-	}
+    @Override
+    public void dispose() {
+        gameBg.dispose();
+        batch.dispose();
+        font.dispose();
+    }
 
 }

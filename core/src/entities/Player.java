@@ -12,7 +12,7 @@ import com.badlogic.gdx.math.Rectangle;
 import collision.Collidable;
 import screens.AudioManager;
 
-public class Player extends Collidable {
+public class Player extends BaseEntity {
 
 	private float speed;
 	private Sprite[] playerSprites;
@@ -69,6 +69,12 @@ public class Player extends Collidable {
 	
 	public Rectangle getBoundingBox() {
 	    return boundingBox;
+	}
+	
+	public boolean checkCollision(Collidable other) {
+	    // Implement the collision check logic between this player and the other Collidable object.
+	    // You can use bounding box intersection as a simple collision check.
+	    return this.boundingBox.overlaps(other.getBoundingBox());
 	}
 
 	private Sprite[] loadSprites() {
