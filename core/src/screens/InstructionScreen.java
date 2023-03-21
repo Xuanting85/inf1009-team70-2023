@@ -3,6 +3,7 @@ package screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
@@ -21,6 +22,7 @@ public class InstructionScreen extends ScreenAdapter {
 	private Stage stage;
 	private SpriteBatch batch;
 	private TextureAtlas textureAtlas;
+	private Texture backgroundTexture;
 	private Sprite leftKey, rightKey;
 
 	public InstructionScreen(BaseClass game) {
@@ -34,7 +36,7 @@ public class InstructionScreen extends ScreenAdapter {
 		textureAtlas = new TextureAtlas(Gdx.files.internal("controls/keys.txt"));
 		leftKey = textureAtlas.createSprite("leftKey64");
 		rightKey = textureAtlas.createSprite("rightKey64");
-
+		backgroundTexture = new Texture(Gdx.files.internal("images/background.png"));
 		// Create a table to organize the UI elements
 		Table table = new Table();
 		table.setFillParent(true);
@@ -75,6 +77,7 @@ public class InstructionScreen extends ScreenAdapter {
 	public void render(float delta) {
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
+		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 		leftKey.setPosition(50, 350);
 		leftKey.draw(batch);
 		rightKey.setPosition(120, 350);
