@@ -10,6 +10,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 
 import collision.Collidable;
+import managers.ItemManager;
 import screens.AudioManager;
 
 public class Player extends BaseEntity {
@@ -36,7 +37,7 @@ public class Player extends BaseEntity {
 		this.boundingBox = new Rectangle(x, y, width, height);
 	}
 
-	public void update(Items items) {
+	public void update() {
 		if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
 			currentSpriteIndex = (currentSpriteIndex + 1) % 3;
 			if (getX() > 0) { // Check if player is within left screen boundary
