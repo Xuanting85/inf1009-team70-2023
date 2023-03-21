@@ -4,47 +4,38 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
+import com.badlogic.gdx.utils.Array;
+
+import entities.Bin;
 import entities.Item;
 import java.util.ArrayList;
 import java.util.List;
 
 public class SortingManager extends InputAdapter {
-    private List<Item> items;
-    private Item selectedItem;
+    private Array<Item> items;
+    private Array<Bin> bins;
     private Stage stage;
-    private Image donationBin;
-    private Image eWasteBin;
-    private Image nonRecyclableBin;
-    private Image recyclableBin;
-    private Vector2 touchOffset;
+    private Item selectedItem;
+    private Vector2 touchOffset = new Vector2();
 
-    public SortingManager(List<Item> items, Stage stage) {
+    public SortingManager(Array<Item> items, Array<Bin> bins, Stage stage) {
         this.items = items;
-        this.stage = stage;
-        this.touchOffset = new Vector2();
-
-        // Initialize bins
-        initBins();
+        this.bins = bins;
+        
+        for (Item item : items) {
+            stage.addActor(item);
+        }
+        
+        for (Bin bin : bins) {
+            stage.addActor(bin);
+        }
     }
-
-    private void initBins() {
-        // Create your Image objects for the bins and add them to the stage
-        // Set their positions and sizes as required
-        // Make sure to import the textures for the bins
-
-        // Example:
-        // donationBin = new Image(texture);
-        // donationBin.setPosition(x, y);
-        // donationBin.setSize(width, height);
-        // stage.addActor(donationBin);
-    }
-
+    
     @Override
     public boolean touchDown(int screenX, int screenY, int pointer, int button) {
         Vector2 touchPos = stage.screenToStageCoordinates(new Vector2(screenX, screenY));
         for (Item item : items) {
-            if (item.getBoundingRectangle().contains(touchPos)) {
+            if (item.getBoundingBox().contains(touchPos)) {
                 selectedItem = item;
                 touchOffset.set(touchPos.x - item.getX(), touchPos.y - item.getY());
                 return true;
@@ -73,25 +64,31 @@ public class SortingManager extends InputAdapter {
         return false;
     }
 
-    private void checkCollisionWithBins() {
-        if (selectedItem.getBoundingRectangle().overlaps(donationBin.getBoundingRectangle()) &&
-            selectedItem.getItemType().getCategory() == ItemCategory.DONATION) {
-            System.out.println("Boom");
-            items.remove(selectedItem);
-        } else if (selectedItem.getBoundingRectangle().overlaps(eWasteBin.getBoundingRectangle()) &&
-            selectedItem.getItemType().getCategory() == ItemCategory.E_WASTE) {
-            System.out.println("Boom");
-            items.remove(selectedItem);
-        } else if (selectedItem.getBoundingRectangle().overlaps(nonRecyclableBin.getBoundingRectangle()) &&
-            selectedItem.getItemType().getCategory() == ItemCategory.NON_RECYCLABLE) {
-            System.out.println("Boom");
-            items.remove(selectedItem);
-        } else if (selectedItem.getBoundingRectangle().overlaps(recyclableBin.getBoundingRectangle()) &&
-            selectedItem.getItemType().getCategory() == ItemCategory.RECYCLABLE) {
-            System.out.println("Boom");
-            items.remove(selectedItem);
-        }
-    }
+    // Add other methods for handling input and collisions
+}
+
+
+
+
+//    private void checkCollisionWithBins() {
+//        if (selectedItem.getBoundingRectangle().overlaps(donationBin.getBoundingRectangle()) &&
+//            selectedItem.getItemType().getCategory() == ItemCategory.DONATION) {
+//            System.out.println("Boom");
+//            items.remove(selectedItem);
+//        } else if (selectedItem.getBoundingRectangle().overlaps(eWasteBin.getBoundingRectangle()) &&
+//            selectedItem.getItemType().getCategory() == ItemCategory.E_WASTE) {
+//            System.out.println("Boom");
+//            items.remove(selectedItem);
+//        } else if (selectedItem.getBoundingRectangle().overlaps(nonRecyclableBin.getBoundingRectangle()) &&
+//            selectedItem.getItemType().getCategory() == ItemCategory.NON_RECYCLABLE) {
+//            System.out.println("Boom");
+//            items.remove(selectedItem);
+//        } else if (selectedItem.getBoundingRectangle().overlaps(recyclableBin.getBoundingRectangle()) &&
+//            selectedItem.getItemType().getCategory() == ItemCategory.RECYCLABLE) {
+//            System.out.println("Boom");
+//            items.remove(selectedItem);
+//        }
+//    }
 }
 
 
@@ -109,11 +106,32 @@ public class SortingManager {
     }
 
     private void createBins() {
-        // Create a bin for each category
-        BinFactory donationBinFactory = new DonationBinFactory();
-        Bin donationBin = donationBinFactory.createBin(/* x */, /* y */, ItemCategory.DONATION);
-        stage.addActor(donationBin);
-        bins.add(donationBin);
+    	bins = new Array<>();
+    	float padding = 100;
+    	float x = padding;
+    	float y = stage.getHeight() - 200;
+    	BinFactory binFactory;
+    	for (ItemCategory category : ItemCategory.values()) {
+    	    switch (category) {
+    	        case DONATION:
+    	            binFactory = new DonationItemFactory();
+    	            break;
+    	        case E_WASTE:
+    	            binFactory = new EWasteItemFactory();
+    	            break;
+    	        case NON_RECYCLABLE:
+    	            binFactory = new NonRecyclableItemFactory();
+    	            break;
+    	        case RECYCLABLE:
+    	            binFactory = new RecyclableItemFactory();
+    	            break;
+    	        default:
+    	            continue;
+    	    }
+    	    bins.add(binFactory.createBin(x, y, category));
+    	    x += padding + bins.get(bins.size - 1).getWidth();
+    	}
+
 
         // Add similar code for E_Waste, NonRecyclable, and Recyclable
     }
