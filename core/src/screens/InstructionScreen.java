@@ -46,7 +46,7 @@ public class InstructionScreen extends ScreenAdapter {
 
 		// Add a instructions label at top of the screen
 		Label titleLabel = new Label("INSTRUCTIONS", game.getSkin());
-		table.add(titleLabel).pad(50).colspan(2);
+		table.add(titleLabel).padBottom(90).colspan(2);
 		// Create new row after label
 		table.row();
 
@@ -65,7 +65,7 @@ public class InstructionScreen extends ScreenAdapter {
 		keyGroup.addActor(rightKeyImage);
 
 		// Add the group to the table
-		table.add(keyGroup);
+		table.add(keyGroup).pad(30).align(Align.left);
 		table.row();
 
 		// Add a back label to return to Menu Screen
@@ -78,7 +78,7 @@ public class InstructionScreen extends ScreenAdapter {
 			}
 		});
 		backLabel.setFontScale(0.8f);
-		table.add(backLabel).pad(20).colspan(2).center().expandX();
+		table.add(backLabel).padBottom(-40).colspan(2).center().expandX();
 
 		// Add table to the stage
 		stage.addActor(table);
