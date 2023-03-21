@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
+import com.badlogic.gdx.math.Rectangle;
 
 import collision.Collidable;
 import screens.AudioManager;
@@ -18,6 +19,7 @@ public class Player extends Collidable {
 	private int currentSpriteIndex;
 	private float stateTime; // for player animation
 	private boolean isMoving;
+    private Rectangle boundingBox;
 
 	private SpriteBatch batch;
 	private AudioManager audioManager = AudioManager.getInstance();
@@ -31,6 +33,7 @@ public class Player extends Collidable {
 		this.batch = new SpriteBatch();
 		this.stateTime = 0f;
 		this.isMoving = false;
+		this.boundingBox = new Rectangle(x, y, width, height);
 	}
 
 	public void update(Items items) {
@@ -50,26 +53,6 @@ public class Player extends Collidable {
 			currentSpriteIndex = 0;
 			isMoving = false;
 		}
-
-		// Check for collision with all items
-//		Collidable playerObject = new Collidable(getX(), getY(), getWidth(), getHeight());
-//		for (int i = 0; i < items.getTextures().length; i++) {
-//			Collidable itemObject = new Collidable(items.getxPositions()[i], items.getyPositions()[i],
-//					items.getTextures()[i].getRegionWidth(), items.getTextures()[i].getRegionHeight());
-//
-//			if (playerObject.collideWith(itemObject)) {
-//			    // Set item position outside the screen to hide it
-//				audioManager.playEffect();
-//			    items.getxPositions()[i] = -items.getTextures()[i].getRegionWidth();
-//			    items.getyPositions()[i] = -items.getTextures()[i].getRegionHeight();
-//			    
-//
-//
-//
-//			}
-//
-//		}
-
 		stateTime += Gdx.graphics.getDeltaTime();
 	}
 
@@ -82,6 +65,10 @@ public class Player extends Collidable {
 			batch.draw(currentFrame, getX(), getY(), getWidth(), getHeight());
 		}
 		batch.end();
+	}
+	
+	public Rectangle getBoundingBox() {
+	    return boundingBox;
 	}
 
 	private Sprite[] loadSprites() {
