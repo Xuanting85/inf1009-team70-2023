@@ -11,6 +11,8 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 import entities.Player;
 import managers.ItemManager;
+import screens.SortingScreen;
+import entities.ItemType;
 
 public class GameScreen extends ScreenAdapter {
 
@@ -36,7 +38,7 @@ public class GameScreen extends ScreenAdapter {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                SortingScreen sortingScreen = new SortingScreen(game, null);
+                SortingScreen sortingScreen = new SortingScreen(game, itemManager);
                 game.setScreen(sortingScreen);
                 return true;
             }
@@ -50,14 +52,16 @@ public class GameScreen extends ScreenAdapter {
         batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
         // Render the item scores
+        ItemType[] allItems = ItemType.values();
         font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
         for (int i = 0; i < itemManager.getItemScores().length; i++) {
             int itemScore = itemManager.getItemScores()[i];
-            font.draw(batch, "Item " + i + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
+            String itemName = allItems[i].name(); // Get the item name from the ItemType enum
+            font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
         }
 
         // Update and render the player and items
-        player.update(null);
+        player.update();
         player.render();
         itemManager.update(delta);
         itemManager.render(batch);

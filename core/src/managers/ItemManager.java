@@ -44,7 +44,8 @@ public class ItemManager {
 
     public void update(float delta) {
         // Update items and check for collision
-        List<Item> itemsToRemove = new ArrayList<>(); // Create a list to store items to be removed
+        List<Item> itemsToRemove = new ArrayList<>();// Create a list to store items to be removed
+        List<Item> itemsToKeep = new ArrayList<>();// Create a list to store items to be respawned in Sorting Screen
         for (Item item : items) {
             if (item instanceof Collidable) {
                 Collidable collidableItem = (Collidable) item;
@@ -54,18 +55,29 @@ public class ItemManager {
                     System.out.println("Boom");
                     audioManager.playEffect();
                     itemScores[item.getItemType().ordinal()]++;
+                    itemsToKeep.add(item); // Add the item to the list of items to be removed
+                    itemsToRemove.add(item);
+                }
+                else if (item.getY() + item.getHeight() < 0) {
                     itemsToRemove.add(item); // Add the item to the list of items to be removed
-                    respawnItem(item);
-                    
-                    
-                }else if (item.getY() + item.getHeight() < 0) {
-                    itemsToRemove.add(item); // Add the item to the list of items to be removed
-                    respawnItem(item);
+                }
             }
         }
+        // Remove items from the list
+        items.removeAll(itemsToRemove);
+
+        // Respawn items that are to be kept in Sorting Screen
+        for (Item item : itemsToKeep) {
+            spawnItem();
         }
 
+        // Spawn new items if there are less than 5 on screen
+        int maxItems = 5;
+        if (items.size() < maxItems) {
+            spawnItem();
+        }
     }
+
 
 
     public void render(SpriteBatch batch) {
@@ -75,10 +87,37 @@ public class ItemManager {
     }
 
     public void spawnItem() {
-        ItemType itemType = ItemType.values()[MathUtils.random(ItemType.values().length - 1)];
-        float x = MathUtils.random(0, Gdx.graphics.getWidth() - itemType.getWidth());
-        float y = MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight());
+        ItemType itemType;
+        float x;
+        float y;
 
+        // Get the number of items in each category
+        int donationItemCount = ItemType.getDonationItems().length;
+        int eWasteItemCount = ItemType.getEWasteItems().length;
+        int nonRecyclableItemCount = ItemType.getNonRecyclableItems().length;
+        int recyclableItemCount = ItemType.getRecyclableItems().length;
+
+        // Select a random category
+        int categoryIndex = MathUtils.random(0, 3);
+
+        // Select a random item from the category
+        switch (categoryIndex) {
+            case 0:
+                itemType = ItemType.getDonationItems()[MathUtils.random(donationItemCount - 1)];
+                break;
+            case 1:
+                itemType = ItemType.getEWasteItems()[MathUtils.random(eWasteItemCount - 1)];
+                break;
+            case 2:
+                itemType = ItemType.getNonRecyclableItems()[MathUtils.random(nonRecyclableItemCount - 1)];
+                break;
+            default:
+                itemType = ItemType.getRecyclableItems()[MathUtils.random(recyclableItemCount - 1)];
+                break;
+        }
+
+        x = MathUtils.random(0, Gdx.graphics.getWidth() - itemType.getWidth());
+        y = MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight());
 
         switch (itemType.getCategory()) {
             case DONATION:
@@ -95,17 +134,37 @@ public class ItemManager {
                 break;
         }
     }
-
-    private void respawnItem(Item item) {
-        ItemType itemType = ItemType.values()[MathUtils.random(ItemType.values().length - 1)];
-        item.setItemType(itemType); // Set the item type first
-        item.setX(MathUtils.random(0, Gdx.graphics.getWidth() - itemType.getWidth()));
-        item.setY(MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight()));
-        item.setSpeed(MathUtils.random(100, 200));
-        item.setTextureRegion(new TextureRegion(itemType.getTexture()));
+    
+    public void spawnCollectedItems(int[] itemCounts) {
+        for (int i = 0; i < itemScores.length; i++) {
+            ItemType itemType = ItemType.values()[i];
+            int itemCount = itemScores[i];
+            
+            for (int j = 0; j < itemCount; j++) {
+                spawnSpecificItem(itemType);
+            }
+        }
     }
 
+    public void spawnSpecificItem(ItemType itemType) {
+        float x = MathUtils.random(0, Gdx.graphics.getWidth() - itemType.getWidth());
+        float y = MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight());
 
+        switch (itemType.getCategory()) {
+            case DONATION:
+                items.add(donationItemFactory.createItem(x, y, itemType));
+                break;
+            case E_WASTE:
+                items.add(eWasteItemFactory.createItem(x, y, itemType));
+                break;
+            case NON_RECYCLABLE:
+                items.add(nonRecyclableItemFactory.createItem(x, y, itemType));
+                break;
+            case RECYCLABLE:
+                items.add(recyclableItemFactory.createItem(x, y, itemType));
+                break;
+        }
+    }
 
     public int[] getItemScores() {
         return itemScores;
