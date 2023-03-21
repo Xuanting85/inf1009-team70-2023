@@ -54,6 +54,8 @@ public class Player extends BaseEntity {
 			isMoving = false;
 		}
 		stateTime += Gdx.graphics.getDeltaTime();
+		boundingBox.x = getX();
+		boundingBox.y = getY();	
 	}
 
 	public void render() {
