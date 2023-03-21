@@ -9,12 +9,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
+import com.badlogic.gdx.scenes.scene2d.Group;
 
 public class InstructionScreen extends ScreenAdapter {
 
@@ -43,15 +45,27 @@ public class InstructionScreen extends ScreenAdapter {
 		stage.addActor(table);
 
 		// Add a instructions label at top of the screen
-		Label instructionsHeaderLabel = new Label("INSTRUCTIONS", game.getSkin());
-		table.add(instructionsHeaderLabel).pad(50).colspan(2);
+		Label titleLabel = new Label("INSTRUCTIONS", game.getSkin());
+		table.add(titleLabel).pad(50).colspan(2);
 		// Create new row after label
 		table.row();
 
 		// Add instructions
-		Label instructionLabel1 = new Label("- Use left and right arrow keys to move.", game.getSkin());
+		Label instructionLabel1 = new Label("Use left and right arrow keys to move", game.getSkin());
 		instructionLabel1.setFontScale(0.8f);
-		table.add(instructionLabel1).pad(30).padBottom(150).align(Align.left);
+		table.add(instructionLabel1).pad(30).padBottom(100).align(Align.left);
+		table.row();
+		// Add leftkey and rightkey to the table
+		Image leftKeyImage = new Image(leftKey);
+		Image rightKeyImage = new Image(rightKey);
+		// Create a horizontal group to hold both images
+		Group keyGroup = new Group();
+		keyGroup.addActor(leftKeyImage);
+		rightKeyImage.setX(leftKeyImage.getWidth()); // Position rightKeyImage next to leftKeyImage
+		keyGroup.addActor(rightKeyImage);
+
+		// Add the group to the table
+		table.add(keyGroup);
 		table.row();
 
 		// Add a back label to return to Menu Screen
@@ -78,10 +92,6 @@ public class InstructionScreen extends ScreenAdapter {
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
 		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-		leftKey.setPosition(50, 350);
-		leftKey.draw(batch);
-		rightKey.setPosition(120, 350);
-		rightKey.draw(batch);
 		batch.end();
 
 		stage.act(delta);
