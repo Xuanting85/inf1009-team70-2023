@@ -44,22 +44,29 @@ public class ItemManager {
 
     public void update(float delta) {
         // Update items and check for collision
+        List<Item> itemsToRemove = new ArrayList<>(); // Create a list to store items to be removed
         for (Item item : items) {
             if (item instanceof Collidable) {
                 Collidable collidableItem = (Collidable) item;
                 item.update(delta);
 
-                if (collidableItem.checkCollision(player) || item.getY() + item.getHeight() < 0) {
+                if (collidableItem.checkCollision(player) ) {
                     System.out.println("Boom");
                     audioManager.playEffect();
                     itemScores[item.getItemType().ordinal()]++;
+                    itemsToRemove.add(item); // Add the item to the list of items to be removed
                     respawnItem(item);
                     
-                
-                }
+                    
+                }else if (item.getY() + item.getHeight() < 0) {
+                    itemsToRemove.add(item); // Add the item to the list of items to be removed
+                    respawnItem(item);
             }
         }
+        }
+
     }
+
 
     public void render(SpriteBatch batch) {
         for (Item item : items) {
@@ -69,7 +76,7 @@ public class ItemManager {
 
     public void spawnItem() {
         ItemType itemType = ItemType.values()[MathUtils.random(ItemType.values().length - 1)];
-        float x = MathUtils.random(0, player.getWidth() - itemType.getWidth());
+        float x = MathUtils.random(0, Gdx.graphics.getWidth() - itemType.getWidth());
         float y = MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight());
 
 
@@ -92,8 +99,8 @@ public class ItemManager {
     private void respawnItem(Item item) {
         ItemType itemType = ItemType.values()[MathUtils.random(ItemType.values().length - 1)];
         item.setItemType(itemType); // Set the item type first
-        item.setX(MathUtils.random(0, player.getWidth() - itemType.getWidth()));
-        item.setY(MathUtils.random(player.getHeight(), 2 * player.getHeight()));
+        item.setX(MathUtils.random(0, Gdx.graphics.getWidth() - itemType.getWidth()));
+        item.setY(MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight()));
         item.setSpeed(MathUtils.random(100, 200));
         item.setTextureRegion(new TextureRegion(itemType.getTexture()));
     }
