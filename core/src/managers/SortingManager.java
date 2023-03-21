@@ -5,7 +5,7 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.Array;
-
+import entities.ItemCategory;
 import entities.Bin;
 import entities.Item;
 import java.util.ArrayList;
@@ -63,9 +63,20 @@ public class SortingManager extends InputAdapter {
         }
         return false;
     }
+    private void checkCollisionWithBins() {
+        for (Bin bin : bins) {
+            if (selectedItem.getBoundingBox().overlaps(bin.getBoundingBox()) &&
+                selectedItem.getItemType().getCategory() == bin.getCategory()) {
+                System.out.println("Boom");
+                items.remove(selectedItem);
+                selectedItem.remove(); // Remove the selected item from the stage
+                break;
+            }
+        }
+    }
 
     // Add other methods for handling input and collisions
-}
+
 
 
 
@@ -91,50 +102,3 @@ public class SortingManager extends InputAdapter {
 //    }
 }
 
-
-public class SortingManager {
-    private Array<Item> items;
-    private Array<Bin> bins;
-    private Stage stage;
-
-    public SortingManager(Array<Item> items, Stage stage) {
-        this.items = items;
-        this.bins = new Array<>();
-        this.stage = stage;
-
-        createBins();
-    }
-
-    private void createBins() {
-    	bins = new Array<>();
-    	float padding = 100;
-    	float x = padding;
-    	float y = stage.getHeight() - 200;
-    	BinFactory binFactory;
-    	for (ItemCategory category : ItemCategory.values()) {
-    	    switch (category) {
-    	        case DONATION:
-    	            binFactory = new DonationItemFactory();
-    	            break;
-    	        case E_WASTE:
-    	            binFactory = new EWasteItemFactory();
-    	            break;
-    	        case NON_RECYCLABLE:
-    	            binFactory = new NonRecyclableItemFactory();
-    	            break;
-    	        case RECYCLABLE:
-    	            binFactory = new RecyclableItemFactory();
-    	            break;
-    	        default:
-    	            continue;
-    	    }
-    	    bins.add(binFactory.createBin(x, y, category));
-    	    x += padding + bins.get(bins.size - 1).getWidth();
-    	}
-
-
-        // Add similar code for E_Waste, NonRecyclable, and Recyclable
-    }
-
-    // Add methods for dragging items and checking collision with bins
-}
