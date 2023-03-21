@@ -1,5 +1,6 @@
 package managers;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
@@ -34,7 +35,7 @@ public class ItemManager {
         recyclableItemFactory = new RecyclableItemFactory();
         
         // Spawn initial items
-        int initialItemCount = 10;
+        int initialItemCount = 5;
         for (int i = 0; i < initialItemCount; i++) {
             spawnItem();
         }
@@ -53,6 +54,8 @@ public class ItemManager {
                     audioManager.playEffect();
                     itemScores[item.getItemType().ordinal()]++;
                     respawnItem(item);
+                    
+                
                 }
             }
         }
@@ -67,7 +70,8 @@ public class ItemManager {
     public void spawnItem() {
         ItemType itemType = ItemType.values()[MathUtils.random(ItemType.values().length - 1)];
         float x = MathUtils.random(0, player.getWidth() - itemType.getWidth());
-        float y = MathUtils.random(player.getHeight(), 2 * player.getHeight());
+        float y = MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight());
+
 
         switch (itemType.getCategory()) {
             case DONATION:
@@ -87,12 +91,13 @@ public class ItemManager {
 
     private void respawnItem(Item item) {
         ItemType itemType = ItemType.values()[MathUtils.random(ItemType.values().length - 1)];
+        item.setItemType(itemType); // Set the item type first
         item.setX(MathUtils.random(0, player.getWidth() - itemType.getWidth()));
         item.setY(MathUtils.random(player.getHeight(), 2 * player.getHeight()));
         item.setSpeed(MathUtils.random(100, 200));
-        item.setItemType(itemType);
         item.setTextureRegion(new TextureRegion(itemType.getTexture()));
     }
+
 
 
     public int[] getItemScores() {

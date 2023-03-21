@@ -8,11 +8,13 @@ import com.badlogic.gdx.math.Rectangle;
 public class EWasteItem extends BaseItem implements Item {
     private float speed;
     private Rectangle boundingBox;
+    private ItemType itemType;
 
     public EWasteItem(float x, float y, ItemType itemType) {
         super(new TextureRegion(itemType.getTexture()), x, y);
         this.speed = 100;
         this.boundingBox = new Rectangle(x, y, getWidth(), getHeight());
+        this.itemType = itemType;
     }
     
     @Override
@@ -85,8 +87,9 @@ public class EWasteItem extends BaseItem implements Item {
 
     @Override
     public Enum<ItemType> getItemType() {
-        return null;
+        return itemType;
     }
+
 
     public void setSpeed(int speed) {
         this.speed = speed;
