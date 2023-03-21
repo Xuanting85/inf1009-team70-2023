@@ -23,7 +23,6 @@ public class Player extends BaseEntity {
     private Rectangle boundingBox;
 
 	private SpriteBatch batch;
-	private AudioManager audioManager = AudioManager.getInstance();
 
 
 	public Player(float x, float y, float width, float height, float speed) {

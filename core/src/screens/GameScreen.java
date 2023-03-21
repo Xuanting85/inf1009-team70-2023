@@ -22,6 +22,7 @@ public class GameScreen extends ScreenAdapter {
     private Player player;
     private ItemManager itemManager;
     private BitmapFont font;
+    private int[] itemsToKeepCounts = new int[ItemType.values().length];
 
     public GameScreen(BaseClass game) {
         this.game = game;
@@ -38,7 +39,7 @@ public class GameScreen extends ScreenAdapter {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean touchDown(int x, int y, int pointer, int button) {
-                SortingScreen sortingScreen = new SortingScreen(game, itemManager);
+                SortingScreen sortingScreen = new SortingScreen(game, itemManager, itemsToKeepCounts);
                 game.setScreen(sortingScreen);
                 return true;
             }
@@ -54,11 +55,18 @@ public class GameScreen extends ScreenAdapter {
         // Render the item scores
         ItemType[] allItems = ItemType.values();
         font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+//        for (int i = 0; i < itemManager.getItemScores().length; i++) {
+//            int itemScore = itemManager.getItemScores()[i];
+//            String itemName = allItems[i].name(); // Get the item name from the ItemType enum
+//            font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
+//        }
         for (int i = 0; i < itemManager.getItemScores().length; i++) {
             int itemScore = itemManager.getItemScores()[i];
-            String itemName = allItems[i].name(); // Get the item name from the ItemType enum
+            itemsToKeepCounts[i] += itemScore; // Add the count of each item to itemsToKeepCounts
+            String itemName = allItems[i].name();
             font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
         }
+        
 
         // Update and render the player and items
         player.update();
