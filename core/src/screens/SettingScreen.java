@@ -16,7 +16,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
-import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
@@ -49,16 +48,15 @@ public class SettingScreen extends ScreenAdapter {
 
 		// Add a settings label to the top of the screen
 		Label settingsLabel = new Label("Settings", game.getSkin());
-		settingsLabel.setAlignment(Align.center);
-		table.add(settingsLabel).pad(50).colspan(2);
-		// Create new row after label
+		table.add(settingsLabel).pad(50).padBottom(80).colspan(3).expandX().center();
 		table.row();
+
 
 		// Create a label for the music volume slider
 		Label musicVolumeLabel = new Label("Music Volume", game.getSkin());
-		table.add(musicVolumeLabel).padBottom(0).padRight(0);
 		Image musicImage = new Image(music);
-		table.add(musicImage).padRight(20).padLeft(-450);
+		table.add(musicVolumeLabel).pad(20).left();
+		table.add(musicImage).padLeft(10);
 		// Create a slider for the music volume
 		musicVolumeSlider = new Slider(0, 1, 0.1f, false, game.getSkin());
 		musicVolumeSlider.setValue(game.audioManager.getMusicVolume());
@@ -68,13 +66,13 @@ public class SettingScreen extends ScreenAdapter {
 				game.audioManager.setMusicVolume(musicVolumeSlider.getValue());
 			}
 		});
-		table.add(musicVolumeSlider).pad(20);
+		table.add(musicVolumeSlider).pad(20).right().expandX();
 		table.row();
-		// Create a label for the sound volume slider
+		// Create a label and image for the sound volume slider
 		Label soundVolumeLabel = new Label("Sound Volume", game.getSkin());
-		table.add(soundVolumeLabel).pad(20).padRight(20);
 		Image volumeImage = new Image(volume);
-		table.add(volumeImage).padRight(20).padLeft(-445);
+		table.add(soundVolumeLabel).pad(20).left();
+		table.add(volumeImage).padLeft(10);
 
 		// Create a slider for the sound volume
 		soundVolumeSlider = new Slider(0, 1, 0.1f, false, game.getSkin());
@@ -86,10 +84,10 @@ public class SettingScreen extends ScreenAdapter {
 				game.audioManager.playSound();
 			}
 		});
-		table.add(soundVolumeSlider).pad(20);
+		table.add(soundVolumeSlider).pad(20).right().expandX();
 		table.row();
 
-				// Add a back label to return to Menu Screen
+		// Add a back label to return to Menu Screen
 		Label backLabel = new Label("Back", game.getSkin());
 		backLabel.addListener(new ClickListener() {
 			@Override
@@ -99,7 +97,7 @@ public class SettingScreen extends ScreenAdapter {
 			}
 		});
 		backLabel.setFontScale(0.8f);
-		table.add(backLabel).pad(50).colspan(2).center().expandX();
+		table.add(backLabel).pad(50).colspan(3).center().expandX();
 
 		// Add table to the stage
 		stage.addActor(table);
