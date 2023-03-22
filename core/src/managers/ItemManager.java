@@ -23,6 +23,7 @@ public class ItemManager {
     private NonRecyclableItemFactory nonRecyclableItemFactory;
     private RecyclableItemFactory recyclableItemFactory;
 
+
     public ItemManager(Player player) {
         this.player = player;
         this.items = new ArrayList<>();
@@ -41,8 +42,10 @@ public class ItemManager {
         }
     
     }
-    
-    
+
+    public List<Item> getItems(){
+        return items;
+    }
 
     public void update(float delta) {
         // Update items and check for collision
@@ -65,6 +68,7 @@ public class ItemManager {
                 }
             }
         }
+
         // Remove items from the list
         items.removeAll(itemsToRemove);
 
@@ -182,12 +186,8 @@ public class ItemManager {
         }
     }
 
-
-
-
     public int[] getItemScores() {
         return itemScores;
     }
-    
-    
+
 }
