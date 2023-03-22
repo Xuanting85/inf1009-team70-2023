@@ -20,6 +20,7 @@ public class MenuScreen extends ScreenAdapter {
 
 	private BaseClass game;
 	private Stage stage;
+	private Label label, titleLabel;
 	private SpriteBatch batch;
 	private Texture backgroundTexture;
 	public AssetManager assests;
@@ -31,11 +32,11 @@ public class MenuScreen extends ScreenAdapter {
 
 	private Label createLabel(String text, final ScreenAdapter screen) {
 		try {
-			Label label = new Label(text, game.getSkin(), "default");
+			label = new Label(text, game.getSkin(), "default");
 			label.addListener(new ClickListener() {
 				@Override
 				public void clicked(InputEvent event, float x, float y) {
-					game.audioManager.playSound();
+					AudioManager.getInstance().playSound();
 					game.setScreen(screen);
 				}
 			});
@@ -59,7 +60,7 @@ public class MenuScreen extends ScreenAdapter {
 		stage.addActor(table);
 
 		// Add a title label to top of the screen
-		Label titleLabel = new Label("Save The Earth", game.getSkin());
+		titleLabel = new Label("Save The Earth", game.getSkin());
 		titleLabel.setFontScale(3f);
 		titleLabel.setColor(Color.FIREBRICK);
 		table.add(titleLabel).padBottom(150).colspan(2).center().expandX();
@@ -81,7 +82,7 @@ public class MenuScreen extends ScreenAdapter {
 	@Override
 	public void render(float delta) {
 		batch.begin();
-		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		batch.draw(backgroundTexture, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 		batch.end();
 
 		stage.act(delta);
@@ -96,8 +97,10 @@ public class MenuScreen extends ScreenAdapter {
 
 	@Override
 	public void dispose() {
+		game.dispose();
 		stage.dispose();
-		assests.dispose();
+		batch.dispose();
 		backgroundTexture.dispose();
+		assests.dispose();
 	}
 }

@@ -21,158 +21,155 @@ import entities.ItemType;
 
 public class GameScreen extends ScreenAdapter {
 
-    private BaseClass game;
-    private SpriteBatch batch;
-    private Texture gameBg;
-    private Player player;
-    private ItemManager itemManager;
-    private BitmapFont font;
-    private Stage stage;
-    private Table gameMenu;
-    private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
-    private float timer;
-    private final float targetTime = 15.0f; // The target time in seconds
+	private BaseClass game;
+	private SpriteBatch batch;
+	private Texture gameBg;
+	private Player player;
+	private ItemManager itemManager;
+	private BitmapFont font;
+	private Stage stage;
+	private Table gameMenu;
+	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
+	private float timer;
+	private final float targetTime = 15.0f; // The target time in seconds
 
-    public GameScreen(BaseClass game) {
-        this.game = game;
-        player = new Player(450, 0, 64, 64, 10);
-        itemManager = new ItemManager(player);
-        timer = targetTime;
-    }
+	public GameScreen(BaseClass game) {
+		this.game = game;
+		player = new Player(450, 0, 64, 64, 10);
+		itemManager = new ItemManager(player);
+		timer = targetTime;
+	}
 
-    @Override
-    public void show() {
-        batch = new SpriteBatch();
-        gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
-        font = new BitmapFont();
-        stage = new Stage();
+	@Override
+	public void show() {
+		batch = new SpriteBatch();
+		gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
+		font = new BitmapFont();
+		stage = new Stage();
 
-        gameMenu = new Table();
-        gameMenu.setFillParent(true);
-        gameMenu.setVisible(false); // Hide the menu by default
-        stage.addActor(gameMenu);
+		gameMenu = new Table();
+		gameMenu.setFillParent(true);
+		gameMenu.setVisible(false); // Hide the menu by default
+		stage.addActor(gameMenu);
 
-        scoreLabel = new Label("ITEMS COLLECTED:", game.getSkin());
-        scoreLabel.setPosition(10, BaseClass.HEIGHT - 50);
-        scoreLabel.setColor(Color.BLACK);
-        stage.addActor(scoreLabel);
+		scoreLabel = new Label("ITEMS COLLECTED:", game.getSkin());
+		scoreLabel.setPosition(10, BaseClass.HEIGHT - 50);
+		scoreLabel.setColor(Color.BLACK);
+		stage.addActor(scoreLabel);
 
-        pauseLabel = new Label("PAUSE", game.getSkin());
-        pauseLabel.setPosition(BaseClass.WIDTH - 150, BaseClass.HEIGHT - 50);
-        pauseLabel.setColor(Color.BLACK);
-        stage.addActor(pauseLabel);
+		pauseLabel = new Label("PAUSE", game.getSkin());
+		pauseLabel.setPosition(BaseClass.WIDTH - 150, BaseClass.HEIGHT - 50);
+		pauseLabel.setColor(Color.BLACK);
+		stage.addActor(pauseLabel);
 
-        pauseLabel.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                AudioManager.getInstance().stopMusic();
-                AudioManager.getInstance().stopEffect();
-                gameMenu.setVisible(true); // Show menu when "PAUSE" is clicked
-            }
-        });
+		pauseLabel.addListener(new ClickListener() {
+			@Override
+			public void clicked(InputEvent event, float x, float y) {
+				AudioManager.getInstance().stopMusic();
+				AudioManager.getInstance().stopEffect();
+				gameMenu.setVisible(true); // Show menu when "PAUSE" is clicked
+			}
+		});
 
-        returnGameLabel = new Label("RETURN TO GAME", game.getSkin());
-        returnGameLabel.setColor(Color.BLACK);
-        returnGameLabel.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                AudioManager.getInstance().playMusic();
-                AudioManager.getInstance().playEffect();
-                gameMenu.setVisible(false);
-            }
-        });
-        gameMenu.add(returnGameLabel);
-        gameMenu.row();
+		returnGameLabel = new Label("RETURN TO GAME", game.getSkin());
+		returnGameLabel.setColor(Color.BLACK);
+		returnGameLabel.addListener(new ClickListener() {
+			@Override
+			public void clicked(InputEvent event, float x, float y) {
+				AudioManager.getInstance().playMusic();
+				AudioManager.getInstance().playEffect();
+				gameMenu.setVisible(false);
+			}
+		});
+		gameMenu.add(returnGameLabel);
+		gameMenu.row();
 
-        returnMenuLabel = new Label("RETURN TO MENU", game.getSkin());
-        returnMenuLabel.setColor(Color.BLACK);
-        returnMenuLabel.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                AudioManager.getInstance().playMusic();
-                AudioManager.getInstance().playEffect();
-                game.setScreen(new MenuScreen(game));
-            }
-        });
-        gameMenu.row().padTop(50);
-        gameMenu.add(returnMenuLabel);
+		returnMenuLabel = new Label("RETURN TO MENU", game.getSkin());
+		returnMenuLabel.setColor(Color.BLACK);
+		returnMenuLabel.addListener(new ClickListener() {
+			@Override
+			public void clicked(InputEvent event, float x, float y) {
+				AudioManager.getInstance().playMusic();
+				AudioManager.getInstance().playEffect();
+				game.setScreen(new MenuScreen(game));
+			}
+		});
+		gameMenu.row().padTop(50);
+		gameMenu.add(returnMenuLabel);
 
-        exitLabel = new Label("EXIT", game.getSkin());
-        exitLabel.setColor(Color.BLACK);
-        exitLabel.addListener(new ClickListener() {
-            @Override
-            public void clicked(InputEvent event, float x, float y) {
-                Gdx.app.exit(); // close the program
-            }
-        });
-        gameMenu.add(exitLabel).padTop(50);
-        gameMenu.add(exitLabel);
-        
-        Gdx.input.setInputProcessor(stage);}
-    
+		exitLabel = new Label("EXIT", game.getSkin());
+		exitLabel.setColor(Color.BLACK);
+		exitLabel.addListener(new ClickListener() {
+			@Override
+			public void clicked(InputEvent event, float x, float y) {
+				Gdx.app.exit(); // close the program
+			}
+		});
+		gameMenu.add(exitLabel).padTop(50);
+		gameMenu.add(exitLabel);
 
+		Gdx.input.setInputProcessor(stage);
+	}
 
+	@Override
+	public void render(float delta) {
+		timer -= delta; // Update the timer
 
-    @Override
-    public void render(float delta) {
-        timer -= delta; // Update the timer
+		if (timer <= 0) {
+			timer = 0;
+			itemManager.clearItems(); // Remove all items from the screen
+			game.setScreen(new SortingScreen(game, itemManager)); // Pass itemManager instance
+		}
 
-        if (timer <= 0) {
-            timer = 0;
-            itemManager.clearItems(); // Remove all items from the screen
-            game.setScreen(new SortingScreen(game, itemManager)); // Pass itemManager instance
-        }
-        
-    	ScreenUtils.clear(Color.OLIVE);
-        batch.begin();
-        batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		ScreenUtils.clear(Color.OLIVE);
+		batch.begin();
+		batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-        // Render the item scores
-        ItemType[] allItems = ItemType.values();
-        int totalScore = 0;
-        font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
-        for (int i = 0; i < itemManager.getItemScores().length; i++) {
-            int itemScore = itemManager.getItemScores()[i];
-            String itemName = allItems[i].name(); // Get the item name from the ItemType enum
-            totalScore += itemScore;
-            font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
-        }
-        // Display the timer at the top middle of the screen
-        font.draw(batch, String.format("%.2f", timer), Gdx.graphics.getWidth() / 2, Gdx.graphics.getHeight() - 15);
-        font.getData().setScale(2.5f);
-        font.setColor(Color.BLACK);
-        
-        // Display Total Score
-        font.draw(batch, "" + totalScore, 350, Gdx.graphics.getHeight() - 15);
-        font.getData().setScale(2.5f);
-        font.setColor(Color.BLACK);
+		// Render the item scores
+		ItemType[] allItems = ItemType.values();
+		int totalScore = 0;
+		font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+		for (int i = 0; i < itemManager.getItemScores().length; i++) {
+			int itemScore = itemManager.getItemScores()[i];
+			String itemName = allItems[i].name(); // Get the item name from the ItemType enum
+			totalScore += itemScore;
+			font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
+		}
+		// Display the timer at the top middle of the screen
+		font.draw(batch, String.format("%.2f", timer), Gdx.graphics.getWidth() / 2, Gdx.graphics.getHeight() - 15);
+		font.getData().setScale(2.5f);
+		font.setColor(Color.BLACK);
 
-        if (!gameMenu.isVisible()) {
-            // Render the player and items
-            // Update and render the player and items
-            player.update();
-            player.render();
-            itemManager.update(delta);
-            itemManager.render(batch);
-        }
-        stage.act(delta);
-        stage.draw();
-        batch.end();
-    }
+		// Display Total Score
+		font.draw(batch, "" + totalScore, 350, Gdx.graphics.getHeight() - 15);
+		font.getData().setScale(2.5f);
+		font.setColor(Color.BLACK);
 
+		if (!gameMenu.isVisible()) {
+			// Render the player and items
+			// Update and render the player and items
+			player.update();
+			player.render();
+			itemManager.update(delta);
+			itemManager.render(batch);
+		}
+		stage.act(delta);
+		stage.draw();
+		batch.end();
+	}
 
-    @Override
-    public void hide() {
-        Gdx.input.setInputProcessor(null);
-    }
+	@Override
+	public void hide() {
+		Gdx.input.setInputProcessor(null);
+	}
 
-    @Override
-    public void dispose() {
-        game.dispose();
-        gameBg.dispose();
-        batch.dispose();
-        font.dispose();
-        stage.dispose();
-    }
+	@Override
+	public void dispose() {
+		game.dispose();
+		gameBg.dispose();
+		batch.dispose();
+		font.dispose();
+		stage.dispose();
+	}
 
 }
