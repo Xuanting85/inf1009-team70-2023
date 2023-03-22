@@ -31,7 +31,7 @@ public class GameScreen extends ScreenAdapter {
     private Table gameMenu;
     private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
     private float timer;
-    private final float targetTime = 5.0f; // The target time in seconds
+    private final float targetTime = 15.0f; // The target time in seconds
 
     public GameScreen(BaseClass game) {
         this.game = game;
@@ -107,17 +107,11 @@ public class GameScreen extends ScreenAdapter {
         });
         gameMenu.add(exitLabel).padTop(50);
         gameMenu.add(exitLabel);
+        
+        Gdx.input.setInputProcessor(stage);}
+    
 
-        Gdx.input.setInputProcessor(new InputAdapter() {
-            @Override
-            public boolean touchDown(int x, int y, int pointer, int button) {
-                SortingScreen sortingScreen = new SortingScreen(game);
-                game.setScreen(sortingScreen);
-                return true;
-            }
-        });
-        Gdx.input.setInputProcessor(stage);
-    }
+
 
     @Override
     public void render(float delta) {
@@ -125,8 +119,10 @@ public class GameScreen extends ScreenAdapter {
 
         if (timer <= 0) {
             timer = 0;
-            game.setScreen(new SortingScreen(game)); // Transition to the SortingScreen when the timer reaches 0
+            itemManager.clearItems(); // Remove all items from the screen
+            game.setScreen(new SortingScreen(game, itemManager)); // Pass itemManager instance
         }
+        
     	ScreenUtils.clear(Color.OLIVE);
         batch.begin();
         batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -134,12 +130,12 @@ public class GameScreen extends ScreenAdapter {
         // Render the item scores
         ItemType[] allItems = ItemType.values();
         int totalScore = 0;
-        //font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+        font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
         for (int i = 0; i < itemManager.getItemScores().length; i++) {
             int itemScore = itemManager.getItemScores()[i];
             String itemName = allItems[i].name(); // Get the item name from the ItemType enum
             totalScore += itemScore;
-            //font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
+            font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
         }
         // Display the timer at the top middle of the screen
         font.draw(batch, String.format("%.2f", timer), Gdx.graphics.getWidth() / 2, Gdx.graphics.getHeight() - 15);

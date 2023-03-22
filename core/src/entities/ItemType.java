@@ -39,11 +39,6 @@ public enum ItemType {
     PLASTIC_BOTTLE(new Texture("collectables/recyclables/plasticBottle.png"), ItemCategory.RECYCLABLE, 64, 64),
     ZIPLOCK_BAG(new Texture("collectables/recyclables/ziplockBag.png"), ItemCategory.RECYCLABLE, 64, 64),
     
-//    // Bins
-//    NONRECYCLABLEBIN(new Texture("images/ground/nonrecyclablebin.png"), ItemCategory.NON_RECYCLABLE, 64, 64),
-//    RECYCLABLEBIN(new Texture("images/ground/recyclablebin.png"), ItemCategory.RECYCLABLE, 64, 64),
-//    EWASTEBIN(new Texture("images/ground/ewastebin.png"), ItemCategory.E_WASTE, 64, 64),
-//    DONATIONBIN(new Texture("images/ground/donationbin.png"), ItemCategory.D, 64, 64),
     ;
 
     private final Texture texture;

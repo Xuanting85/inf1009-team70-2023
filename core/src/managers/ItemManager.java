@@ -41,6 +41,8 @@ public class ItemManager {
         }
     
     }
+    
+    
 
     public void update(float delta) {
         // Update items and check for collision
@@ -66,10 +68,10 @@ public class ItemManager {
         // Remove items from the list
         items.removeAll(itemsToRemove);
 
-        // Respawn items that are to be kept in Sorting Screen
-        for (Item item : itemsToKeep) {
-            spawnItem();
-        }
+//        // Respawn items that are to be kept in Sorting Screen
+//        for (Item item : itemsToKeep) {
+//            spawnItem();
+//        }
 
         // Spawn new items if there are less than 5 on screen
         int maxItems = 5;
@@ -78,6 +80,9 @@ public class ItemManager {
         }
     }
 
+    public void clearItems() {
+        items.clear();
+    }
 
 
     public void render(SpriteBatch batch) {
@@ -147,8 +152,9 @@ public class ItemManager {
     }
 
     public void spawnSpecificItem(ItemType itemType) {
-        float x = MathUtils.random(0, Gdx.graphics.getWidth() - itemType.getWidth());
-        float y = MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight());
+        // Create the items at fixed positions at the bottom middle of the screen
+        float x = Gdx.graphics.getWidth() / 2f - itemType.getWidth() / 2f;
+        float y = 20f;
 
         switch (itemType.getCategory()) {
             case DONATION:
@@ -165,6 +171,7 @@ public class ItemManager {
                 break;
         }
     }
+
 
     public int[] getItemScores() {
         return itemScores;
