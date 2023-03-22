@@ -37,4 +37,3 @@ public class InputManager {
         entity.setY(y);
     }
 }
-

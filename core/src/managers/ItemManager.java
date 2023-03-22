@@ -144,9 +144,6 @@ public class ItemManager {
         for (int i = 0; i < itemCounts.length; i++) { // changed from itemScores.length to itemCounts.length
             ItemType itemType = ItemType.values()[i];
             int itemCount = itemCounts[i];
-        for (int i = 0; i < itemScores.length; i++) {
-            ItemType itemType = ItemType.values()[i];
-            int itemCount = itemScores[i];
             
             for (int j = 0; j < itemCount; j++) {
                 spawnSpecificItem(itemType);
@@ -182,23 +179,6 @@ public class ItemManager {
         if (item != null) {
             item.setItemType(itemType); // Set the item type
             items.add(item);
-        // Create the items at fixed positions at the bottom middle of the screen
-        float x = Gdx.graphics.getWidth() / 2f - itemType.getWidth() / 2f;
-        float y = 20f;
-
-        switch (itemType.getCategory()) {
-            case DONATION:
-                items.add(donationItemFactory.createItem(x, y, itemType));
-                break;
-            case E_WASTE:
-                items.add(eWasteItemFactory.createItem(x, y, itemType));
-                break;
-            case NON_RECYCLABLE:
-                items.add(nonRecyclableItemFactory.createItem(x, y, itemType));
-                break;
-            case RECYCLABLE:
-                items.add(recyclableItemFactory.createItem(x, y, itemType));
-                break;
         }
     }
 
