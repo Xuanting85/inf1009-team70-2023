@@ -9,7 +9,6 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 
-import collision.Collidable;
 import managers.ItemManager;
 import screens.AudioManager;
 
@@ -23,7 +22,6 @@ public class Player extends BaseEntity {
     private Rectangle boundingBox;
 
 	private SpriteBatch batch;
-	private AudioManager audioManager = AudioManager.getInstance();
 
 
 	public Player(float x, float y, float width, float height, float speed) {

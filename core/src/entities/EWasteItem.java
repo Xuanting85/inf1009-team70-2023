@@ -18,7 +18,7 @@ public class EWasteItem extends BaseItem implements Item {
     }
     
     @Override
-    public TextureRegion getTextureRegion() {
+    public Texture getTextureRegion() {
         return texture;
     }
 

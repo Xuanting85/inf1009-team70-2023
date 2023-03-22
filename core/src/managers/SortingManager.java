@@ -2,6 +2,7 @@ package managers;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.utils.Array;
@@ -15,20 +16,15 @@ public class SortingManager extends InputAdapter {
     private Array<Item> items;
     private Array<Bin> bins;
     private Stage stage;
+    private SpriteBatch spriteBatch;
     private Item selectedItem;
     private Vector2 touchOffset = new Vector2();
 
-    public SortingManager(Array<Item> items, Array<Bin> bins, Stage stage) {
+    public SortingManager(Array<Item> items, Array<Bin> bins, Stage stage, SpriteBatch spriteBatch) {
         this.items = items;
         this.bins = bins;
-        
-        for (Item item : items) {
-            stage.addActor(item);
-        }
-        
-        for (Bin bin : bins) {
-            stage.addActor(bin);
-        }
+        this.stage = stage;
+        this.spriteBatch = spriteBatch;
     }
     
     @Override
@@ -74,31 +70,23 @@ public class SortingManager extends InputAdapter {
             }
         }
     }
+    
+    public void render() {
+        batch.begin();
+
+        // Render the bins
+        for (Bin bin : bins) {
+            bin.render(batch);
+        }
+
+        // Render the items
+        for (Item item : items) {
+            item.render(batch);
+        }
+
+        batch.end();
+    }
 
     // Add other methods for handling input and collisions
-
-
-
-
-
-//    private void checkCollisionWithBins() {
-//        if (selectedItem.getBoundingRectangle().overlaps(donationBin.getBoundingRectangle()) &&
-//            selectedItem.getItemType().getCategory() == ItemCategory.DONATION) {
-//            System.out.println("Boom");
-//            items.remove(selectedItem);
-//        } else if (selectedItem.getBoundingRectangle().overlaps(eWasteBin.getBoundingRectangle()) &&
-//            selectedItem.getItemType().getCategory() == ItemCategory.E_WASTE) {
-//            System.out.println("Boom");
-//            items.remove(selectedItem);
-//        } else if (selectedItem.getBoundingRectangle().overlaps(nonRecyclableBin.getBoundingRectangle()) &&
-//            selectedItem.getItemType().getCategory() == ItemCategory.NON_RECYCLABLE) {
-//            System.out.println("Boom");
-//            items.remove(selectedItem);
-//        } else if (selectedItem.getBoundingRectangle().overlaps(recyclableBin.getBoundingRectangle()) &&
-//            selectedItem.getItemType().getCategory() == ItemCategory.RECYCLABLE) {
-//            System.out.println("Boom");
-//            items.remove(selectedItem);
-//        }
-//    }
 }
 
