@@ -14,6 +14,7 @@ public abstract class BaseItem extends BaseEntity implements Item {
         this.y = y;
         this.width = texture.getRegionWidth();
         this.height = texture.getRegionHeight();
+        
     }
 
     @Override

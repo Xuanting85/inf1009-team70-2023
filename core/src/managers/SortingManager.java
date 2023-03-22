@@ -65,4 +65,9 @@ public class SortingManager {
         }
         itemManager.render(batch);
     }
+    
+    public int[] getItemCounts() {
+        return itemManager.getItemScores();
+    }
+
 }

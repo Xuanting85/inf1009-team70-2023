@@ -141,9 +141,9 @@ public class ItemManager {
     }
     
     public void spawnCollectedItems(int[] itemCounts) {
-        for (int i = 0; i < itemScores.length; i++) {
+        for (int i = 0; i < itemCounts.length; i++) { // changed from itemScores.length to itemCounts.length
             ItemType itemType = ItemType.values()[i];
-            int itemCount = itemScores[i];
+            int itemCount = itemCounts[i];
             
             for (int j = 0; j < itemCount; j++) {
                 spawnSpecificItem(itemType);
@@ -152,25 +152,37 @@ public class ItemManager {
     }
 
     public void spawnSpecificItem(ItemType itemType) {
-        // Create the items at fixed positions at the bottom middle of the screen
         float x = Gdx.graphics.getWidth() / 2f - itemType.getWidth() / 2f;
         float y = 20f;
-
+        Item item = null;
+        TextureRegion textureRegion = new TextureRegion(itemType.getTexture()); // Create a texture region from the texture of the item type
+        
         switch (itemType.getCategory()) {
             case DONATION:
-                items.add(donationItemFactory.createItem(x, y, itemType));
+                item = donationItemFactory.createItem(x, y, itemType);
+                item.setTextureRegion(textureRegion); // Set the texture region of the item
                 break;
             case E_WASTE:
-                items.add(eWasteItemFactory.createItem(x, y, itemType));
+                item = eWasteItemFactory.createItem(x, y, itemType);
+                item.setTextureRegion(textureRegion); // Set the texture region of the item
                 break;
             case NON_RECYCLABLE:
-                items.add(nonRecyclableItemFactory.createItem(x, y, itemType));
+                item = nonRecyclableItemFactory.createItem(x, y, itemType);
+                item.setTextureRegion(textureRegion); // Set the texture region of the item
                 break;
             case RECYCLABLE:
-                items.add(recyclableItemFactory.createItem(x, y, itemType));
+                item = recyclableItemFactory.createItem(x, y, itemType);
+                item.setTextureRegion(textureRegion); // Set the texture region of the item
                 break;
         }
+
+        if (item != null) {
+            item.setItemType(itemType); // Set the item type
+            items.add(item);
+        }
     }
+
+
 
 
     public int[] getItemScores() {
