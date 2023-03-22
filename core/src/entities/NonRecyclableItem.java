@@ -6,102 +6,101 @@ import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 
 public class NonRecyclableItem extends BaseItem implements Item {
-    private float speed;
-    private Rectangle boundingBox;
-    private ItemType itemType;
+	private float speed;
+	private Rectangle boundingBox;
+	private ItemType itemType;
 
-    public NonRecyclableItem(float x, float y, ItemType itemType) {
-        super(new TextureRegion(itemType.getTexture()), x, y);
-        this.speed = 100;
-        this.boundingBox = new Rectangle(x, y, getWidth(), getHeight());
-        this.itemType = itemType;
-    }
-    
-    @Override
-    public TextureRegion getTextureRegion() {
-        return texture;
-    }
+	public NonRecyclableItem(float x, float y, ItemType itemType) {
+		super(new TextureRegion(itemType.getTexture()), x, y);
+		this.speed = 100;
+		this.boundingBox = new Rectangle(x, y, getWidth(), getHeight());
+		this.itemType = itemType;
+	}
 
-    @Override
-    public float getX() {
-        return x;
-    }
+	@Override
+	public TextureRegion getTextureRegion() {
+		return texture;
+	}
 
-    @Override
-    public float getY() {
-        return y;
-    }
+	@Override
+	public float getX() {
+		return x;
+	}
 
-    @Override
-    public void setX(float x) {
-        this.x = x;
-    }
+	@Override
+	public float getY() {
+		return y;
+	}
 
-    @Override
-    public void setY(float y) {
-        this.y = y;
-    }
+	@Override
+	public void setX(float x) {
+		this.x = x;
+	}
 
-    @Override
-    public void update(float delta) {
-        float newY = getY() - speed * delta;
-        setY(newY);
-        boundingBox.setPosition(getX(), newY);
-    }
+	@Override
+	public void setY(float y) {
+		this.y = y;
+	}
 
-    @Override
-    public void render(SpriteBatch batch) {
-        batch.draw(texture, x, y);
-    }
+	@Override
+	public void update(float delta) {
+		float newY = getY() - speed * delta;
+		setY(newY);
+		boundingBox.setPosition(getX(), newY);
+	}
 
-    @Override
-    public boolean checkCollision(Collidable other) {
-        if (other instanceof Player) {
-            Player player = (Player) other;
-            return boundingBox.overlaps(player.getBoundingBox());
-        }
-        return false;
-    }
+	@Override
+	public void render(SpriteBatch batch) {
+		batch.draw(texture, x, y);
+	}
 
-    @Override
-    public float getWidth() {
-        return texture.getRegionWidth();
-    }
+	@Override
+	public boolean checkCollision(Collidable other) {
+		if (other instanceof Player) {
+			Player player = (Player) other;
+			return boundingBox.overlaps(player.getBoundingBox());
+		}
+		return false;
+	}
 
-    @Override
-    public float getHeight() {
-        return texture.getRegionHeight();
-    }
+	@Override
+	public float getWidth() {
+		return texture.getRegionWidth();
+	}
 
-    public float getSpeed() {
-        return speed;
-    }
+	@Override
+	public float getHeight() {
+		return texture.getRegionHeight();
+	}
 
-    public void setSpeed(float speed) {
-        this.speed = speed;
-    }
+	public float getSpeed() {
+		return speed;
+	}
 
-    public Rectangle getBoundingBox() {
-        return boundingBox;
-    }
+	public void setSpeed(float speed) {
+		this.speed = speed;
+	}
 
-    @Override
-    public Enum<ItemType> getItemType() {
-        return itemType;
-    }
+	public Rectangle getBoundingBox() {
+		return boundingBox;
+	}
 
+	@Override
+	public Enum<ItemType> getItemType() {
+		return itemType;
+	}
 
-    public void setSpeed(int speed) {
-        this.speed = speed;
-    }
+	public void setSpeed(int speed) {
+		this.speed = speed;
+	}
 
-    public void setTextureRegion(TextureRegion textureRegion) {
-        this.texture = textureRegion;
-    }
+	public void setTextureRegion(TextureRegion textureRegion) {
+		this.texture = textureRegion;
+	}
 
 	@Override
 	public void setItemType(ItemType itemType) {
 		// TODO Auto-generated method stub
-		
+
 	}
 }
