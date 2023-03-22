@@ -2,120 +2,166 @@ package screens;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
+import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Button;
-import com.badlogic.gdx.scenes.scene2d.ui.Skin;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
-import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
-
-import entities.Items;
+import com.badlogic.gdx.scenes.scene2d.ui.Label;
+import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import entities.Player;
+import managers.ItemManager;
+//import screens.SortingScreen;
+import entities.ItemType;
 
 public class GameScreen extends ScreenAdapter {
 
- private BaseClass game;
- private SpriteBatch batch;
- private Texture gameBg;
- private Player player;
- private Items items;
- private BitmapFont font;
- private Stage stage;
-    private TextButton backButton;
- public GameScreen(BaseClass game) {
-  this.game = game;
-  player = new Player(450, 0, 64, 64, 10);
-  items = new Items(0, Gdx.graphics.getHeight() - 64, 64, 64);
+    private BaseClass game;
+    private SpriteBatch batch;
+    private Texture gameBg;
+    private Player player;
+    private ItemManager itemManager;
+    private BitmapFont font;
+    private Stage stage;
+    private Table gameMenu;
+    private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
 
- }
+    public GameScreen(BaseClass game) {
+        this.game = game;
+        player = new Player(450, 0, 64, 64, 10);
+        itemManager = new ItemManager(player);
+    }
 
- @Override
- public void show() {
+    @Override
+    public void show() {
+        batch = new SpriteBatch();
+        gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
+        font = new BitmapFont();
+        stage = new Stage();
 
-  batch = new SpriteBatch();
-  gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
-  font = new BitmapFont();
+        gameMenu = new Table();
+        gameMenu.setFillParent(true);
+        gameMenu.setVisible(false); // Hide the menu by default
+        stage.addActor(gameMenu);
 
+        scoreLabel = new Label("ITEMS COLLECTED:", game.getSkin());
+        scoreLabel.setPosition(10, BaseClass.HEIGHT - 50);
+        scoreLabel.setColor(Color.BLACK);
+        stage.addActor(scoreLabel);
 
-//  Button startBtn = new TextButton("START GAME",game.getSkin(),"small");
-  Gdx.input.setInputProcessor(new InputAdapter() {
-   @Override
-   public boolean touchDown(int x, int y, int pointer, int button) {
-	   SortingScreen sortingScreen = new SortingScreen(game, items);
-       game.setScreen(sortingScreen);
-    return true;
-   }
-  });
-//  Ground.initPlatform();adding a back button
-  stage = new Stage();
-  backButton = new TextButton("Back", game.getSkin());
-  backButton.setPosition(800,600);
-  backButton.addListener(new ChangeListener() {
-   @Override
-   public void changed(ChangeEvent event, Actor actor) {
-    game.setScreen(new MenuScreen(game));
-   }
-  });
+        pauseLabel = new Label("PAUSE", game.getSkin());
+        pauseLabel.setPosition(BaseClass.WIDTH - 150, BaseClass.HEIGHT - 50);
+        pauseLabel.setColor(Color.BLACK);
+        stage.addActor(pauseLabel);
 
-  stage.addActor(backButton);
-  Gdx.input.setInputProcessor(stage);
- }
+        pauseLabel.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                AudioManager.getInstance().stopMusic();
+                AudioManager.getInstance().stopEffect();
+                gameMenu.setVisible(true); // Show menu when "PAUSE" is clicked
+            }
+        });
 
+        returnGameLabel = new Label("RETURN TO GAME", game.getSkin());
+        returnGameLabel.setColor(Color.BLACK);
+        returnGameLabel.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                AudioManager.getInstance().playMusic();
+                AudioManager.getInstance().playEffect();
+                gameMenu.setVisible(false);
+            }
+        });
+        gameMenu.add(returnGameLabel);
+        gameMenu.row();
 
- @Override
- public void render(float delta) {
-     ScreenUtils.clear(Color.OLIVE);
-     batch.begin();
-     batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-     
-     // Render the item scores
-//     font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
-//     for (int i = 0; i < items.getTextures().length; i++) {
-//         String itemName = items.getTextures()[i].toString();
-//         int itemScore = items.getItemScores()[i];
-//         font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20*i);
-//     }
-     font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
-     int totalScore = 0;
-     int[] previousScores = new int[items.getTextures().length];
-     for (int i = 0; i < items.getTextures().length; i++){
-         String itemName = items.getTextures()[i].toString();
-         int itemScore = items.getItemScores()[i];
-         if (itemScore > previousScores[i]){
+        returnMenuLabel = new Label("RETURN TO MENU", game.getSkin());
+        returnMenuLabel.setColor(Color.BLACK);
+        returnMenuLabel.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                AudioManager.getInstance().playMusic();
+                AudioManager.getInstance().playEffect();
+                game.setScreen(new MenuScreen(game));
+            }
+        });
+        gameMenu.row().padTop(50);
+        gameMenu.add(returnMenuLabel);
+
+        exitLabel = new Label("EXIT", game.getSkin());
+        exitLabel.setColor(Color.BLACK);
+        exitLabel.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                Gdx.app.exit(); // close the program
+            }
+        });
+        gameMenu.add(exitLabel).padTop(50);
+        gameMenu.add(exitLabel);
+
+//        Gdx.input.setInputProcessor(new InputAdapter() {
+//            @Override
+//            public boolean touchDown(int x, int y, int pointer, int button) {
+//                SortingScreen sortingScreen = new SortingScreen(game, itemManager);
+//                game.setScreen(sortingScreen);
+//                return true;
+//            }
+//        });
+//        Gdx.input.setInputProcessor(stage);
+    }
+
+    @Override
+    public void render(float delta) {
+        ScreenUtils.clear(Color.OLIVE);
+        batch.begin();
+        batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+
+        // Render the item scores
+        ItemType[] allItems = ItemType.values();
+        int totalScore = 0;
+        //font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+        for (int i = 0; i < itemManager.getItemScores().length; i++) {
+            int itemScore = itemManager.getItemScores()[i];
+            String itemName = allItems[i].name(); // Get the item name from the ItemType enum
             totalScore += itemScore;
-         }
-         previousScores[i] = totalScore;
-         font.draw(batch, "" + totalScore, 100,Gdx.graphics.getHeight() - 30 - 20*i);
-     }
+            //font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
+        }
+        font.draw(batch, "" + totalScore, 350, Gdx.graphics.getHeight() - 15);
+        font.getData().setScale(2.5f);
+        font.setColor(Color.BLACK);
 
-     // Render the player and items
-     
-     player.update(items);
-     player.render();
-     items.render(delta, player);
-  stage.act(delta);
-  stage.draw();
+        if (!gameMenu.isVisible()) {
+            // Render the player and items
+            // Update and render the player and items
+            player.update();
+            player.render();
+            itemManager.update(delta);
+            itemManager.render(batch);
+        }
+        stage.act(delta);
+        stage.draw();
+        batch.end();
+    }
 
-     batch.end();
- }
 
- @Override
- public void hide() {
-  Gdx.input.setInputProcessor(null);
- }
+    @Override
+    public void hide() {
+        Gdx.input.setInputProcessor(null);
+    }
 
- @Override
- public void dispose() {
-  gameBg.dispose();
-  batch.dispose();
-  font.dispose();
- }
+    @Override
+    public void dispose() {
+        game.dispose();
+        gameBg.dispose();
+        batch.dispose();
+        font.dispose();
+        stage.dispose();
+    }
 
 }
