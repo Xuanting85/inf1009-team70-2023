@@ -48,16 +48,18 @@ public class SettingScreen extends ScreenAdapter {
 
 		// Add a settings label to the top of the screen
 		Label settingsLabel = new Label("Settings", game.getSkin());
+		settingsLabel.setColor(Color.BLACK);
 		table.add(settingsLabel).pad(50).padBottom(80).colspan(3).expandX().center();
 		table.row();
 
 
 		// Create a label for the music volume slider
 		Label musicVolumeLabel = new Label("Music Volume", game.getSkin());
+		musicVolumeLabel.setColor(Color.BLACK);
 		Image musicImage = new Image(music);
 		table.add(musicVolumeLabel).pad(20).left();
 		table.add(musicImage).padLeft(10);
-		// Create a slider for the music volume
+		float preferredSliderWidth = 300; // Set the width value as needed
 		musicVolumeSlider = new Slider(0, 1, 0.1f, false, game.getSkin());
 		musicVolumeSlider.setValue(game.audioManager.getMusicVolume());
 		musicVolumeSlider.addCaptureListener(new ChangeListener() {
@@ -66,12 +68,14 @@ public class SettingScreen extends ScreenAdapter {
 				game.audioManager.setMusicVolume(musicVolumeSlider.getValue());
 			}
 		});
-		table.add(musicVolumeSlider).pad(20).right().expandX();
+		table.add(musicVolumeSlider).pad(20).right().expandX().width(preferredSliderWidth);
 		table.row();
 		// Create a label and image for the sound volume slider
 		Label soundVolumeLabel = new Label("Sound Volume", game.getSkin());
+		soundVolumeLabel.setColor(Color.BLACK);
 		Image volumeImage = new Image(volume);
 		table.add(soundVolumeLabel).pad(20).left();
+		musicVolumeSlider.setColor(Color.BLACK);
 		table.add(volumeImage).padLeft(10);
 
 		// Create a slider for the sound volume
@@ -84,7 +88,8 @@ public class SettingScreen extends ScreenAdapter {
 				game.audioManager.playSound();
 			}
 		});
-		table.add(soundVolumeSlider).pad(20).right().expandX();
+		table.add(soundVolumeSlider).pad(20).right().expandX().width(preferredSliderWidth);
+		soundVolumeSlider.setColor(Color.BLACK);
 		table.row();
 
 		// Add a back label to return to Menu Screen
@@ -97,6 +102,7 @@ public class SettingScreen extends ScreenAdapter {
 			}
 		});
 		backLabel.setFontScale(0.8f);
+		backLabel.setColor(Color.BLACK);
 		table.add(backLabel).pad(50).colspan(3).center().expandX();
 
 		// Add table to the stage
