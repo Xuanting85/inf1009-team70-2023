@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -120,13 +121,43 @@ public class GameScreen extends ScreenAdapter {
 	    if (!gamePaused) { // Only update the timer if the game is not paused
 	        timer -= delta; // Update the timer
 	    }
+	    if (timer <= 0) {
+	        // Calculate the total score from the item scores
+	        int totalScore = 0;
+	        for (int score : itemManager.getItemScores()) {
+	            totalScore += score;
+	        }
 
-		if (timer <= 0) {
-			timer = 0;
-			itemManager.clearItems(); // Remove all items from the screen
-			game.setScreen(new SortingScreen(game, itemManager)); // Pass itemManager instance
-		}
+	        // Write the scores to a text file
+	        FileHandle file = Gdx.files.local("score.txt");
+	        StringBuilder scoreString = new StringBuilder();
+	        ItemType[] allItems = ItemType.values();
+	        for (int i = 0; i < itemManager.getItemScores().length; i++) {
+	            int itemScore = itemManager.getItemScores()[i];
+	            String itemName = allItems[i].name();
+	            scoreString.append(itemName).append(": ").append(itemScore).append("\n");
+	        }
+	        file.writeString(scoreString.toString(), false);
 
+	        // Show the GameOverScreen with the total score
+	        game.setScreen(new GameOverScreen(game, totalScore));
+	    }
+	    
+//		if (timer <= 0) {
+//	        // Write the scores to a text file
+//	        FileHandle file = Gdx.files.local("score.txt");
+//	        StringBuilder scoreString = new StringBuilder();
+//	        ItemType[] allItems = ItemType.values();
+//	        for (int i = 0; i < itemManager.getItemScores().length; i++) {
+//	            int itemScore = itemManager.getItemScores()[i];
+//	            String itemName = allItems[i].name();
+//	            scoreString.append(itemName).append(": ").append(itemScore).append("\n");
+//	            
+//			timer = 0;
+//			itemManager.clearItems(); // Remove all items from the screen
+//			game.setScreen(new SortingScreen(game, itemManager)); // Pass itemManager instance
+//		}
+//        file.writeString(scoreString.toString(), false);
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
 		batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -154,7 +185,7 @@ public class GameScreen extends ScreenAdapter {
 		if (!gameMenu.isVisible()) {
 			// Render the player and items
 			// Update and render the player and items
-			player.update();
+			player.update(delta);
 			player.render();
 			itemManager.update(delta);
 			itemManager.render(batch);
