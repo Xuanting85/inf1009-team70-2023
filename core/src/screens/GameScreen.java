@@ -15,8 +15,10 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
-import entities.Items;
 import entities.Player;
+import entities.ItemType;
+import managers.ItemManager;
+//import screens.SortingScreen;
 
 public class GameScreen extends ScreenAdapter {
 
@@ -24,16 +26,16 @@ public class GameScreen extends ScreenAdapter {
 	private SpriteBatch batch;
 	private Texture gameBg;
 	private Player player;
-	private Items items;
+	private ItemManager itemManager;
 	private BitmapFont font;
 	private Stage stage;
 	private Table gameMenu;
-	private Label pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
+	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
 		player = new Player(450, 0, 64, 64, 10);
-		items = new Items(0, BaseClass.HEIGHT - 64, 64, 64);
+		itemManager = new ItemManager(player);
 	}
 
 	@Override
@@ -47,6 +49,11 @@ public class GameScreen extends ScreenAdapter {
 		gameMenu.setFillParent(true);
 		gameMenu.setVisible(false); // Hide the menu by default
 		stage.addActor(gameMenu);
+
+		scoreLabel = new Label("ITEMS COLLECTED: ", game.getSkin());
+		scoreLabel.setPosition(10, BaseClass.HEIGHT - 50);
+		scoreLabel.setColor(Color.BLACK);
+		stage.addActor(scoreLabel);
 
 		pauseLabel = new Label("PAUSE", game.getSkin());
 		pauseLabel.setPosition(BaseClass.WIDTH - 150, BaseClass.HEIGHT - 50);
@@ -74,7 +81,7 @@ public class GameScreen extends ScreenAdapter {
 		});
 		gameMenu.add(returnGameLabel);
 		gameMenu.row();
-		
+
 		returnMenuLabel = new Label("RETURN TO MENU", game.getSkin());
 		returnMenuLabel.setColor(Color.BLACK);
 		returnMenuLabel.addListener(new ClickListener() {
@@ -99,14 +106,14 @@ public class GameScreen extends ScreenAdapter {
 		gameMenu.row().padTop(50);
 		gameMenu.add(exitLabel);
 
-		Gdx.input.setInputProcessor(new InputAdapter() {
-			@Override
-			public boolean touchDown(int x, int y, int pointer, int button) {
-				SortingScreen sortingScreen = new SortingScreen(game, items);
-				game.setScreen(sortingScreen);
-				return true;
-			}
-		});
+//		Gdx.input.setInputProcessor(new InputAdapter() {
+//			@Override
+//			public boolean touchDown(int x, int y, int pointer, int button) {
+//				SortingScreen sortingScreen = new SortingScreen(game, items);
+//				game.setScreen(sortingScreen);
+//				return true;
+//			}
+//		});
 		Gdx.input.setInputProcessor(stage);
 	}
 
@@ -117,18 +124,23 @@ public class GameScreen extends ScreenAdapter {
 		batch.draw(gameBg, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 
 		// Render the item scores
-		font.draw(batch, "Item Scores:", 10, BaseClass.HEIGHT - 10);
-		for (int i = 0; i < items.getTextures().length; i++) {
-			String itemName = items.getTextures()[i].toString();
-			int itemScore = items.getItemScores()[i];
-			font.draw(batch, itemName + ": " + itemScore, 10, BaseClass.HEIGHT - 30 - 20 * i);
+		ItemType[] allItems = ItemType.values();
+		int totalScore = 0;
+		for (int i = 0; i < itemManager.getItemScores().length; i++) {
+			int itemScore = itemManager.getItemScores()[i];
+			String itemName = allItems[i].name(); // Get the item name from the ItemType enum
+			totalScore += itemScore;
 		}
+		font.draw(batch, "" + totalScore, 350, BaseClass.HEIGHT - 15);
+		font.getData().setScale(2.5f);
+		font.setColor(Color.BLACK);
 
 		if (!gameMenu.isVisible()) {
 			// Render the player and items
-			player.update(items);
+			player.update();
 			player.render();
-			items.render(delta, player);
+			itemManager.update(delta);
+			itemManager.render(batch);
 		}
 		stage.act(delta);
 		stage.draw();
@@ -143,8 +155,8 @@ public class GameScreen extends ScreenAdapter {
 	@Override
 	public void dispose() {
 		game.dispose();
-		gameBg.dispose();
 		batch.dispose();
+		gameBg.dispose();
 		font.dispose();
 		stage.dispose();
 	}

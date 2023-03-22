@@ -82,7 +82,7 @@ public class MenuScreen extends ScreenAdapter {
 	@Override
 	public void render(float delta) {
 		batch.begin();
-		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		batch.draw(backgroundTexture, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 		batch.end();
 
 		stage.act(delta);
@@ -97,8 +97,10 @@ public class MenuScreen extends ScreenAdapter {
 
 	@Override
 	public void dispose() {
+		game.dispose();
 		stage.dispose();
-		assests.dispose();
+		batch.dispose();
 		backgroundTexture.dispose();
+		assests.dispose();
 	}
 }

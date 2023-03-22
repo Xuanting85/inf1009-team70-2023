@@ -91,6 +91,7 @@ public class GameOverScreen extends ScreenAdapter {
 
 	@Override
 	public void dispose() {
+		game.dispose();
 		stage.dispose();
 	}
 }

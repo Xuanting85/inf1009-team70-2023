@@ -120,9 +120,11 @@ public class LoadingScreen extends ScreenAdapter {
 
 	@Override
 	public void dispose() {
+		game.dispose();
+		stage.dispose();
 		shapeRenderer.dispose();
 		backgroundTexture.dispose();
-		stage.dispose();
+		batch.dispose();
 	}
 
 }
