@@ -15,10 +15,11 @@ public class BaseClass extends Game {
 
 	public static final float WIDTH = 1000;
 	public static final float HEIGHT = 650;
-
+	
 	public SpriteBatch batch;
 	public BitmapFont font;
 	public Skin skin;
+	public AudioManager audioManager;
 	public AssetManager assets;
 	public OrthographicCamera camera;
 
@@ -30,7 +31,8 @@ public class BaseClass extends Game {
 		camera.setToOrtho(false, WIDTH, HEIGHT);
 		font = new BitmapFont();
 		setSkin(new Skin(Gdx.files.internal("skin/vhs-ui.json")));
-		AudioManager.getInstance().playMusic();
+		audioManager = new AudioManager();
+		audioManager.playMusic();
 		setScreen(new MenuScreen(this)); // setScreen() is inherited from Game class & it allows us to switch b/w
 											// different screens.
 	}
@@ -48,5 +50,6 @@ public class BaseClass extends Game {
 		assets.dispose();
 		batch.dispose();
 		font.dispose();
+		audioManager.dispose();
 	}
 }

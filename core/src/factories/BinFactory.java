@@ -6,5 +6,5 @@ import entities.Bin;
 import entities.ItemCategory;
 
 public abstract class BinFactory {
-	public abstract Bin createBin(float x, float y, ItemCategory category, float width, float height, Texture texture);
+    public abstract Bin createBin(float x, float y, ItemCategory category, float width, float height, Texture texture);
 }
