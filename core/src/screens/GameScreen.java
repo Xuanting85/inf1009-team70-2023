@@ -32,6 +32,8 @@ public class GameScreen extends ScreenAdapter {
 	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
 	private float timer;
 	private final float targetTime = 15.0f; // The target time in seconds
+	private boolean gamePaused = false;
+
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
@@ -63,23 +65,25 @@ public class GameScreen extends ScreenAdapter {
 		stage.addActor(pauseLabel);
 
 		pauseLabel.addListener(new ClickListener() {
-			@Override
-			public void clicked(InputEvent event, float x, float y) {
-				AudioManager.getInstance().stopMusic();
-				AudioManager.getInstance().stopEffect();
-				gameMenu.setVisible(true); // Show menu when "PAUSE" is clicked
-			}
+		    @Override
+		    public void clicked(InputEvent event, float x, float y) {
+		        AudioManager.getInstance().stopMusic();
+		        AudioManager.getInstance().stopEffect();
+		        gameMenu.setVisible(true); // Show menu when "PAUSE" is clicked
+		        gamePaused = true; // Set the gamePaused flag to true
+		    }
 		});
 
 		returnGameLabel = new Label("RETURN TO GAME", game.getSkin());
 		returnGameLabel.setColor(Color.BLACK);
 		returnGameLabel.addListener(new ClickListener() {
-			@Override
-			public void clicked(InputEvent event, float x, float y) {
-				AudioManager.getInstance().playMusic();
-				AudioManager.getInstance().playEffect();
-				gameMenu.setVisible(false);
-			}
+		    @Override
+		    public void clicked(InputEvent event, float x, float y) {
+		        AudioManager.getInstance().playMusic();
+		        AudioManager.getInstance().playEffect();
+		        gameMenu.setVisible(false);
+		        gamePaused = false; // Set the gamePaused flag to false
+		    }
 		});
 		gameMenu.add(returnGameLabel);
 		gameMenu.row();
@@ -113,7 +117,9 @@ public class GameScreen extends ScreenAdapter {
 
 	@Override
 	public void render(float delta) {
-		timer -= delta; // Update the timer
+	    if (!gamePaused) { // Only update the timer if the game is not paused
+	        timer -= delta; // Update the timer
+	    }
 
 		if (timer <= 0) {
 			timer = 0;
