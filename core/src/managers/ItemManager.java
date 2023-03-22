@@ -88,6 +88,18 @@ public class ItemManager {
         items.clear();
     }
 
+    public void removeItem(Item item){
+        items.remove(item);
+    }
+
+    public void incrementScore(ItemCategory category) {
+        itemScores[category.ordinal()]++;
+    }
+
+    public void decrementScore(ItemCategory category) {
+        itemScores[category.ordinal()]--;
+    }
+
 
     public void render(SpriteBatch batch) {
         for (Item item : items) {

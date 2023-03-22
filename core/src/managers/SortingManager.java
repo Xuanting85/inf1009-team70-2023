@@ -4,7 +4,10 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+import com.badlogic.gdx.math.Intersector;
+import com.badlogic.gdx.math.Rectangle;
 import entities.Bin;
+import entities.Item;
 import entities.ItemCategory;
 import factories.BinFactory;
 import factories.UniversalBinFactory;
@@ -64,7 +67,28 @@ public class SortingManager {
             batch.draw(binTextureRegion, x, y, bin.getWidth(), bin.getHeight());
         }
         itemManager.render(batch);
+
+        // Check for collision between items and bins
+        for (Item item : itemManager.getItems()){
+            for (Bin bin : bins) {
+                Rectangle itemRect = new Rectangle(item.getX(), item.getY(), item.getWidth(), item.getHeight());
+                Rectangle binRect = new Rectangle(bin.getX() - bin.getWidth() / 2, bin.getY() - bin.getHeight() / 2, bin.getWidth(), bin.getHeight());
+                if (Intersector.overlaps(itemRect, binRect)) {
+                    if (item.getItemCategory() == bin.getCategory()) {
+                        // Correct bin, increase score
+                        itemManager.incrementScore(item.getItemCategory());
+                    } else {
+                        // Wrong bin, decrease score
+                        itemManager.decrementScore(item.getItemCategory());
+                    }
+                    // Delete item
+                    itemManager.removeItem(item);
+                    break;
+                }
+            }
+        }
     }
+
     
     public int[] getItemCounts() {
         return itemManager.getItemScores();

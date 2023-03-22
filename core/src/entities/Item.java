@@ -18,6 +18,7 @@ public interface Item extends Collidable {
     void update(float delta);
     void render(SpriteBatch batch);
     ItemType getItemType();
+    ItemCategory getItemCategory();
 
 }
 
