@@ -4,8 +4,6 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.utils.Array;
-
 import entities.*;
 import screens.AudioManager;
 import factories.*;
@@ -69,9 +67,9 @@ public class ItemManager {
         items.removeAll(itemsToRemove);
 
         // Respawn items that are to be kept in Sorting Screen
-//        for (Item item : itemsToKeep) {
-//            spawnItem();
-//        }
+        for (Item item : itemsToKeep) {
+            spawnItem();
+        }
 
         // Spawn new items if there are less than 5 on screen
         int maxItems = 5;
@@ -171,8 +169,6 @@ public class ItemManager {
     public int[] getItemScores() {
         return itemScores;
     }
-   
-
     
     
 }

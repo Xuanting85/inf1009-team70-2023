@@ -1,11 +1,10 @@
 package entities;
 
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public interface Item extends Collidable {
-    Texture getTextureRegion();
+    TextureRegion getTextureRegion();
     float getX();
     float getY();
     float getWidth();
@@ -18,7 +17,5 @@ public interface Item extends Collidable {
     void update(float delta);
     void render(SpriteBatch batch);
     Enum<ItemType> getItemType();
-    void setPosition(float v, float v1);
-
 }
 

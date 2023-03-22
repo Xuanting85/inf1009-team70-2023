@@ -1,7 +1,6 @@
 package factories;
 
 import com.badlogic.gdx.math.MathUtils;
-import com.badlogic.gdx.graphics.Texture;
 
 import entities.NonRecyclableItem;
 import entities.Bin;
@@ -18,9 +17,9 @@ public class NonRecyclableItemFactory implements ItemFactory, BinFactory {
         return new DonationItem(x, y, itemType);
     }
     @Override
-    public Bin createBin(float x, float y, ItemCategory category, Texture texture) {
+    public Bin createBin(float x, float y, ItemCategory category) {
         float width = 100; // Set the bin width
         float height = 100; // Set the bin height
-        return new Bin(x, y, category, width, height, texture);
-    }
+        return new Bin(x, y, category, width, height);
+}
 }

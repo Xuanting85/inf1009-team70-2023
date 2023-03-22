@@ -21,5 +21,5 @@ public class RecyclableItemFactory implements ItemFactory, BinFactory {
         float width = 100; // Set the bin width
         float height = 100; // Set the bin height
         return new Bin(x, y, category, width, height);
-    }
+}
 }

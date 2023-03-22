@@ -17,7 +17,7 @@ public class DonationItem extends BaseItem implements Item {
         this.boundingBox = new Rectangle(x, y, getWidth(), getHeight());
     }
     @Override
-    public Texture getTextureRegion() {
+    public TextureRegion getTextureRegion() {
         return texture;
     }
 
