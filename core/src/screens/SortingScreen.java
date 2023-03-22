@@ -46,7 +46,6 @@ public class SortingScreen extends ScreenAdapter {
                     @Override
                     public boolean touchDown(InputEvent event, float x, float y, int pointer, int button) {
                         dragAndDrop.setDragActorPosition(x, y);
-                        dragAndDrop.setActive(true);
                         dragAndDrop.startDrag(new DragAndDrop.Payload(), event.getListenerActor());
                         return true;
                     }

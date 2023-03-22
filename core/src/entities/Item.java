@@ -15,6 +15,7 @@ public interface Item extends Collidable {
     void setSpeed(int speed);
     void setItemType(ItemType itemType);
     void setTextureRegion(TextureRegion textureRegion);
+    void getTextureRegion(TextureRegion textureRegion);
     void update(float delta);
     void render(SpriteBatch batch);
     ItemType getItemType();
