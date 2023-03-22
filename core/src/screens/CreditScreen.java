@@ -76,7 +76,6 @@ public class CreditScreen extends ScreenAdapter {
 
 		// Set input processor to the stage
 		Gdx.input.setInputProcessor(stage);
-
 	}
 
 	@Override

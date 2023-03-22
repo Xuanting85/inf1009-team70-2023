@@ -8,33 +8,32 @@ import entities.Player;
 
 public class InputManager {
 
-    public static void processInput(Player player, float speed) {
-        float x = player.getX();
-        float y = player.getY();
+	public static void processInput(Player player, float speed) {
+		float x = player.getX();
+		float y = player.getY();
 
-        boolean isMoving = false;
+		boolean isMoving = false;
 
-        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
-            x -= speed;
-            isMoving = true;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-            x += speed;
-            isMoving = true;
-        }
+		if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+			x -= speed;
+			isMoving = true;
+		}
+		if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+			x += speed;
+			isMoving = true;
+		}
 
-        player.setX(x);
-        player.setY(y);
-        player.setMoving(isMoving);
-    }
+		player.setX(x);
+		player.setY(y);
+		player.setMoving(isMoving);
+	}
 
-    public static void jump(BaseEntity entity, float jumpHeight) {
-        float x = entity.getX();
-        float y = entity.getY();
+	public static void jump(BaseEntity entity, float jumpHeight) {
+		float x = entity.getX();
+		float y = entity.getY();
 
-        y += jumpHeight * 2;
-        entity.setX(x);
-        entity.setY(y);
-    }
+		y += jumpHeight * 2;
+		entity.setX(x);
+		entity.setY(y);
+	}
 }
-

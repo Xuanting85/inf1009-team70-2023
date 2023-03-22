@@ -35,7 +35,6 @@ public class GameScreen extends ScreenAdapter {
 	private final float targetTime = 15.0f; // The target time in seconds
 	private boolean gamePaused = false;
 
-
 	public GameScreen(BaseClass game) {
 		this.game = game;
 		player = new Player(450, 0, 64, 64, 10);
@@ -55,7 +54,7 @@ public class GameScreen extends ScreenAdapter {
 		gameMenu.setVisible(false); // Hide the menu by default
 		stage.addActor(gameMenu);
 
-		scoreLabel = new Label("ITEMS COLLECTED:", game.getSkin());
+		scoreLabel = new Label("ITEMS COLLECTED: ", game.getSkin());
 		scoreLabel.setPosition(10, BaseClass.HEIGHT - 50);
 		scoreLabel.setColor(Color.BLACK);
 		stage.addActor(scoreLabel);
@@ -66,25 +65,25 @@ public class GameScreen extends ScreenAdapter {
 		stage.addActor(pauseLabel);
 
 		pauseLabel.addListener(new ClickListener() {
-		    @Override
-		    public void clicked(InputEvent event, float x, float y) {
-		        AudioManager.getInstance().stopMusic();
-		        AudioManager.getInstance().stopEffect();
-		        gameMenu.setVisible(true); // Show menu when "PAUSE" is clicked
-		        gamePaused = true; // Set the gamePaused flag to true
-		    }
+			@Override
+			public void clicked(InputEvent event, float x, float y) {
+				AudioManager.getInstance().stopMusic();
+				AudioManager.getInstance().stopEffect();
+				gameMenu.setVisible(true); // Show menu when "PAUSE" is clicked
+				gamePaused = true; // Set the gamePaused flag to true
+			}
 		});
 
 		returnGameLabel = new Label("RETURN TO GAME", game.getSkin());
 		returnGameLabel.setColor(Color.BLACK);
 		returnGameLabel.addListener(new ClickListener() {
-		    @Override
-		    public void clicked(InputEvent event, float x, float y) {
-		        AudioManager.getInstance().playMusic();
-		        AudioManager.getInstance().playEffect();
-		        gameMenu.setVisible(false);
-		        gamePaused = false; // Set the gamePaused flag to false
-		    }
+			@Override
+			public void clicked(InputEvent event, float x, float y) {
+				AudioManager.getInstance().playMusic();
+				AudioManager.getInstance().playEffect();
+				gameMenu.setVisible(false);
+				gamePaused = false; // Set the gamePaused flag to false
+			}
 		});
 		gameMenu.add(returnGameLabel);
 		gameMenu.row();
@@ -110,7 +109,7 @@ public class GameScreen extends ScreenAdapter {
 				Gdx.app.exit(); // close the program
 			}
 		});
-		gameMenu.add(exitLabel).padTop(50);
+		gameMenu.row().padTop(50);
 		gameMenu.add(exitLabel);
 
 		Gdx.input.setInputProcessor(stage);
@@ -118,31 +117,31 @@ public class GameScreen extends ScreenAdapter {
 
 	@Override
 	public void render(float delta) {
-	    if (!gamePaused) { // Only update the timer if the game is not paused
-	        timer -= delta; // Update the timer
-	    }
-	    if (timer <= 0) {
-	        // Calculate the total score from the item scores
-	        int totalScore = 0;
-	        for (int score : itemManager.getItemScores()) {
-	            totalScore += score;
-	        }
+		if (!gamePaused) { // Only update the timer if the game is not paused
+			timer -= delta; // Update the timer
+		}
+		if (timer <= 0) {
+			// Calculate the total score from the item scores
+			int totalScore = 0;
+			for (int score : itemManager.getItemScores()) {
+				totalScore += score;
+			}
 
-	        // Write the scores to a text file
-	        FileHandle file = Gdx.files.local("score.txt");
-	        StringBuilder scoreString = new StringBuilder();
-	        ItemType[] allItems = ItemType.values();
-	        for (int i = 0; i < itemManager.getItemScores().length; i++) {
-	            int itemScore = itemManager.getItemScores()[i];
-	            String itemName = allItems[i].name();
-	            scoreString.append(itemName).append(": ").append(itemScore).append("\n");
-	        }
-	        file.writeString(scoreString.toString(), false);
+			// Write the scores to a text file
+			FileHandle file = Gdx.files.local("score.txt");
+			StringBuilder scoreString = new StringBuilder();
+			ItemType[] allItems = ItemType.values();
+			for (int i = 0; i < itemManager.getItemScores().length; i++) {
+				int itemScore = itemManager.getItemScores()[i];
+				String itemName = allItems[i].name();
+				scoreString.append(itemName).append(": ").append(itemScore).append("\n");
+			}
+			file.writeString(scoreString.toString(), false);
 
-	        // Show the GameOverScreen with the total score
-	        game.setScreen(new GameOverScreen(game, totalScore));
-	    }
-	    
+			// Show the GameOverScreen with the total score
+			game.setScreen(new GameOverScreen(game, totalScore));
+		}
+
 //		if (timer <= 0) {
 //	        // Write the scores to a text file
 //	        FileHandle file = Gdx.files.local("score.txt");
@@ -160,25 +159,25 @@ public class GameScreen extends ScreenAdapter {
 //        file.writeString(scoreString.toString(), false);
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
-		batch.draw(gameBg, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		batch.draw(gameBg, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 
 		// Render the item scores
 		ItemType[] allItems = ItemType.values();
 		int totalScore = 0;
-		font.draw(batch, "Item Scores:", 10, Gdx.graphics.getHeight() - 10);
+		font.draw(batch, "Item Scores:", 10, BaseClass.HEIGHT - 10);
 		for (int i = 0; i < itemManager.getItemScores().length; i++) {
 			int itemScore = itemManager.getItemScores()[i];
 			String itemName = allItems[i].name(); // Get the item name from the ItemType enum
 			totalScore += itemScore;
-			font.draw(batch, itemName + ": " + itemScore, 10, Gdx.graphics.getHeight() - 30 - 20 * i);
+			font.draw(batch, itemName + ": " + itemScore, 10, BaseClass.HEIGHT - 30 - 20 * i);
 		}
 		// Display the timer at the top middle of the screen
-		font.draw(batch, String.format("%.2f", timer), Gdx.graphics.getWidth() / 2, Gdx.graphics.getHeight() - 15);
+		font.draw(batch, String.format("%.2f", timer), BaseClass.WIDTH / 2, BaseClass.HEIGHT - 15);
 		font.getData().setScale(2.5f);
 		font.setColor(Color.BLACK);
 
 		// Display Total Score
-		font.draw(batch, "" + totalScore, 350, Gdx.graphics.getHeight() - 15);
+		font.draw(batch, "" + totalScore, 350, BaseClass.HEIGHT - 15);
 		font.getData().setScale(2.5f);
 		font.setColor(Color.BLACK);
 
