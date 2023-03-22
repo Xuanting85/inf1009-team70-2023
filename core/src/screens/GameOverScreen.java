@@ -16,6 +16,7 @@ public class GameOverScreen extends ScreenAdapter {
 
 	private BaseClass game;
 	private Stage stage;
+	private Label gameOverLabel, sortLabel1, sortLabel2, restartLabel;
 
 	public GameOverScreen(BaseClass game) {
 		this.game = game;
@@ -42,25 +43,25 @@ public class GameOverScreen extends ScreenAdapter {
 		stage.addActor(table);
 
 		// Add a game over label to the top of the screen
-		Label gameOverLabel = new Label("GAME OVER!", game.getSkin());
+		gameOverLabel = new Label("GAME OVER!", game.getSkin());
 		table.add(gameOverLabel).pad(50).colspan(2);
 		// Create new row after gameOverLabel
 		table.row();
 
-		Label sortLabel1 = new Label("You have sorted: ", game.getSkin());
+		sortLabel1 = new Label("You have sorted: ", game.getSkin());
 		table.add(sortLabel1).pad(10);
 		table.row();
 
-		Label sortLabel2 = new Label("Your score: ", game.getSkin());
+		sortLabel2 = new Label("Your score: ", game.getSkin());
 		table.add(sortLabel2).pad(10);
 		table.row();
 
 		// Add a restart label to return to Menu Screen
-		Label restartLabel = new Label("Restart Game", game.getSkin());
+		restartLabel = new Label("Restart Game", game.getSkin());
 		restartLabel.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
-				game.audioManager.playSound();
+				AudioManager.getInstance().playSound();
 				game.setScreen(new MenuScreen(game));
 			}
 		});
@@ -90,6 +91,7 @@ public class GameOverScreen extends ScreenAdapter {
 
 	@Override
 	public void dispose() {
+		game.dispose();
 		stage.dispose();
 	}
 }

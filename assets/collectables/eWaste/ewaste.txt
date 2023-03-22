@@ -1,26 +1,26 @@
 ewaste.png
-size: 248, 245
+size: 126, 120
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
 keyboard
   rotate: false
   xy: 0, 0
-  size: 167, 94
-  orig: 167, 94
+  size: 84, 47
+  orig: 84, 47
   offset: 0, 0
   index: -1
 lightBulb
   rotate: false
-  xy: 0, 94
-  size: 104, 151
-  orig: 104, 151
+  xy: 0, 47
+  size: 54, 73
+  orig: 54, 73
   offset: 0, 0
   index: -1
 mobile
   rotate: false
-  xy: 104, 94
-  size: 144, 108
-  orig: 144, 108
+  xy: 54, 47
+  size: 72, 54
+  orig: 72, 54
   offset: 0, 0
   index: -1
