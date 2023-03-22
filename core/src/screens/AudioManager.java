@@ -8,20 +8,17 @@ import com.badlogic.gdx.math.MathUtils;
 public class AudioManager {
 
 	private Music bgMusic;
-	private Sound menuClick, collideEffect;
+	private Sound menuClick, soundEffect;
 	private long soundId;
 	private float musicVolume = 1.0f;
 	private float soundVolume = 1.0f;
 	private float effectVolume = 1.0f;
-	private boolean isCollisionSoundEffectEnabled = true;
-	private static AudioManager instance; // creates a singleton design pattern - ensure that only one instance of the
-											// class can exist at any given time, throughout the application. prevents
-											// conflicts
+    private static AudioManager instance;
 
 	public AudioManager() {
 		bgMusic = Gdx.audio.newMusic(Gdx.files.internal("sounds/bgMusic.ogg"));
 		menuClick = Gdx.audio.newSound(Gdx.files.internal("sounds/menuClick.wav"));
-		collideEffect = Gdx.audio.newSound(Gdx.files.internal("sounds/collide.wav"));
+		soundEffect = Gdx.audio.newSound(Gdx.files.internal("sounds/collide.wav"));
 	}
 
 	public static AudioManager getInstance() {
@@ -38,7 +35,6 @@ public class AudioManager {
 	}
 
 	public void stopMusic() {
-		Gdx.app.log("Audio Manager", "stopping music");
 		bgMusic.stop();
 	}
 
@@ -49,21 +45,17 @@ public class AudioManager {
 	}
 
 	public void stopSound() {
-		Gdx.app.log("Audio Manager", "stopping click sound");
 		menuClick.stop();
 	}
 
 	public void playEffect() {
-		if (isCollisionSoundEffectEnabled) {
-			soundId = collideEffect.play();
-			collideEffect.setVolume(soundId, effectVolume);
-			collideEffect.setLooping(soundId, false);
-		}
+		soundId = soundEffect.play();
+		soundEffect.setVolume(soundId, effectVolume);
+		soundEffect.setLooping(soundId, false);
 	}
 
 	public void stopEffect() {
-		Gdx.app.log("Audio Manager", "stopping collision sound effect");
-		collideEffect.stop();
+		soundEffect.stop();
 	}
 
 	public float getMusicVolume() {
@@ -91,18 +83,9 @@ public class AudioManager {
 		this.effectVolume = MathUtils.clamp(volume, 0.0f, 1.0f);
 	}
 
-	public boolean isCollisionSoundEffectEnabled() {
-		return isCollisionSoundEffectEnabled;
-	}
-
-	public void setCollisionSoundEffectEnabled(boolean isChecked) {
-		isCollisionSoundEffectEnabled = isChecked;
-
-	}
-
 	public void dispose() {
 		bgMusic.dispose();
 		menuClick.dispose();
-		collideEffect.dispose();
+		soundEffect.dispose();
 	}
 }

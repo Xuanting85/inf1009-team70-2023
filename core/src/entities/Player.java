@@ -20,8 +20,11 @@ public class Player extends BaseEntity {
 	private int currentSpriteIndex;
 	private float stateTime; // for player animation
 	private boolean isMoving;
-	private Rectangle boundingBox;
+    private Rectangle boundingBox;
+
 	private SpriteBatch batch;
+	private AudioManager audioManager = AudioManager.getInstance();
+
 
 	public Player(float x, float y, float width, float height, float speed) {
 		super(x, y, width, height);
@@ -53,7 +56,7 @@ public class Player extends BaseEntity {
 		}
 		stateTime += Gdx.graphics.getDeltaTime();
 		boundingBox.x = getX();
-		boundingBox.y = getY();
+		boundingBox.y = getY();	
 	}
 
 	public void render() {
@@ -66,16 +69,15 @@ public class Player extends BaseEntity {
 		}
 		batch.end();
 	}
-
+	
 	public Rectangle getBoundingBox() {
-		return boundingBox;
+	    return boundingBox;
 	}
-
+	
 	public boolean checkCollision(Collidable other) {
-		// Implement the collision check logic between this player and the other
-		// Collidable object.
-		// You can use bounding box intersection as a simple collision check.
-		return this.boundingBox.overlaps(other.getBoundingBox());
+	    // Implement the collision check logic between this player and the other Collidable object.
+	    // You can use bounding box intersection as a simple collision check.
+	    return this.boundingBox.overlaps(other.getBoundingBox());
 	}
 
 	private Sprite[] loadSprites() {
@@ -96,5 +98,7 @@ public class Player extends BaseEntity {
 
 		return playerSprites;
 	}
+	
+	
 
 }

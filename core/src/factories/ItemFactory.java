@@ -4,5 +4,5 @@ import entities.Item;
 import entities.ItemType;
 
 public interface ItemFactory {
-	Item createItem(float x, float y, ItemType itemType);
+    Item createItem(float x, float y, ItemType itemType);
 }
