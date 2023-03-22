@@ -10,14 +10,12 @@ import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
-import com.badlogic.gdx.scenes.scene2d.ui.Image;
-import com.badlogic.gdx.scenes.scene2d.ui.Label;
-import com.badlogic.gdx.scenes.scene2d.ui.Slider;
-import com.badlogic.gdx.scenes.scene2d.ui.Table;
+import com.badlogic.gdx.scenes.scene2d.ui.*;
 import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
+import com.badlogic.gdx.utils.Align;
 
 public class SettingScreen extends ScreenAdapter {
 
@@ -29,6 +27,9 @@ public class SettingScreen extends ScreenAdapter {
 	private Slider musicVolumeSlider;
 	private Slider soundVolumeSlider;
 	private Sprite music, volume;
+	private Table table;
+	private Label settingsLabel, musicVolumeLabel, soundVolumeLabel, effectCheckLabel, backLabel;
+	private CheckBox effectCheckBox;
 
 	public SettingScreen(BaseClass game) {
 		this.game = game;
@@ -40,23 +41,24 @@ public class SettingScreen extends ScreenAdapter {
 		batch = new SpriteBatch();
 		music = new Sprite(new Texture(Gdx.files.internal("controls/music.png")));
 		volume = new Sprite(new Texture(Gdx.files.internal("controls/volume.png")));
-		backgroundTexture = new Texture(Gdx.files.internal("images/background.png"));
+		backgroundTexture = new Texture(Gdx.files.internal("images/screenBackground.png"));
 		// Create a table to organize the UI elements
-		Table table = new Table();
+		table = new Table();
 		table.setFillParent(true);
 		stage.addActor(table);
 
-// Add a settings label to the top of the screen
-		Label settingsLabel = new Label("Settings", game.getSkin());
+		// Add a settings label to the top of the screen
+		settingsLabel = new Label("Settings", game.getSkin());
+		settingsLabel.setAlignment(Align.center);
 		settingsLabel.setColor(Color.BLACK);
 		table.add(settingsLabel).pad(50).padBottom(100).colspan(3).expandX().center();
 		table.row();
 
-// Create a nested table for music and sound volume controls
+		// Create a nested table for music and sound volume controls
 		Table volumeControlsTable = new Table();
 
-// Create a label for the music volume slider
-		Label musicVolumeLabel = new Label("Music Volume", game.getSkin());
+		// Create a label for the music volume slider
+		musicVolumeLabel = new Label("Music Volume", game.getSkin());
 		musicVolumeLabel.setColor(Color.BLACK);
 		Image musicImage = new Image(music);
 		volumeControlsTable.add(musicVolumeLabel).pad(20).left();
@@ -74,15 +76,15 @@ public class SettingScreen extends ScreenAdapter {
 		volumeControlsTable.add(musicVolumeSlider).padLeft(5).padRight(20).right().expandX().width(preferredSliderWidth);
 		volumeControlsTable.row();
 
-// Create a label and image for the sound volume slider
-		Label soundVolumeLabel = new Label("Sound Volume", game.getSkin());
+		// Create a label and image for the sound volume slider
+		soundVolumeLabel = new Label("Sound Volume", game.getSkin());
 		soundVolumeLabel.setColor(Color.BLACK);
 		Image volumeImage = new Image(volume);
 		volumeControlsTable.add(soundVolumeLabel).pad(20).left();
 		musicVolumeSlider.setColor(Color.BLACK);
 		volumeControlsTable.add(volumeImage).padLeft(10);
 
-// Create a slider for the sound volume
+		// Create a slider for the sound volume
 		soundVolumeSlider = new Slider(0, 1, 0.1f, false, game.getSkin());
 		soundVolumeSlider.setValue(game.audioManager.getSoundVolume());
 		soundVolumeSlider.addCaptureListener(new ChangeListener() {
@@ -96,10 +98,31 @@ public class SettingScreen extends ScreenAdapter {
 		soundVolumeSlider.setColor(Color.BLACK);
 		volumeControlsTable.row();
 
-// Add the nested volumeControlsTable to the main table
+		// Add the nested volumeControlsTable to the main table
 		table.add(volumeControlsTable).padLeft(60).colspan(3).expandX();
 		table.row();
-// Add a back label to return to Menu Screen
+
+		// Create a label for the collision sound effect
+		effectCheckLabel = new Label("Collision Sound Effect", game.getSkin());
+		effectCheckLabel.setColor(Color.BLACK);
+
+		// Add a checkbox for the collision sound effect used in gameplay
+		effectCheckBox = new CheckBox(" ON", game.getSkin());
+		effectCheckBox.setChecked(game.audioManager.isCollisionSoundEffectEnabled());
+		effectCheckBox.getLabel().setColor(Color.BLACK);
+		effectCheckBox.addListener(new ChangeListener() {
+			@Override
+			public void changed(ChangeEvent event, Actor actor) {
+				boolean isChecked = effectCheckBox.isChecked();
+				game.audioManager.setCollisionSoundEffectEnabled(isChecked);
+				effectCheckBox.setText(isChecked ? " ON" : " OFF");
+			}
+		});
+		table.add(effectCheckLabel).pad(20);
+		table.add(effectCheckBox).pad(20);
+		table.row();
+
+		// Add a back label to return to Menu Screen
 		Label backLabel = new Label("Back", game.getSkin());
 		backLabel.addListener(new ClickListener() {
 			@Override
@@ -112,13 +135,14 @@ public class SettingScreen extends ScreenAdapter {
 		backLabel.setColor(Color.BLACK);
 		table.add(backLabel).pad(50).padTop(100).colspan(3).center().expandX();
 
-// Add table to the stage
+		// Add table to the stage
 		stage.addActor(table);
 
-// Set input processor to the stage
+		// Set input processor to the stage
 		Gdx.input.setInputProcessor(stage);
 	}
-		@Override
+
+	@Override
 	public void render(float delta) {
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
@@ -138,5 +162,4 @@ public class SettingScreen extends ScreenAdapter {
 	public void dispose() {
 		stage.dispose();
 	}
-
 }
