@@ -46,20 +46,23 @@ public class SettingScreen extends ScreenAdapter {
 		table.setFillParent(true);
 		stage.addActor(table);
 
-		// Add a settings label to the top of the screen
+// Add a settings label to the top of the screen
 		Label settingsLabel = new Label("Settings", game.getSkin());
 		settingsLabel.setColor(Color.BLACK);
-		table.add(settingsLabel).pad(50).padBottom(80).colspan(3).expandX().center();
+		table.add(settingsLabel).pad(50).padBottom(100).colspan(3).expandX().center();
 		table.row();
 
+// Create a nested table for music and sound volume controls
+		Table volumeControlsTable = new Table();
 
-		// Create a label for the music volume slider
+// Create a label for the music volume slider
 		Label musicVolumeLabel = new Label("Music Volume", game.getSkin());
 		musicVolumeLabel.setColor(Color.BLACK);
 		Image musicImage = new Image(music);
-		table.add(musicVolumeLabel).pad(20).left();
-		table.add(musicImage).padLeft(10);
-		float preferredSliderWidth = 300; // Set the width value as needed
+		volumeControlsTable.add(musicVolumeLabel).pad(20).left();
+		volumeControlsTable.add(musicImage).padLeft(10);
+
+		float preferredSliderWidth = 250; // Set the width value as needed
 		musicVolumeSlider = new Slider(0, 1, 0.1f, false, game.getSkin());
 		musicVolumeSlider.setValue(game.audioManager.getMusicVolume());
 		musicVolumeSlider.addCaptureListener(new ChangeListener() {
@@ -68,17 +71,18 @@ public class SettingScreen extends ScreenAdapter {
 				game.audioManager.setMusicVolume(musicVolumeSlider.getValue());
 			}
 		});
-		table.add(musicVolumeSlider).pad(20).right().expandX().width(preferredSliderWidth);
-		table.row();
-		// Create a label and image for the sound volume slider
+		volumeControlsTable.add(musicVolumeSlider).padLeft(5).padRight(20).right().expandX().width(preferredSliderWidth);
+		volumeControlsTable.row();
+
+// Create a label and image for the sound volume slider
 		Label soundVolumeLabel = new Label("Sound Volume", game.getSkin());
 		soundVolumeLabel.setColor(Color.BLACK);
 		Image volumeImage = new Image(volume);
-		table.add(soundVolumeLabel).pad(20).left();
+		volumeControlsTable.add(soundVolumeLabel).pad(20).left();
 		musicVolumeSlider.setColor(Color.BLACK);
-		table.add(volumeImage).padLeft(10);
+		volumeControlsTable.add(volumeImage).padLeft(10);
 
-		// Create a slider for the sound volume
+// Create a slider for the sound volume
 		soundVolumeSlider = new Slider(0, 1, 0.1f, false, game.getSkin());
 		soundVolumeSlider.setValue(game.audioManager.getSoundVolume());
 		soundVolumeSlider.addCaptureListener(new ChangeListener() {
@@ -88,11 +92,14 @@ public class SettingScreen extends ScreenAdapter {
 				game.audioManager.playSound();
 			}
 		});
-		table.add(soundVolumeSlider).pad(20).right().expandX().width(preferredSliderWidth);
+		volumeControlsTable.add(soundVolumeSlider).padLeft(5).padRight(20).right().expandX().width(preferredSliderWidth);
 		soundVolumeSlider.setColor(Color.BLACK);
-		table.row();
+		volumeControlsTable.row();
 
-		// Add a back label to return to Menu Screen
+// Add the nested volumeControlsTable to the main table
+		table.add(volumeControlsTable).padLeft(60).colspan(3).expandX();
+		table.row();
+// Add a back label to return to Menu Screen
 		Label backLabel = new Label("Back", game.getSkin());
 		backLabel.addListener(new ClickListener() {
 			@Override
@@ -103,16 +110,15 @@ public class SettingScreen extends ScreenAdapter {
 		});
 		backLabel.setFontScale(0.8f);
 		backLabel.setColor(Color.BLACK);
-		table.add(backLabel).pad(50).colspan(3).center().expandX();
+		table.add(backLabel).pad(50).padTop(100).colspan(3).center().expandX();
 
-		// Add table to the stage
+// Add table to the stage
 		stage.addActor(table);
 
-		// Set input processor to the stage
+// Set input processor to the stage
 		Gdx.input.setInputProcessor(stage);
 	}
-
-	@Override
+		@Override
 	public void render(float delta) {
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
