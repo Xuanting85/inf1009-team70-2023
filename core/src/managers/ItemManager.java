@@ -41,6 +41,8 @@ public class ItemManager {
         }
     
     }
+    
+    
 
     public void update(float delta) {
         // Update items and check for collision
@@ -66,10 +68,10 @@ public class ItemManager {
         // Remove items from the list
         items.removeAll(itemsToRemove);
 
-        // Respawn items that are to be kept in Sorting Screen
-        for (Item item : itemsToKeep) {
-            spawnItem();
-        }
+//        // Respawn items that are to be kept in Sorting Screen
+//        for (Item item : itemsToKeep) {
+//            spawnItem();
+//        }
 
         // Spawn new items if there are less than 5 on screen
         int maxItems = 5;
@@ -78,6 +80,9 @@ public class ItemManager {
         }
     }
 
+    public void clearItems() {
+        items.clear();
+    }
 
 
     public void render(SpriteBatch batch) {
@@ -136,9 +141,9 @@ public class ItemManager {
     }
     
     public void spawnCollectedItems(int[] itemCounts) {
-        for (int i = 0; i < itemScores.length; i++) {
+        for (int i = 0; i < itemCounts.length; i++) { // changed from itemScores.length to itemCounts.length
             ItemType itemType = ItemType.values()[i];
-            int itemCount = itemScores[i];
+            int itemCount = itemCounts[i];
             
             for (int j = 0; j < itemCount; j++) {
                 spawnSpecificItem(itemType);
@@ -147,24 +152,38 @@ public class ItemManager {
     }
 
     public void spawnSpecificItem(ItemType itemType) {
-        float x = MathUtils.random(0, Gdx.graphics.getWidth() - itemType.getWidth());
-        float y = MathUtils.random(Gdx.graphics.getHeight(), 2 * Gdx.graphics.getHeight());
-
+        float x = Gdx.graphics.getWidth() / 2f - itemType.getWidth() / 2f;
+        float y = 20f;
+        Item item = null;
+        TextureRegion textureRegion = new TextureRegion(itemType.getTexture()); // Create a texture region from the texture of the item type
+        
         switch (itemType.getCategory()) {
             case DONATION:
-                items.add(donationItemFactory.createItem(x, y, itemType));
+                item = donationItemFactory.createItem(x, y, itemType);
+                item.setTextureRegion(textureRegion); // Set the texture region of the item
                 break;
             case E_WASTE:
-                items.add(eWasteItemFactory.createItem(x, y, itemType));
+                item = eWasteItemFactory.createItem(x, y, itemType);
+                item.setTextureRegion(textureRegion); // Set the texture region of the item
                 break;
             case NON_RECYCLABLE:
-                items.add(nonRecyclableItemFactory.createItem(x, y, itemType));
+                item = nonRecyclableItemFactory.createItem(x, y, itemType);
+                item.setTextureRegion(textureRegion); // Set the texture region of the item
                 break;
             case RECYCLABLE:
-                items.add(recyclableItemFactory.createItem(x, y, itemType));
+                item = recyclableItemFactory.createItem(x, y, itemType);
+                item.setTextureRegion(textureRegion); // Set the texture region of the item
                 break;
         }
+
+        if (item != null) {
+            item.setItemType(itemType); // Set the item type
+            items.add(item);
+        }
     }
+
+
+
 
     public int[] getItemScores() {
         return itemScores;

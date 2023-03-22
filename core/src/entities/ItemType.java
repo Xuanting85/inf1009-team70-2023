@@ -38,6 +38,7 @@ public enum ItemType {
     PAPER(new Texture("collectables/recyclables/paper.png"), ItemCategory.RECYCLABLE, 64, 64),
     PLASTIC_BOTTLE(new Texture("collectables/recyclables/plasticBottle.png"), ItemCategory.RECYCLABLE, 64, 64),
     ZIPLOCK_BAG(new Texture("collectables/recyclables/ziplockBag.png"), ItemCategory.RECYCLABLE, 64, 64),
+    
     ;
 
     private final Texture texture;

@@ -9,7 +9,7 @@ import entities.Item;
 import entities.ItemCategory;
 import entities.ItemType;
 
-public class EWasteItemFactory implements ItemFactory, BinFactory {
+public class EWasteItemFactory implements ItemFactory{
     @Override
     public Item createItem(float x, float y, ItemType itemType) {
         ItemType[] donationItems = ItemType.getEWasteItems();
@@ -17,10 +17,6 @@ public class EWasteItemFactory implements ItemFactory, BinFactory {
         itemType = donationItems[randomIndex];
         return new DonationItem(x, y, itemType);
     }
-    @Override
-    public Bin createBin(float x, float y, ItemCategory category) {
-        float width = 100; // Set the bin width
-        float height = 100; // Set the bin height
-        return new Bin(x, y, category, width, height);
-}
+
+    
 }

@@ -1,8 +1,10 @@
 package factories;
 
+import com.badlogic.gdx.graphics.Texture;
+
 import entities.Bin;
 import entities.ItemCategory;
 
-public interface BinFactory {
-    Bin createBin(float x, float y, ItemCategory category);
+public abstract class BinFactory {
+    public abstract Bin createBin(float x, float y, ItemCategory category, float width, float height, Texture texture);
 }

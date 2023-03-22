@@ -53,6 +53,8 @@ public abstract class BaseEntity implements Collidable {
     public float getHeight() {
         return height;
     }
+    
+    
 
     public void setHeight(float height) {
         this.height = height;
