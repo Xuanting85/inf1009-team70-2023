@@ -9,7 +9,7 @@ import entities.Item;
 import entities.ItemCategory;
 import entities.ItemType;
 
-public class RecyclableItemFactory implements ItemFactory, BinFactory {
+public class RecyclableItemFactory implements ItemFactory {
 	public Item createItem(float x, float y, ItemType itemType) {
 		ItemType[] donationItems = ItemType.getRecyclableItems();
 		int randomIndex = MathUtils.random(donationItems.length - 1);
@@ -17,10 +17,4 @@ public class RecyclableItemFactory implements ItemFactory, BinFactory {
 		return new DonationItem(x, y, itemType);
 	}
 
-	@Override
-	public Bin createBin(float x, float y, ItemCategory category) {
-		float width = 100; // Set the bin width
-		float height = 100; // Set the bin height
-		return new Bin(x, y, category, width, height);
-	}
 }

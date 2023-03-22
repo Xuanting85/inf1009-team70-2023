@@ -18,7 +18,7 @@ import com.team70.game.BaseClass;
 import entities.Player;
 import entities.ItemType;
 import managers.ItemManager;
-//import screens.SortingScreen;
+import screens.SortingScreen;
 
 public class GameScreen extends ScreenAdapter {
 
@@ -31,11 +31,14 @@ public class GameScreen extends ScreenAdapter {
 	private Stage stage;
 	private Table gameMenu;
 	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
+	private float timer;
+	private final float targetTime = 5.0f; // The target time in seconds
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
 		player = new Player(450, 0, 64, 64, 10);
 		itemManager = new ItemManager(player);
+		timer = targetTime;
 	}
 
 	@Override
@@ -106,19 +109,25 @@ public class GameScreen extends ScreenAdapter {
 		gameMenu.row().padTop(50);
 		gameMenu.add(exitLabel);
 
-//		Gdx.input.setInputProcessor(new InputAdapter() {
-//			@Override
-//			public boolean touchDown(int x, int y, int pointer, int button) {
-//				SortingScreen sortingScreen = new SortingScreen(game, items);
-//				game.setScreen(sortingScreen);
-//				return true;
-//			}
-//		});
+		Gdx.input.setInputProcessor(new InputAdapter() {
+			@Override
+			public boolean touchDown(int x, int y, int pointer, int button) {
+				SortingScreen sortingScreen = new SortingScreen(game);
+				game.setScreen(sortingScreen);
+				return true;
+			}
+		});
 		Gdx.input.setInputProcessor(stage);
 	}
 
 	@Override
 	public void render(float delta) {
+		timer -= delta; // Update the timer
+		if (timer <= 0) {
+			timer = 0;
+			game.setScreen(new SortingScreen(game)); // Transition to the SortingScreen when the timer reaches 0
+		}
+
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
 		batch.draw(gameBg, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
