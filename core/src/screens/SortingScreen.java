@@ -11,32 +11,31 @@ import managers.SortingManager;
 
 public class SortingScreen extends ScreenAdapter {
 
-    private BaseClass game;
-    private SpriteBatch batch;
-    private Texture bgTexture;
-    private SortingManager sortingManager;
+	private BaseClass game;
+	private SpriteBatch batch;
+	private Texture bgTexture;
+	private SortingManager sortingManager;
 
-    public SortingScreen(BaseClass game, ItemManager itemManager) {
-        this.game = game;
-        batch = new SpriteBatch();
-        bgTexture = new Texture(Gdx.files.internal("images/gameBackground.png"));
-        sortingManager = new SortingManager(game, itemManager); // Pass itemManager instance
-        itemManager.spawnCollectedItems(itemManager.getItemScores());
-        
+	public SortingScreen(BaseClass game, ItemManager itemManager) {
+		this.game = game;
+		batch = new SpriteBatch();
+		bgTexture = new Texture(Gdx.files.internal("images/gameBackground.png"));
+		sortingManager = new SortingManager(game, itemManager); // Pass itemManager instance
+		itemManager.spawnCollectedItems(itemManager.getItemScores());
 
-    }
+	}
 
-    @Override
-    public void render(float delta) {
-        batch.begin();
-        batch.draw(bgTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-        sortingManager.render(batch);
-        batch.end();
-    }
+	@Override
+	public void render(float delta) {
+		batch.begin();
+		batch.draw(bgTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		sortingManager.render(batch);
+		batch.end();
+	}
 
-    @Override
-    public void dispose() {
-        batch.dispose();
-        bgTexture.dispose();
-    }
+	@Override
+	public void dispose() {
+		batch.dispose();
+		bgTexture.dispose();
+	}
 }

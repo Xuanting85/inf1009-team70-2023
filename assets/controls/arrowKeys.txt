@@ -1,5 +1,5 @@
-keys.png
-size: 204, 171
+arrowKeys.png
+size: 128, 64
 format: RGBA8888
 filter: Linear,Linear
 repeat: none
@@ -15,12 +15,5 @@ rightKey64
   xy: 64, 0
   size: 64, 64
   orig: 64, 64
-  offset: 0, 0
-  index: -1
-spaceKey
-  rotate: false
-  xy: 0, 64
-  size: 204, 107
-  orig: 204, 107
   offset: 0, 0
   index: -1
