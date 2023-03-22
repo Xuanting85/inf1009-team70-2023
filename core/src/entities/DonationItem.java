@@ -1,6 +1,5 @@
 package entities;
 
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
@@ -9,6 +8,7 @@ public class DonationItem extends BaseItem implements Item {
     private float speed;
     private Rectangle boundingBox;
     private ItemType itemType;
+
 
     public DonationItem(float x, float y, ItemType itemType) {
         super(new TextureRegion(itemType.getTexture()), x, y);
@@ -62,6 +62,7 @@ public class DonationItem extends BaseItem implements Item {
         return false;
     }
 
+
     @Override
     public float getWidth() {
         return texture.getRegionWidth();
@@ -85,7 +86,7 @@ public class DonationItem extends BaseItem implements Item {
     }
 
     @Override
-    public Enum<ItemType> getItemType() {
+    public ItemType getItemType() {
         return itemType;
     }
 
