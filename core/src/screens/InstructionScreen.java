@@ -46,6 +46,7 @@ public class InstructionScreen extends ScreenAdapter {
 
 		// Add a instructions label at top of the screen
 		Label titleLabel = new Label("INSTRUCTIONS", game.getSkin());
+		titleLabel.setColor(Color.BLACK);
 		table.add(titleLabel).padBottom(90).colspan(2);
 		// Create new row after label
 		table.row();
@@ -53,6 +54,7 @@ public class InstructionScreen extends ScreenAdapter {
 		// Add instructions
 		Label instructionLabel1 = new Label("Use left and right arrow keys to move", game.getSkin());
 		instructionLabel1.setFontScale(0.8f);
+		instructionLabel1.setColor(Color.BLACK);
 		table.add(instructionLabel1).pad(30).padBottom(100).align(Align.left);
 		table.row();
 		// Add leftkey and rightkey to the table
@@ -78,6 +80,7 @@ public class InstructionScreen extends ScreenAdapter {
 			}
 		});
 		backLabel.setFontScale(0.8f);
+		backLabel.setColor(Color.BLACK);
 		table.add(backLabel).padBottom(-40).colspan(2).center().expandX();
 
 		// Add table to the stage

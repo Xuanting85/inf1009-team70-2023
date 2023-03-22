@@ -3,9 +3,14 @@ package screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
+import com.badlogic.gdx.scenes.scene2d.ui.Image;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Slider;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
@@ -19,8 +24,12 @@ public class SettingScreen extends ScreenAdapter {
 
 	private BaseClass game;
 	private Stage stage;
+	private SpriteBatch batch;
+	private TextureAtlas textureAtlas;
+	private Texture backgroundTexture;
 	private Slider musicVolumeSlider;
 	private Slider soundVolumeSlider;
+	private Sprite music, volume;
 
 	public SettingScreen(BaseClass game) {
 		this.game = game;
@@ -29,7 +38,10 @@ public class SettingScreen extends ScreenAdapter {
 
 	@Override
 	public void show() {
-
+		batch = new SpriteBatch();
+		music = new Sprite(new Texture(Gdx.files.internal("controls/music.png")));
+		volume = new Sprite(new Texture(Gdx.files.internal("controls/volume.png")));
+		backgroundTexture = new Texture(Gdx.files.internal("images/background.png"));
 		// Create a table to organize the UI elements
 		Table table = new Table();
 		table.setFillParent(true);
@@ -44,8 +56,9 @@ public class SettingScreen extends ScreenAdapter {
 
 		// Create a label for the music volume slider
 		Label musicVolumeLabel = new Label("Music Volume", game.getSkin());
-		table.add(musicVolumeLabel).pad(20);
-
+		table.add(musicVolumeLabel).padBottom(0).padRight(0);
+		Image musicImage = new Image(music);
+		table.add(musicImage).padRight(20).padLeft(-450);
 		// Create a slider for the music volume
 		musicVolumeSlider = new Slider(0, 1, 0.1f, false, game.getSkin());
 		musicVolumeSlider.setValue(game.audioManager.getMusicVolume());
@@ -57,10 +70,11 @@ public class SettingScreen extends ScreenAdapter {
 		});
 		table.add(musicVolumeSlider).pad(20);
 		table.row();
-
 		// Create a label for the sound volume slider
 		Label soundVolumeLabel = new Label("Sound Volume", game.getSkin());
-		table.add(soundVolumeLabel).pad(20);
+		table.add(soundVolumeLabel).pad(20).padRight(20);
+		Image volumeImage = new Image(volume);
+		table.add(volumeImage).padRight(20).padLeft(-445);
 
 		// Create a slider for the sound volume
 		soundVolumeSlider = new Slider(0, 1, 0.1f, false, game.getSkin());
@@ -75,7 +89,7 @@ public class SettingScreen extends ScreenAdapter {
 		table.add(soundVolumeSlider).pad(20);
 		table.row();
 
-		// Add a back label to return to Menu Screen
+				// Add a back label to return to Menu Screen
 		Label backLabel = new Label("Back", game.getSkin());
 		backLabel.addListener(new ClickListener() {
 			@Override
@@ -97,6 +111,10 @@ public class SettingScreen extends ScreenAdapter {
 	@Override
 	public void render(float delta) {
 		ScreenUtils.clear(Color.OLIVE);
+		batch.begin();
+		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		batch.end();
+
 		stage.act(delta);
 		stage.draw();
 	}
