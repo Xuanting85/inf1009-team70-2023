@@ -50,7 +50,7 @@ public class GameScreen extends ScreenAdapter {
 	public void show() {
 		batch = new SpriteBatch();
 		gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
-		font = new BitmapFont(Gdx.files.internal("fonts/Daydream.ttf"));
+		font = new BitmapFont();
 		stage = new Stage();
 
 		gameMenu = new Table();
