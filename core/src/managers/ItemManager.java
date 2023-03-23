@@ -61,10 +61,11 @@ public class ItemManager {
 				Collidable collidableItem = (Collidable) item;
 				item.update(delta);
 
-				if (collidableItem.checkCollision(player)) {
+					if (collidableItem.checkCollision(player)) {
 					// Check if item category is NON_RECYCLABLE and -1 HP if it is
-					if(item.getItemCategory() == ItemCategory.NON_RECYCLABLE){
+					if(item.getItemType().getCategory() == ItemCategory.NON_RECYCLABLE){
 						health -= 0.1;
+						System.out.println("Non-recyclable collision detected");
 
 					}
 					System.out.println("Boom");
