@@ -1,6 +1,8 @@
 package managers;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
@@ -8,6 +10,7 @@ import com.team70.game.BaseClass;
 
 import entities.*;
 import factories.*;
+import screens.GameScreen;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +19,8 @@ public class ItemManager {
 	private List<Item> items;
 	private Player player;
 	private int[] itemScores;
+	private float health = 1;
+	private Texture blank;
 
 	// Factories
 	private DonationItemFactory donationItemFactory;
@@ -27,6 +32,7 @@ public class ItemManager {
 		this.player = player;
 		this.items = new ArrayList<>();
 		this.itemScores = new int[24]; // assuming 24 different item types
+		blank = new Texture("images/blank.png");
 
 		// Initialize factories
 		donationItemFactory = new DonationItemFactory();
@@ -56,15 +62,22 @@ public class ItemManager {
 				item.update(delta);
 
 				if (collidableItem.checkCollision(player)) {
+					// Check if item category is NON_RECYCLABLE and -1 HP if it is
+					if(item.getItemCategory() == ItemCategory.NON_RECYCLABLE){
+						health -= 0.1;
+
+					}
 					System.out.println("Boom");
 					AudioManager.getInstance().playEffect();
 					itemScores[item.getItemType().ordinal()]++;
 					itemsToKeep.add(item); // Add the item to the list of items to be removed
 					itemsToRemove.add(item);
+
 				} else if (item.getY() + item.getHeight() < 0) {
 					itemsToRemove.add(item); // Add the item to the list of items to be removed
 				}
 			}
+
 		}
 
 		// Remove items from the list
@@ -99,9 +112,12 @@ public class ItemManager {
 	}
 
 	public void render(SpriteBatch batch) {
+		batch.draw(blank, 0, 0, Gdx.graphics.getWidth() * health, 5);
+		batch.setColor(Color.WHITE);
 		for (Item item : items) {
 			item.render(batch);
 		}
+
 	}
 
 	public void spawnItem() {

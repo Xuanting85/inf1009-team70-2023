@@ -31,16 +31,19 @@ public class GameScreen extends ScreenAdapter {
 	private BitmapFont font;
 	private Stage stage;
 	private Table gameMenu;
-	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
+	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel, healthLabel;
 	private float timer;
-	private final float targetTime = 15.0f; // The target time in seconds
+	private final float targetTime = 100.0f; // The target time in seconds
 	private boolean gamePaused = false;
+	private int playerHP = 3; //3 = full health, 0 = dead
+	private Texture blank;
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
 		player = new Player(450, 0, 64, 64, 10);
 		itemManager = new ItemManager(player);
 		timer = targetTime;
+		blank = new Texture("images/blank.png");
 	}
 
 	@Override
@@ -59,6 +62,11 @@ public class GameScreen extends ScreenAdapter {
 		scoreLabel.setPosition(10, BaseClass.HEIGHT - 50);
 		scoreLabel.setColor(Color.BLACK);
 		stage.addActor(scoreLabel);
+
+//		healthLabel = new Label("LIFE: ", game.getSkin());
+//		healthLabel.setPosition(10, BaseClass.HEIGHT - 60);
+//		healthLabel.setColor(Color.BLACK);
+//		stage.addActor(healthLabel);
 
 		pauseLabel = new Label("PAUSE", game.getSkin());
 		pauseLabel.setPosition(BaseClass.WIDTH - 150, BaseClass.HEIGHT - 50);
@@ -172,6 +180,7 @@ public class GameScreen extends ScreenAdapter {
 			totalScore += itemScore;
 			font.draw(batch, itemName + ": " + itemScore, 10, BaseClass.HEIGHT - 30 - 20 * i);
 		}
+
 		// Display the timer at the top middle of the screen
 		font.draw(batch, String.format("%.2f", timer), BaseClass.WIDTH / 2, BaseClass.HEIGHT - 15);
 		font.getData().setScale(2.5f);
@@ -182,11 +191,16 @@ public class GameScreen extends ScreenAdapter {
 		font.getData().setScale(2.5f);
 		font.setColor(Color.BLACK);
 
+
+
 		if (!gameMenu.isVisible()) {
 			// Render the player and items
 			// Update and render the player and items
 			player.update(delta);
 			player.render();
+			// Render the health bar
+//			batch.draw(blank, 0, 0, Gdx.graphics.getWidth() * playerHP, 5);
+//			batch.setColor(Color.WHITE);
 			itemManager.update(delta);
 			itemManager.render(batch);
 		}
