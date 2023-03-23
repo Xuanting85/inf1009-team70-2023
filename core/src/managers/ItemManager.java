@@ -64,7 +64,8 @@ public class ItemManager {
 					if (collidableItem.checkCollision(player)) {
 					// Check if item category is NON_RECYCLABLE and -1 HP if it is
 					if(item.getItemType().getCategory() == ItemCategory.NON_RECYCLABLE){
-						health -= 0.1;
+						health -= 0.34;
+						AudioManager.getInstance().playBadEffect();
 						System.out.println("Non-recyclable collision detected");
 
 					}
