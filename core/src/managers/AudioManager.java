@@ -1,4 +1,4 @@
-package screens;
+package managers;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Music;

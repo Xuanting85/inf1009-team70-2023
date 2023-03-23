@@ -19,6 +19,7 @@ import entities.Player;
 import managers.ItemManager;
 //import screens.SortingScreen;
 import entities.ItemType;
+import managers.AudioManager;
 
 public class GameScreen extends ScreenAdapter {
 

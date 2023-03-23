@@ -8,7 +8,7 @@ import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.assets.AssetManager;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 
-import screens.AudioManager;
+import managers.AudioManager;
 import screens.MenuScreen;
 
 public class BaseClass extends Game {

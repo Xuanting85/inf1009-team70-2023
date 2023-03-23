@@ -7,7 +7,6 @@ import com.badlogic.gdx.math.MathUtils;
 import com.team70.game.BaseClass;
 
 import entities.*;
-import screens.AudioManager;
 import factories.*;
 
 import java.util.ArrayList;

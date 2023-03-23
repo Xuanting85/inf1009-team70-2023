@@ -17,6 +17,8 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 import com.badlogic.gdx.scenes.scene2d.Group;
+import managers.AudioManager;
+
 
 public class InstructionScreen extends ScreenAdapter {
 

@@ -12,6 +12,8 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
+import managers.AudioManager;
+
 public class ScoreScreen extends ScreenAdapter {
 
 	private BaseClass game;

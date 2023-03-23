@@ -11,6 +11,9 @@ import com.badlogic.gdx.scenes.scene2d.ui.Label;
 import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.team70.game.BaseClass;
+
+import managers.AudioManager;
+
 import com.badlogic.gdx.assets.AssetManager;
 
 //ScreenAdapter implements Screen w/o defining every function while providing constructors 

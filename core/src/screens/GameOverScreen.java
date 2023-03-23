@@ -14,6 +14,7 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.team70.game.BaseClass;
 import entities.ItemType;
+import managers.AudioManager;
 
 public class GameOverScreen extends ScreenAdapter {
 

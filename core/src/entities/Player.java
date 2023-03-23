@@ -11,7 +11,7 @@ import com.team70.game.BaseClass;
 
 import managers.ItemManager;
 import managers.InputManager;
-import screens.AudioManager;
+import managers.AudioManager;
 
 public class Player extends BaseEntity implements Collidable {
 
