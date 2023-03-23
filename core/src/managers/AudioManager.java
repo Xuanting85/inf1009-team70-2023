@@ -73,6 +73,10 @@ public class AudioManager {
 	public void stopEffect() {
 		Gdx.app.log("Audio Manager", "stopping collision sound effect");
 		collideEffect.stop();
+	}
+
+	public void stopBadEffect() {
+		Gdx.app.log("Audio Manager", "stopping collision sound effect");
 		badCollideEffect.stop();
 	}
 
