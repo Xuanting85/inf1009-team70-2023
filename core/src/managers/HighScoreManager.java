@@ -45,7 +45,7 @@ public class HighScoreManager {
         preferences.flush();
     }
 
-    public ArrayList<String> getHighScores() {
+    public ArrayList<String> getTop3HighScores() {
         // Get the current high scores from preferences
         String highScoresString = preferences.getString(HIGH_SCORES_KEY, "");
         ArrayList<Integer> highScores = new ArrayList<Integer>();
@@ -54,14 +54,15 @@ public class HighScoreManager {
                 highScores.add(Integer.parseInt(scoreString));
             }
         }
-        // Create a list of strings in the format "Attempt no.: Score"
-        ArrayList<String> highScoreStrings = new ArrayList<String>();
-        for (int i = 0; i < highScores.size(); i++) {
+        // Sort the high scores in descending order
+        Collections.sort(highScores, Collections.reverseOrder());
+        // Create a list of strings in the format "Top n: Score"
+        ArrayList<String> top3HighScoreStrings = new ArrayList<String>();
+        for (int i = 0; i < Math.min(highScores.size(), 3); i++) {
             int attemptNo = i + 1;
             int score = highScores.get(i);
-            highScoreStrings.add("Attempt " + attemptNo + ": " + score);
+            top3HighScoreStrings.add("Top " + (i+1) + ": " + score);
         }
-        return highScoreStrings;
+        return top3HighScoreStrings;
     }
-
 }
