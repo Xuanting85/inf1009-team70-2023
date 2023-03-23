@@ -50,7 +50,7 @@ public class GameScreen extends ScreenAdapter {
 	public void show() {
 		batch = new SpriteBatch();
 		gameBg = new Texture(Gdx.files.internal("images/gameBackground.png"));
-		font = new BitmapFont();
+		font = new BitmapFont(Gdx.files.internal("fonts/Daydream.ttf"));
 		stage = new Stage();
 
 		gameMenu = new Table();
@@ -136,16 +136,16 @@ public class GameScreen extends ScreenAdapter {
 				totalScore += score;
 			}
 
-			// Write the scores to a text file
-			FileHandle file = Gdx.files.local("score.txt");
-			StringBuilder scoreString = new StringBuilder();
-			ItemType[] allItems = ItemType.values();
-			for (int i = 0; i < itemManager.getItemScores().length; i++) {
-				int itemScore = itemManager.getItemScores()[i];
-				String itemName = allItems[i].name();
-				scoreString.append(itemName).append(": ").append(itemScore).append("\n");
-			}
-			file.writeString(scoreString.toString(), false);
+			// // Write the scores to a text file
+			// FileHandle file = Gdx.files.local("score.txt");
+			// StringBuilder scoreString = new StringBuilder();
+			// ItemType[] allItems = ItemType.values();
+			// for (int i = 0; i < itemManager.getItemScores().length; i++) {
+			// 	int itemScore = itemManager.getItemScores()[i];
+			// 	String itemName = allItems[i].name();
+			// 	scoreString.append(itemName).append(": ").append(itemScore).append("\n");
+			// }
+			// file.writeString(scoreString.toString(), false);
 
 			// Show the GameOverScreen with the total score
 			game.setScreen(new GameOverScreen(game, totalScore));
@@ -173,12 +173,12 @@ public class GameScreen extends ScreenAdapter {
 		// Render the item scores
 		ItemType[] allItems = ItemType.values();
 		int totalScore = 0;
-		font.draw(batch, "Item Scores:", 10, BaseClass.HEIGHT - 10);
+		// font.draw(batch, "Item Scores:", 10, BaseClass.HEIGHT - 10);
 		for (int i = 0; i < itemManager.getItemScores().length; i++) {
 			int itemScore = itemManager.getItemScores()[i];
-			String itemName = allItems[i].name(); // Get the item name from the ItemType enum
+		// 	String itemName = allItems[i].name(); // Get the item name from the ItemType enum
 			totalScore += itemScore;
-			font.draw(batch, itemName + ": " + itemScore, 10, BaseClass.HEIGHT - 30 - 20 * i);
+		// 	font.draw(batch, itemName + ": " + itemScore, 10, BaseClass.HEIGHT - 30 - 20 * i);
 		}
 
 		// Display the timer at the top middle of the screen
