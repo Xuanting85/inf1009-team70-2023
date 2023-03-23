@@ -20,17 +20,21 @@ public class GameOverScreen extends ScreenAdapter {
 
 	private BaseClass game;
 	private Stage stage;
+	private Table table;
 	private Label gameOverLabel, scoreLabel, restartLabel;
 	private int totalScore;
 
 	public GameOverScreen(final BaseClass game, int totalScore) {
 		this.game = game;
 		this.totalScore = totalScore;
+	}
 
+	@Override
+	public void show() {
 		stage = new Stage();
 
 		// Create a table to organize the UI elements
-		Table table = new Table();
+		table = new Table();
 		table.setFillParent(true);
 		stage.addActor(table);
 
@@ -53,7 +57,7 @@ public class GameOverScreen extends ScreenAdapter {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
 				AudioManager.getInstance().playSound();
-				game.setScreen(new MenuScreen(game));
+				game.setScreen(new GameScreen(game));
 			}
 		});
 		restartLabel.setFontScale(0.8f);
