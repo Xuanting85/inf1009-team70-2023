@@ -20,6 +20,7 @@ import managers.ItemManager;
 //import screens.SortingScreen;
 import entities.ItemType;
 import managers.AudioManager;
+import managers.HighScoreManager;
 
 public class GameScreen extends ScreenAdapter {
 
@@ -37,6 +38,7 @@ public class GameScreen extends ScreenAdapter {
 	private boolean gamePaused = false;
 	private int playerHP = 3; //3 = full health, 0 = dead
 	private Texture blank;
+	private HighScoreManager highScoreManager;
 
 	public GameScreen(BaseClass game) {
 		this.game = game;
@@ -44,6 +46,7 @@ public class GameScreen extends ScreenAdapter {
 		itemManager = new ItemManager(player);
 		timer = targetTime;
 		blank = new Texture("images/blank.png");
+	    highScoreManager = new HighScoreManager(); // create an instance of HighScoreManager
 	}
 
 	@Override
@@ -146,7 +149,8 @@ public class GameScreen extends ScreenAdapter {
 			// 	scoreString.append(itemName).append(": ").append(itemScore).append("\n");
 			// }
 			// file.writeString(scoreString.toString(), false);
-
+            // Call the saveScore method of HighScoreManager with the total score as argument
+            highScoreManager.saveScore(totalScore);
 			// Show the GameOverScreen with the total score
 			game.setScreen(new GameOverScreen(game, totalScore));
 		}
