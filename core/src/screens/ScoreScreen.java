@@ -12,10 +12,13 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
+import managers.AudioManager;
+
 public class ScoreScreen extends ScreenAdapter {
 
 	private BaseClass game;
 	private Stage stage;
+	private Label highScoreLabel, backLabel;
 
 	public ScoreScreen(BaseClass game) {
 		this.game = game;
@@ -31,7 +34,7 @@ public class ScoreScreen extends ScreenAdapter {
 		stage.addActor(table);
 
 		// Create a label to display the high scores
-		Label highScoreLabel = new Label("High Scores", game.getSkin());
+		highScoreLabel = new Label("High Scores", game.getSkin());
 		highScoreLabel.setAlignment(Align.center);
 		table.add(highScoreLabel).padTop(100).colspan(2);
 		// Create new row after label
@@ -49,11 +52,11 @@ public class ScoreScreen extends ScreenAdapter {
 		}
 
 		// Add a back label to return to Menu Screen
-		Label backLabel = new Label("Back", game.getSkin());
+		backLabel = new Label("Back", game.getSkin());
 		backLabel.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
-				game.audioManager.playSound();
+				AudioManager.getInstance().playSound();
 				game.setScreen(new MenuScreen(game));
 			}
 		});

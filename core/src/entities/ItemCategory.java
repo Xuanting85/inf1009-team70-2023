@@ -6,5 +6,3 @@ public enum ItemCategory {
     NON_RECYCLABLE,
     RECYCLABLE;
 }
-
-

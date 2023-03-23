@@ -4,37 +4,36 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 
 import entities.BaseEntity;
+import entities.Player;
 
 public class InputManager {
 
-    public static void processInput(BaseEntity entity, float speed) {
-        float x = entity.getX();
-        float y = entity.getY();
+	public static void processInput(Player player, float speed) {
+		float x = player.getX();
+		float y = player.getY();
 
-        if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
-            x -= speed;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
-            x += speed;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.UP)) {
-            y += speed;
-        }
-        if (Gdx.input.isKeyPressed(Input.Keys.DOWN)) {
-            y -= speed;
-        }
+		boolean isMoving = false;
 
-        entity.setX(x);
-        entity.setY(y);
-    }
+		if (Gdx.input.isKeyPressed(Input.Keys.LEFT)) {
+			x -= speed;
+			isMoving = true;
+		}
+		if (Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
+			x += speed;
+			isMoving = true;
+		}
 
-    public static void jump(BaseEntity entity, float jumpHeight) {
-        float x = entity.getX();
-        float y = entity.getY();
+		player.setX(x);
+		player.setY(y);
+		player.setMoving(isMoving);
+	}
 
-        y += jumpHeight * 2;
-        entity.setX(x);
-        entity.setY(y);
-    }
+	public static void jump(BaseEntity entity, float jumpHeight) {
+		float x = entity.getX();
+		float y = entity.getY();
+
+		y += jumpHeight * 2;
+		entity.setX(x);
+		entity.setY(y);
+	}
 }
-

@@ -17,6 +17,8 @@ import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 import com.badlogic.gdx.scenes.scene2d.Group;
+import managers.AudioManager;
+
 
 public class InstructionScreen extends ScreenAdapter {
 
@@ -26,6 +28,10 @@ public class InstructionScreen extends ScreenAdapter {
 	private TextureAtlas textureAtlas;
 	private Texture backgroundTexture;
 	private Sprite leftKey, rightKey;
+	private Image leftKeyImage, rightKeyImage;
+	private Table table, controlsTable;
+	private Label titleLabel, instructionLabel1, instructionLabel2, backLabel;
+	private Group keyGroup;
 
 	public InstructionScreen(BaseClass game) {
 		this.game = game;
@@ -35,49 +41,60 @@ public class InstructionScreen extends ScreenAdapter {
 	@Override
 	public void show() {
 		batch = new SpriteBatch();
-		textureAtlas = new TextureAtlas(Gdx.files.internal("controls/keys.txt"));
+		textureAtlas = new TextureAtlas(Gdx.files.internal("controls/arrowKeys.txt"));
 		leftKey = textureAtlas.createSprite("leftKey64");
 		rightKey = textureAtlas.createSprite("rightKey64");
-		backgroundTexture = new Texture(Gdx.files.internal("images/background.png"));
+		backgroundTexture = new Texture(Gdx.files.internal("images/screenBackground.png"));
 		// Create a table to organize the UI elements
-		Table table = new Table();
+		table = new Table();
 		table.setFillParent(true);
 		stage.addActor(table);
 
 		// Add a instructions label at top of the screen
-		Label titleLabel = new Label("INSTRUCTIONS", game.getSkin());
-		table.add(titleLabel).padBottom(90).colspan(2);
+		titleLabel = new Label("INSTRUCTIONS", game.getSkin());
+		titleLabel.setColor(Color.BLACK);
+		table.add(titleLabel).padBottom(100).colspan(2);
 		// Create new row after label
 		table.row();
 
-		// Add instructions
-		Label instructionLabel1 = new Label("Use left and right arrow keys to move", game.getSkin());
+		// Add controls instruction and keygroup in one column
+		controlsTable = new Table();
+		instructionLabel1 = new Label("Use left and right\narrow keys to move", game.getSkin());
 		instructionLabel1.setFontScale(0.8f);
-		table.add(instructionLabel1).pad(30).padBottom(100).align(Align.left);
-		table.row();
-		// Add leftkey and rightkey to the table
-		Image leftKeyImage = new Image(leftKey);
-		Image rightKeyImage = new Image(rightKey);
-		// Create a horizontal group to hold both images
-		Group keyGroup = new Group();
+		instructionLabel1.setColor(Color.BLACK);
+		controlsTable.add(instructionLabel1).pad(30).padBottom(50).align(Align.left);
+		controlsTable.row();
+
+		leftKeyImage = new Image(leftKey);
+		rightKeyImage = new Image(rightKey);
+		keyGroup = new Group();
 		keyGroup.addActor(leftKeyImage);
 		rightKeyImage.setX(leftKeyImage.getWidth()); // Position rightKeyImage next to leftKeyImage
 		keyGroup.addActor(rightKeyImage);
+		controlsTable.add(keyGroup).pad(30).align(Align.left);
+		table.add(controlsTable).padRight(50);
 
-		// Add the group to the table
-		table.add(keyGroup).pad(30).align(Align.left);
+		// Add how to play instructions in another column
+		instructionLabel2 = new Label(
+				"- Use the controls to\n  move the player and\n  collect all the items\n\n"
+						+ "\n- Please sort the collected\n  items into the correct\n  bins to earn more\n  points",
+				game.getSkin());
+		instructionLabel2.setFontScale(0.8f);
+		instructionLabel2.setColor(Color.BLACK);
+		table.add(instructionLabel2).pad(30).padBottom(50).align(Align.left);
 		table.row();
 
 		// Add a back label to return to Menu Screen
-		Label backLabel = new Label("Back", game.getSkin());
+		backLabel = new Label("Back", game.getSkin());
 		backLabel.addListener(new ClickListener() {
 			@Override
 			public void clicked(InputEvent event, float x, float y) {
-				game.audioManager.playSound();
+				AudioManager.getInstance().playSound();
 				game.setScreen(new MenuScreen(game));
 			}
 		});
 		backLabel.setFontScale(0.8f);
+		backLabel.setColor(Color.BLACK);
 		table.add(backLabel).padBottom(-40).colspan(2).center().expandX();
 
 		// Add table to the stage
@@ -91,7 +108,7 @@ public class InstructionScreen extends ScreenAdapter {
 	public void render(float delta) {
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
-		batch.draw(backgroundTexture, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+		batch.draw(backgroundTexture, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 		batch.end();
 
 		stage.act(delta);
@@ -105,7 +122,10 @@ public class InstructionScreen extends ScreenAdapter {
 
 	@Override
 	public void dispose() {
+		game.dispose();
 		stage.dispose();
+		batch.dispose();
 		textureAtlas.dispose();
+		backgroundTexture.dispose();
 	}
 }
