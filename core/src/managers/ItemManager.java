@@ -1,6 +1,9 @@
 package managers;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.MathUtils;
@@ -8,6 +11,9 @@ import com.team70.game.BaseClass;
 
 import entities.*;
 import factories.*;
+import screens.GameOverScreen;
+import screens.GameScreen;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,6 +22,9 @@ public class ItemManager {
 	private List<Item> items;
 	private Player player;
 	private int[] itemScores;
+	private float health = 1;
+	private Texture blank;
+	private float timer;
 
 	// Factories
 	private DonationItemFactory donationItemFactory;
@@ -27,6 +36,7 @@ public class ItemManager {
 		this.player = player;
 		this.items = new ArrayList<>();
 		this.itemScores = new int[24]; // assuming 24 different item types
+		blank = new Texture("images/blank.png");
 
 		// Initialize factories
 		donationItemFactory = new DonationItemFactory();
@@ -55,31 +65,38 @@ public class ItemManager {
 				Collidable collidableItem = (Collidable) item;
 				item.update(delta);
 
-				if (collidableItem.checkCollision(player)) {
+					if (collidableItem.checkCollision(player)) {
+					// Check if item category is NON_RECYCLABLE and -1 HP if it is
+					if(item.getItemType().getCategory() == ItemCategory.NON_RECYCLABLE){
+						health -= 0.34;
+						AudioManager.getInstance().stopEffect();
+						AudioManager.getInstance().playBadEffect();
+						System.out.println("Non-recyclable collision detected");
+
+
+					}
 					System.out.println("Boom");
 					AudioManager.getInstance().playEffect();
 					itemScores[item.getItemType().ordinal()]++;
 					itemsToKeep.add(item); // Add the item to the list of items to be removed
 					itemsToRemove.add(item);
+
 				} else if (item.getY() + item.getHeight() < 0) {
 					itemsToRemove.add(item); // Add the item to the list of items to be removed
 				}
 			}
+
 		}
 
 		// Remove items from the list
 		items.removeAll(itemsToRemove);
-
-//        // Respawn items that are to be kept in Sorting Screen
-//        for (Item item : itemsToKeep) {
-//            spawnItem();
-//        }
 
 		// Spawn new items if there are less than 5 on screen
 		int maxItems = 5;
 		if (items.size() < maxItems) {
 			spawnItem();
 		}
+
 	}
 
 	public void clearItems() {
@@ -99,9 +116,18 @@ public class ItemManager {
 	}
 
 	public void render(SpriteBatch batch) {
+		if (health > 0.6f)
+			batch.setColor(Color.GREEN);
+		else if (health > 0.2f)
+			batch.setColor(Color.ORANGE);
+		else
+			batch.setColor(Color.RED);
+		batch.draw(blank, 0, 0, Gdx.graphics.getWidth() * health, 5);
+		batch.setColor(Color.WHITE);
 		for (Item item : items) {
 			item.render(batch);
 		}
+
 	}
 
 	public void spawnItem() {
@@ -198,6 +224,10 @@ public class ItemManager {
 
 	public int[] getItemScores() {
 		return itemScores;
+	}
+
+	public float getHealth(){
+		return health;
 	}
 
 }

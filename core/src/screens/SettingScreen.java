@@ -6,7 +6,6 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Actor;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
@@ -52,7 +51,7 @@ public class SettingScreen extends ScreenAdapter {
 		stage.addActor(table);
 
 		// Add a settings label to the top of the screen
-		settingsLabel = new Label("Settings", game.getSkin());
+		settingsLabel = new Label("SETTINGS", game.getSkin());
 		settingsLabel.setAlignment(Align.center);
 		settingsLabel.setColor(Color.BLACK);
 		table.add(settingsLabel).pad(50).padBottom(100).colspan(3).expandX().center();

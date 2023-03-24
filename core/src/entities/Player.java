@@ -3,17 +3,14 @@ package entities;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 import com.team70.game.BaseClass;
 
-import managers.ItemManager;
 import managers.InputManager;
-import managers.AudioManager;
 
-public class Player extends BaseEntity implements Collidable {
+public class Player extends BaseEntity{
 
 	private float speed;
 	private TextureRegion[] playerSprites;
@@ -90,7 +87,6 @@ public class Player extends BaseEntity implements Collidable {
 	public boolean checkCollision(Collidable other) {
 		// Implement the collision check logic between this player and the other
 		// Collidable object.
-		// You can use bounding box intersection as a simple collision check.
 		return this.boundingBox.overlaps(other.getBoundingBox());
 	}
 

@@ -3,6 +3,6 @@ package factories;
 import entities.Item;
 import entities.ItemType;
 
-public interface ItemFactory {
+public abstract interface ItemFactory {
 	Item createItem(float x, float y, ItemType itemType);
 }

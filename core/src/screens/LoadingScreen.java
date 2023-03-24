@@ -82,11 +82,7 @@ public class LoadingScreen extends ScreenAdapter {
 
 	@Override
 	public void render(float delta) {
-		// ScreenUtils.clear(Color.OLIVE);
-		// stage.act(delta);
-		// stage.draw();
 
-		// Gdx.gl.glClearColor(1f, 1f, 1f, 1f);
 		Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 		batch.begin();
 		batch.draw(backgroundTexture, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
@@ -105,12 +101,7 @@ public class LoadingScreen extends ScreenAdapter {
 		// for progress bar status
 		shapeRenderer.setColor(Color.BLUE);
 		shapeRenderer.rect(32, game.camera.viewportHeight / 2 - 8, progress * (game.camera.viewportWidth - 64), 16);
-		// cant create this for some reason...
 		shapeRenderer.end();
-
-//		game.batch.begin();
-//		game.font.draw(game.batch, "Game is LOADING", 20,20);
-//		game.batch.end();
 	}
 
 	@Override

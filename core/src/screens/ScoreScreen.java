@@ -1,5 +1,7 @@
 package screens;
 
+import java.util.List;
+
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
@@ -13,78 +15,79 @@ import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
 
 import managers.AudioManager;
+import managers.HighScoreManager;
 
 public class ScoreScreen extends ScreenAdapter {
 
-	private BaseClass game;
-	private Stage stage;
-	private Label highScoreLabel, backLabel;
+    private BaseClass game;
+    private Stage stage;
+    private Label highScoreLabel, backLabel;
+    private HighScoreManager highScoreManager;
+    private List<String> top3HighScores;
 
-	public ScoreScreen(BaseClass game) {
-		this.game = game;
-		stage = new Stage();
-	}
+    public ScoreScreen(BaseClass game) {
+        this.game = game;
+        highScoreManager = new HighScoreManager();
+        stage = new Stage();
+        top3HighScores = highScoreManager.getTop3HighScores();
+    }
 
-	@Override
-	public void show() {
+    @Override
+    public void show() {
 
-		// Create a table to organize the UI elements
-		Table table = new Table();
-		table.setFillParent(true);
-		stage.addActor(table);
+        // Create a table to organize the UI elements
+        Table table = new Table();
+        table.setFillParent(true);
+        stage.addActor(table);
 
-		// Create a label to display the high scores
-		highScoreLabel = new Label("High Scores", game.getSkin());
-		highScoreLabel.setAlignment(Align.center);
-		table.add(highScoreLabel).padTop(100).colspan(2);
-		// Create new row after label
-		table.row();
+        // Create a label to display the high scores
+        highScoreLabel = new Label("High Scores", game.getSkin());
+        highScoreLabel.setAlignment(Align.center);
+        table.add(highScoreLabel).padTop(100).colspan(2);
+        table.row();
 
-		// Get the high scores from storage (e.g., file)
-		// using dummy data at the moment
-		String[] highScores = { "Guest0123456: 20 pts", "Guest122431: 15 pts", "Guest1356728: 15 pts" };
+        // Display top 3 high scores in the requested format
+        for (int i = 0; i < top3HighScores.size(); i++) {
+            String scoreString = top3HighScores.get(i);
+            Label scoreLabel = new Label(scoreString, game.getSkin());
+            table.add(scoreLabel).pad(20).expandX();
+            table.row();
+        }
 
-		// Display high scores in a table
-		for (String score : highScores) {
-			Label scoreLabel = new Label(score, game.getSkin());
-			table.add(scoreLabel).pad(20).expandX();
-			table.row();
-		}
+        // Add a back label to return to Menu Screen
+        backLabel = new Label("Back", game.getSkin());
+        backLabel.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                AudioManager.getInstance().playSound();
+                game.setScreen(new MenuScreen(game));
+            }
+        });
+        backLabel.setFontScale(0.8f);
+        table.add(backLabel).pad(50).colspan(2).center().expandX();
 
-		// Add a back label to return to Menu Screen
-		backLabel = new Label("Back", game.getSkin());
-		backLabel.addListener(new ClickListener() {
-			@Override
-			public void clicked(InputEvent event, float x, float y) {
-				AudioManager.getInstance().playSound();
-				game.setScreen(new MenuScreen(game));
-			}
-		});
-		backLabel.setFontScale(0.8f);
-		table.add(backLabel).pad(50).colspan(2).center().expandX();
+        // Add table to the stage
+        stage.addActor(table);
 
-		// Add table to the stage
-		stage.addActor(table);
+        // Set input processor to the stage
+        Gdx.input.setInputProcessor(stage);
+    }
 
-		// Set input processor to the stage
-		Gdx.input.setInputProcessor(stage);
-	}
+    @Override
+    public void render(float delta) {
+        ScreenUtils.clear(Color.OLIVE);
+        stage.act(delta);
+        stage.draw();
+    }
 
-	@Override
-	public void render(float delta) {
-		ScreenUtils.clear(Color.OLIVE);
-		stage.act(delta);
-		stage.draw();
-	}
+    @Override
+    public void hide() {
+        Gdx.input.setInputProcessor(null);
+    }
 
-	@Override
-	public void hide() {
-		Gdx.input.setInputProcessor(null);
-	}
-
-	@Override
-	public void dispose() {
-		stage.dispose();
-	}
+    @Override
+    public void dispose() {
+        stage.dispose();
+    }
 
 }

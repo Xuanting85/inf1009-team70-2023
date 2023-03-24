@@ -4,7 +4,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 import com.badlogic.gdx.math.Rectangle;
 
-public class RecyclableItem extends BaseItem implements Item {
+public class RecyclableItem extends BaseItem{
 	private float speed;
 	private Rectangle boundingBox;
 	private ItemType itemType;

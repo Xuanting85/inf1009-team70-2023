@@ -8,7 +8,7 @@ import com.badlogic.gdx.math.MathUtils;
 public class AudioManager {
 
 	private Music bgMusic;
-	private Sound menuClick, collideEffect;
+	private Sound menuClick, collideEffect, badCollideEffect;
 	private long soundId;
 	private float musicVolume = 1.0f;
 	private float soundVolume = 1.0f;
@@ -22,6 +22,7 @@ public class AudioManager {
 		bgMusic = Gdx.audio.newMusic(Gdx.files.internal("sounds/bgMusic.ogg"));
 		menuClick = Gdx.audio.newSound(Gdx.files.internal("sounds/menuClick.wav"));
 		collideEffect = Gdx.audio.newSound(Gdx.files.internal("sounds/collide.wav"));
+		badCollideEffect = Gdx.audio.newSound(Gdx.files.internal("sounds/badCollide.wav"));
 	}
 
 	public static AudioManager getInstance() {
@@ -61,9 +62,22 @@ public class AudioManager {
 		}
 	}
 
+	public void playBadEffect(){
+		if (isCollisionSoundEffectEnabled) {
+			soundId = badCollideEffect.play();
+			badCollideEffect.setVolume(soundId, effectVolume);
+			badCollideEffect.setLooping(soundId, false);
+		}
+	}
+
 	public void stopEffect() {
 		Gdx.app.log("Audio Manager", "stopping collision sound effect");
 		collideEffect.stop();
+	}
+
+	public void stopBadEffect() {
+		Gdx.app.log("Audio Manager", "stopping collision sound effect");
+		badCollideEffect.stop();
 	}
 
 	public float getMusicVolume() {
@@ -104,5 +118,6 @@ public class AudioManager {
 		bgMusic.dispose();
 		menuClick.dispose();
 		collideEffect.dispose();
+		badCollideEffect.dispose();
 	}
 }

@@ -1,14 +1,10 @@
 package entities;
-
-import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
 
 public abstract class BaseItem extends BaseEntity implements Item {
 	protected TextureRegion texture;
 	protected float x, y, width, height;
-	private boolean isDragging = false;
 
 	public BaseItem(TextureRegion texture, float x, float y) {
 		super(x, y, texture.getRegionWidth(), texture.getRegionHeight());
@@ -18,14 +14,6 @@ public abstract class BaseItem extends BaseEntity implements Item {
 		this.width = texture.getRegionWidth();
 		this.height = texture.getRegionHeight();
 
-	}
-
-	public boolean isMouseOver(float mouseX, float mouseY) {
-		boolean isMouseOver = boundingBox.contains(mouseX, mouseY);
-		if (isMouseOver && Gdx.input.isButtonPressed(Input.Buttons.LEFT)) {
-			isDragging = true;
-		}
-		return isMouseOver;
 	}
 
 	@Override
