@@ -2,11 +2,9 @@ package factories;
 
 import com.badlogic.gdx.math.MathUtils;
 
-import entities.Bin;
 import entities.DonationItem;
 import entities.Item;
 import entities.ItemType;
-import entities.ItemCategory;
 
 public class DonationItemFactory implements ItemFactory {
 	@Override

@@ -2,7 +2,6 @@ package entities;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-import com.badlogic.gdx.scenes.scene2d.Actor;
 
 public interface Item extends Collidable {
 	TextureRegion getTextureRegion();

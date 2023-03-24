@@ -14,6 +14,7 @@ import factories.*;
 import screens.GameOverScreen;
 import screens.GameScreen;
 
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -89,11 +90,6 @@ public class ItemManager {
 
 		// Remove items from the list
 		items.removeAll(itemsToRemove);
-
-//        // Respawn items that are to be kept in Sorting Screen
-//        for (Item item : itemsToKeep) {
-//            spawnItem();
-//        }
 
 		// Spawn new items if there are less than 5 on screen
 		int maxItems = 5;

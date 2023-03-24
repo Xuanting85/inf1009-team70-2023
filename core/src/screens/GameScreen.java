@@ -1,10 +1,8 @@
 package screens;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.ScreenAdapter;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -17,7 +15,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import entities.Player;
 import managers.ItemManager;
-//import screens.SortingScreen;
 import entities.ItemType;
 import managers.AudioManager;
 import managers.HighScoreManager;
@@ -133,51 +130,20 @@ public class GameScreen extends ScreenAdapter {
 			for (int score : itemManager.getItemScores()) {
 				totalScore += score;
 			}
-
-			// // Write the scores to a text file
-			// FileHandle file = Gdx.files.local("score.txt");
-			// StringBuilder scoreString = new StringBuilder();
-			// ItemType[] allItems = ItemType.values();
-			// for (int i = 0; i < itemManager.getItemScores().length; i++) {
-			// 	int itemScore = itemManager.getItemScores()[i];
-			// 	String itemName = allItems[i].name();
-			// 	scoreString.append(itemName).append(": ").append(itemScore).append("\n");
-			// }
-			// file.writeString(scoreString.toString(), false);
-            // Call the saveScore method of HighScoreManager with the total score as argument
             highScoreManager.saveScore(totalScore);
 			// Show the GameOverScreen with the total score
 			game.setScreen(new GameOverScreen(game, totalScore));
 		}
 
-//		if (timer <= 0) {
-//	        // Write the scores to a text file
-//	        FileHandle file = Gdx.files.local("score.txt");
-//	        StringBuilder scoreString = new StringBuilder();
-//	        ItemType[] allItems = ItemType.values();
-//	        for (int i = 0; i < itemManager.getItemScores().length; i++) {
-//	            int itemScore = itemManager.getItemScores()[i];
-//	            String itemName = allItems[i].name();
-//	            scoreString.append(itemName).append(": ").append(itemScore).append("\n");
-//	            
-//			timer = 0;
-//			itemManager.clearItems(); // Remove all items from the screen
-//			game.setScreen(new SortingScreen(game, itemManager)); // Pass itemManager instance
-//		}
-//        file.writeString(scoreString.toString(), false);
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
 		batch.draw(gameBg, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 
 		// Render the item scores
-		ItemType[] allItems = ItemType.values();
 		int totalScore = 0;
-		// font.draw(batch, "Item Scores:", 10, BaseClass.HEIGHT - 10);
 		for (int i = 0; i < itemManager.getItemScores().length; i++) {
 			int itemScore = itemManager.getItemScores()[i];
-		// 	String itemName = allItems[i].name(); // Get the item name from the ItemType enum
 			totalScore += itemScore;
-		// 	font.draw(batch, itemName + ": " + itemScore, 10, BaseClass.HEIGHT - 30 - 20 * i);
 		}
 
 		// Display the timer at the top middle of the screen
