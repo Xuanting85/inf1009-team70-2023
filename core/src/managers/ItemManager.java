@@ -1,5 +1,6 @@
 package managers;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
@@ -10,6 +11,7 @@ import com.team70.game.BaseClass;
 
 import entities.*;
 import factories.*;
+import screens.GameOverScreen;
 import screens.GameScreen;
 
 import java.util.ArrayList;
@@ -21,6 +23,7 @@ public class ItemManager {
 	private int[] itemScores;
 	private float health = 1;
 	private Texture blank;
+	private float timer;
 
 	// Factories
 	private DonationItemFactory donationItemFactory;
@@ -69,6 +72,7 @@ public class ItemManager {
 						AudioManager.getInstance().playBadEffect();
 						System.out.println("Non-recyclable collision detected");
 
+
 					}
 					System.out.println("Boom");
 					AudioManager.getInstance().playEffect();
@@ -96,6 +100,11 @@ public class ItemManager {
 		if (items.size() < maxItems) {
 			spawnItem();
 		}
+
+		if (health <= 0){
+			GameScreen gameScreen = (GameScreen) BaseClass.getInstance().getScreen();
+			gameScreen.setScreen(new GameOverScreen(game, totalScore));
+		}
 	}
 
 	public void clearItems() {
@@ -115,6 +124,12 @@ public class ItemManager {
 	}
 
 	public void render(SpriteBatch batch) {
+		if (health > 0.6f)
+			batch.setColor(Color.GREEN);
+		else if (health > 0.2f)
+			batch.setColor(Color.ORANGE);
+		else
+			batch.setColor(Color.RED);
 		batch.draw(blank, 0, 0, Gdx.graphics.getWidth() * health, 5);
 		batch.setColor(Color.WHITE);
 		for (Item item : items) {

@@ -32,11 +32,11 @@ public class GameScreen extends ScreenAdapter {
 	private BitmapFont font;
 	private Stage stage;
 	private Table gameMenu;
-	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel, healthLabel;
+	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
 	private float timer;
 	private final float targetTime = 100.0f; // The target time in seconds
 	private boolean gamePaused = false;
-	private int playerHP = 3; //3 = full health, 0 = dead
+	private float health = 1; //1 = full health, 0 = dead
 	private Texture blank;
 	private HighScoreManager highScoreManager;
 
@@ -65,11 +65,6 @@ public class GameScreen extends ScreenAdapter {
 		scoreLabel.setPosition(10, BaseClass.HEIGHT - 50);
 		scoreLabel.setColor(Color.BLACK);
 		stage.addActor(scoreLabel);
-
-//		healthLabel = new Label("LIFE: ", game.getSkin());
-//		healthLabel.setPosition(10, BaseClass.HEIGHT - 60);
-//		healthLabel.setColor(Color.BLACK);
-//		stage.addActor(healthLabel);
 
 		pauseLabel = new Label("PAUSE", game.getSkin());
 		pauseLabel.setPosition(BaseClass.WIDTH - 150, BaseClass.HEIGHT - 50);
@@ -195,6 +190,11 @@ public class GameScreen extends ScreenAdapter {
 		font.getData().setScale(2.5f);
 		font.setColor(Color.BLACK);
 
+		if(health <= 0){
+			game.setScreen(new GameOverScreen(game, totalScore));
+			return;
+		}
+
 
 
 		if (!gameMenu.isVisible()) {
@@ -202,9 +202,6 @@ public class GameScreen extends ScreenAdapter {
 			// Update and render the player and items
 			player.update(delta);
 			player.render();
-			// Render the health bar
-//			batch.draw(blank, 0, 0, Gdx.graphics.getWidth() * playerHP, 5);
-//			batch.setColor(Color.WHITE);
 			itemManager.update(delta);
 			itemManager.render(batch);
 		}
