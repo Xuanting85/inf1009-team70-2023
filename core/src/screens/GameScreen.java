@@ -66,10 +66,6 @@ public class GameScreen extends ScreenAdapter {
 		scoreLabel.setColor(Color.BLACK);
 		stage.addActor(scoreLabel);
 
-//		healthLabel = new Label("LIFE: ", game.getSkin());
-//		healthLabel.setPosition(10, BaseClass.HEIGHT - 60);
-//		healthLabel.setColor(Color.BLACK);
-//		stage.addActor(healthLabel);
 
 		pauseLabel = new Label("PAUSE", game.getSkin());
 		pauseLabel.setPosition(BaseClass.WIDTH - 150, BaseClass.HEIGHT - 50);
@@ -138,38 +134,11 @@ public class GameScreen extends ScreenAdapter {
 			for (int score : itemManager.getItemScores()) {
 				totalScore += score;
 			}
-
-			// // Write the scores to a text file
-			// FileHandle file = Gdx.files.local("score.txt");
-			// StringBuilder scoreString = new StringBuilder();
-			// ItemType[] allItems = ItemType.values();
-			// for (int i = 0; i < itemManager.getItemScores().length; i++) {
-			// 	int itemScore = itemManager.getItemScores()[i];
-			// 	String itemName = allItems[i].name();
-			// 	scoreString.append(itemName).append(": ").append(itemScore).append("\n");
-			// }
-			// file.writeString(scoreString.toString(), false);
-            // Call the saveScore method of HighScoreManager with the total score as argument
             highScoreManager.saveScore(totalScore);
 			// Show the GameOverScreen with the total score
 			game.setScreen(new GameOverScreen(game, totalScore));
 		}
 
-//		if (timer <= 0) {
-//	        // Write the scores to a text file
-//	        FileHandle file = Gdx.files.local("score.txt");
-//	        StringBuilder scoreString = new StringBuilder();
-//	        ItemType[] allItems = ItemType.values();
-//	        for (int i = 0; i < itemManager.getItemScores().length; i++) {
-//	            int itemScore = itemManager.getItemScores()[i];
-//	            String itemName = allItems[i].name();
-//	            scoreString.append(itemName).append(": ").append(itemScore).append("\n");
-//	            
-//			timer = 0;
-//			itemManager.clearItems(); // Remove all items from the screen
-//			game.setScreen(new SortingScreen(game, itemManager)); // Pass itemManager instance
-//		}
-//        file.writeString(scoreString.toString(), false);
 		ScreenUtils.clear(Color.OLIVE);
 		batch.begin();
 		batch.draw(gameBg, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
