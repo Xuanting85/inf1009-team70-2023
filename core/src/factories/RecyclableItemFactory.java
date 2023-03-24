@@ -3,9 +3,7 @@ package factories;
 import com.badlogic.gdx.math.MathUtils;
 
 import entities.RecyclableItem;
-import entities.DonationItem;
 import entities.Item;
-import entities.ItemCategory;
 import entities.ItemType;
 
 public class RecyclableItemFactory implements ItemFactory {
@@ -13,7 +11,7 @@ public class RecyclableItemFactory implements ItemFactory {
 		ItemType[] donationItems = ItemType.getRecyclableItems();
 		int randomIndex = MathUtils.random(donationItems.length - 1);
 		itemType = donationItems[randomIndex];
-		return new DonationItem(x, y, itemType);
+		return new RecyclableItem(x, y, itemType);
 	}
 
 }
