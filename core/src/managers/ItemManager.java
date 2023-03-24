@@ -97,10 +97,6 @@ public class ItemManager {
 			spawnItem();
 		}
 
-		if (health <= 0){
-			GameScreen gameScreen = (GameScreen) BaseClass.getInstance().getScreen();
-			gameScreen.setScreen(new GameOverScreen(game, totalScore));
-		}
 	}
 
 	public void clearItems() {
@@ -228,6 +224,10 @@ public class ItemManager {
 
 	public int[] getItemScores() {
 		return itemScores;
+	}
+
+	public float getHealth(){
+		return health;
 	}
 
 }

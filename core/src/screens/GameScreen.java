@@ -31,9 +31,9 @@ public class GameScreen extends ScreenAdapter {
 	private Table gameMenu;
 	private Label scoreLabel, pauseLabel, returnGameLabel, returnMenuLabel, exitLabel;
 	private float timer;
-	private final float targetTime = 100.0f; // The target time in seconds
+	private final float targetTime = 50.0f; // The target time in seconds
 	private boolean gamePaused = false;
-	private float health = 1; //1 = full health, 0 = dead
+	private float health;
 	private Texture blank;
 	private HighScoreManager highScoreManager;
 
@@ -121,6 +121,8 @@ public class GameScreen extends ScreenAdapter {
 
 	@Override
 	public void render(float delta) {
+		health = itemManager.getHealth();
+
 		if (!gamePaused) { // Only update the timer if the game is not paused
 			timer -= delta; // Update the timer
 		}
@@ -131,6 +133,15 @@ public class GameScreen extends ScreenAdapter {
 				totalScore += score;
 			}
             highScoreManager.saveScore(totalScore);
+			// Show the GameOverScreen with the total score
+			game.setScreen(new GameOverScreen(game, totalScore));
+		}else if (health <= 0){
+			// Calculate the total score from the item scores
+			int totalScore = 0;
+			for (int score : itemManager.getItemScores()) {
+				totalScore += score;
+			}
+			highScoreManager.saveScore(totalScore);
 			// Show the GameOverScreen with the total score
 			game.setScreen(new GameOverScreen(game, totalScore));
 		}
@@ -156,10 +167,6 @@ public class GameScreen extends ScreenAdapter {
 		font.getData().setScale(2.5f);
 		font.setColor(Color.BLACK);
 
-		if(health <= 0){
-			game.setScreen(new GameOverScreen(game, totalScore));
-			return;
-		}
 
 
 
@@ -170,6 +177,7 @@ public class GameScreen extends ScreenAdapter {
 			player.render();
 			itemManager.update(delta);
 			itemManager.render(batch);
+
 		}
 		stage.act(delta);
 		stage.draw();
