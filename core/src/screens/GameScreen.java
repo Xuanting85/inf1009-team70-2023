@@ -1,10 +1,8 @@
 package screens;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.ScreenAdapter;
-import com.badlogic.gdx.files.FileHandle;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -17,7 +15,6 @@ import com.badlogic.gdx.scenes.scene2d.ui.Table;
 import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import entities.Player;
 import managers.ItemManager;
-//import screens.SortingScreen;
 import entities.ItemType;
 import managers.AudioManager;
 import managers.HighScoreManager;
@@ -144,14 +141,10 @@ public class GameScreen extends ScreenAdapter {
 		batch.draw(gameBg, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
 
 		// Render the item scores
-		ItemType[] allItems = ItemType.values();
 		int totalScore = 0;
-		// font.draw(batch, "Item Scores:", 10, BaseClass.HEIGHT - 10);
 		for (int i = 0; i < itemManager.getItemScores().length; i++) {
 			int itemScore = itemManager.getItemScores()[i];
-		// 	String itemName = allItems[i].name(); // Get the item name from the ItemType enum
 			totalScore += itemScore;
-		// 	font.draw(batch, itemName + ": " + itemScore, 10, BaseClass.HEIGHT - 30 - 20 * i);
 		}
 
 		// Display the timer at the top middle of the screen
@@ -172,8 +165,6 @@ public class GameScreen extends ScreenAdapter {
 			player.update(delta);
 			player.render();
 			// Render the health bar
-//			batch.draw(blank, 0, 0, Gdx.graphics.getWidth() * playerHP, 5);
-//			batch.setColor(Color.WHITE);
 			itemManager.update(delta);
 			itemManager.render(batch);
 		}

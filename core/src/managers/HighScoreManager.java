@@ -59,7 +59,6 @@ public class HighScoreManager {
         // Create a list of strings in the format "Top n: Score"
         ArrayList<String> top3HighScoreStrings = new ArrayList<String>();
         for (int i = 0; i < Math.min(highScores.size(), 3); i++) {
-            int attemptNo = i + 1;
             int score = highScores.get(i);
             top3HighScoreStrings.add("Top " + (i+1) + ": " + score);
         }
