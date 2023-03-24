@@ -19,19 +19,18 @@ import com.team70.game.BaseClass;
 import com.badlogic.gdx.scenes.scene2d.Group;
 import managers.AudioManager;
 
-
 public class InstructionScreen extends ScreenAdapter {
 
 	private BaseClass game;
 	private Stage stage;
 	private SpriteBatch batch;
-	private TextureAtlas textureAtlas;
+	private TextureAtlas textureAtlas, textureNRAtlas;
 	private Texture backgroundTexture;
-	private Sprite leftKey, rightKey;
-	private Image leftKeyImage, rightKeyImage;
+	private Sprite leftKey, rightKey, nrSprite;
+	private Image leftKeyImage, rightKeyImage, nrImage;
 	private Table table, controlsTable;
-	private Label titleLabel, instructionLabel1, instructionLabel2, backLabel;
-	private Group keyGroup;
+	private Label titleLabel, controlsLabel, playLabel, backLabel;
+	private Group keyGroup, nRecyclableGroup;
 
 	public InstructionScreen(BaseClass game) {
 		this.game = game;
@@ -57,13 +56,11 @@ public class InstructionScreen extends ScreenAdapter {
 		// Create new row after label
 		table.row();
 
-		// Add controls instruction and keygroup in one column
 		controlsTable = new Table();
-		instructionLabel1 = new Label("Use left and right\narrow keys to move", game.getSkin());
-		instructionLabel1.setFontScale(0.8f);
-		instructionLabel1.setColor(Color.BLACK);
-		controlsTable.add(instructionLabel1).pad(30).padBottom(50).align(Align.left);
-		controlsTable.row();
+		controlsLabel = new Label("- Use left and right arrow keys to move", game.getSkin());
+		controlsLabel.setFontScale(0.6f);
+		controlsLabel.setColor(Color.BLACK);
+		controlsTable.add(controlsLabel).pad(20).align(Align.left);
 
 		leftKeyImage = new Image(leftKey);
 		rightKeyImage = new Image(rightKey);
@@ -71,17 +68,23 @@ public class InstructionScreen extends ScreenAdapter {
 		keyGroup.addActor(leftKeyImage);
 		rightKeyImage.setX(leftKeyImage.getWidth()); // Position rightKeyImage next to leftKeyImage
 		keyGroup.addActor(rightKeyImage);
-		controlsTable.add(keyGroup).pad(30).align(Align.left);
-		table.add(controlsTable).padRight(50);
+		controlsTable.add(keyGroup).pad(20).padLeft(30);
+		table.add(controlsTable).padBottom(50).left();
+		table.row();
 
 		// Add how to play instructions in another column
-		instructionLabel2 = new Label(
-				"- Use the controls to\n  move the player and\n  collect all the items\n\n"
-						+ "\n- Please sort the collected\n  items into the correct\n  bins to earn more\n  points",
+		playLabel = new Label(
+				"- Use the controls to move the player and collect all the items\n- Try to avoid items that are non-recyclable. Ccollect more than 3 times, you are out",
 				game.getSkin());
-		instructionLabel2.setFontScale(0.8f);
-		instructionLabel2.setColor(Color.BLACK);
-		table.add(instructionLabel2).pad(30).padBottom(50).align(Align.left);
+		playLabel.setFontScale(0.6f);
+		playLabel.setColor(Color.BLACK);
+		table.add(playLabel).pad(20).padBottom(100).align(Align.left);
+		table.row();
+
+		String[] imageNames = { "bananaSkin", "cassette", "orangeSkin", "paperDisposables", "plasticCrockery",
+				"stainedFoodContainer", "styrofoam", "woodenChopsticks" };
+		Group imageGroup = createImgGroup(imageNames);
+		table.add(imageGroup).pad(30).padBottom(50).align(Align.left);
 		table.row();
 
 		// Add a back label to return to Menu Screen
@@ -127,5 +130,20 @@ public class InstructionScreen extends ScreenAdapter {
 		batch.dispose();
 		textureAtlas.dispose();
 		backgroundTexture.dispose();
+	}
+
+	private Group createImgGroup(String[] imageNames) {
+		textureNRAtlas = new TextureAtlas(Gdx.files.internal("collectables/nonRecyclables/nonRecycle.txt"));
+		nRecyclableGroup = new Group();
+		float x = 0;
+
+		for (String imageName : imageNames) {
+			nrSprite = textureNRAtlas.createSprite(imageName);
+			nrImage = new Image(nrSprite);
+			nrImage.setX(x);
+			nRecyclableGroup.addActor(nrImage);
+			x += nrImage.getWidth() + 5;
+		}
+		return nRecyclableGroup;
 	}
 }

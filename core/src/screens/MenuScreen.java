@@ -71,7 +71,7 @@ public class MenuScreen extends ScreenAdapter {
 		table.row();
 
 		table.add(createLabel("PLAY", new LoadingScreen(game))).pad(5);
-		table.add(createLabel("INSTRUCTIONS", new InstructionScreen(game))).pad(5);
+		table.add(createLabel("HOW TO PLAY", new InstructionScreen(game))).pad(5);
 		table.row();
 		table.add(createLabel("CREDITS", new CreditScreen(game))).pad(10);
 		table.add(createLabel("HIGH SCORES", new ScoreScreen(game))).pad(10);
