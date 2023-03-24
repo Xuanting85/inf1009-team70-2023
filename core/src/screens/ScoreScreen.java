@@ -1,10 +1,10 @@
 package screens;
 
-import java.util.List;
-
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -13,14 +13,17 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.Align;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.team70.game.BaseClass;
-
 import managers.AudioManager;
 import managers.HighScoreManager;
+
+import java.util.List;
 
 public class ScoreScreen extends ScreenAdapter {
 
     private BaseClass game;
     private Stage stage;
+    private SpriteBatch batch;
+    private Texture backgroundTexture;
     private Label highScoreLabel, backLabel;
     private HighScoreManager highScoreManager;
     private List<String> top3HighScores;
@@ -34,7 +37,8 @@ public class ScoreScreen extends ScreenAdapter {
 
     @Override
     public void show() {
-
+        batch = new SpriteBatch();
+        backgroundTexture = new Texture(Gdx.files.internal("images/screenBackground.png"));
         // Create a table to organize the UI elements
         Table table = new Table();
         table.setFillParent(true);
@@ -42,6 +46,7 @@ public class ScoreScreen extends ScreenAdapter {
 
         // Create a label to display the high scores
         highScoreLabel = new Label("High Scores", game.getSkin());
+        highScoreLabel.setColor(Color.BLACK);
         highScoreLabel.setAlignment(Align.center);
         table.add(highScoreLabel).padTop(100).colspan(2);
         table.row();
@@ -50,6 +55,7 @@ public class ScoreScreen extends ScreenAdapter {
         for (int i = 0; i < top3HighScores.size(); i++) {
             String scoreString = top3HighScores.get(i);
             Label scoreLabel = new Label(scoreString, game.getSkin());
+            scoreLabel.setColor(Color.BLACK);
             table.add(scoreLabel).pad(20).expandX();
             table.row();
         }
@@ -64,6 +70,7 @@ public class ScoreScreen extends ScreenAdapter {
             }
         });
         backLabel.setFontScale(0.8f);
+        backLabel.setColor(Color.BLACK);
         table.add(backLabel).pad(50).colspan(2).center().expandX();
 
         // Add table to the stage
@@ -76,6 +83,9 @@ public class ScoreScreen extends ScreenAdapter {
     @Override
     public void render(float delta) {
         ScreenUtils.clear(Color.OLIVE);
+        batch.begin();
+        batch.draw(backgroundTexture, 0, 0, BaseClass.WIDTH, BaseClass.HEIGHT);
+        batch.end();
         stage.act(delta);
         stage.draw();
     }
