@@ -74,11 +74,11 @@ public class InstructionScreen extends ScreenAdapter {
 
 		// Add how to play instructions in another column
 		playLabel = new Label(
-				"- Use the controls to move the player and collect all the items\n- Try to avoid items that are non-recyclable. Ccollect more than 3 times, you are out",
+				"- Use the controls to move the player and collect all the items\n- Try to avoid items that are non-recyclable. Collect more than 3 times\n  and you are out",
 				game.getSkin());
 		playLabel.setFontScale(0.6f);
 		playLabel.setColor(Color.BLACK);
-		table.add(playLabel).pad(20).padBottom(100).align(Align.left);
+		table.add(playLabel).pad(20).padBottom(120).align(Align.left);
 		table.row();
 
 		String[] imageNames = { "bananaSkin", "cassette", "orangeSkin", "paperDisposables", "plasticCrockery",
